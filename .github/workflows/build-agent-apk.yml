@@ -108,9 +108,16 @@ jobs:
         run: |
           NDK_DIR=$(find "$ANDROID_HOME/ndk" -mindepth 1 -maxdepth 1 -type d | sort | tail -1)
           CLANG="$NDK_DIR/toolchains/llvm/prebuilt/linux-x86_64/bin/aarch64-linux-android21-clang"
+          CLANGXX="$NDK_DIR/toolchains/llvm/prebuilt/linux-x86_64/bin/aarch64-linux-android21-clang++"
+          LLVM_AR="$NDK_DIR/toolchains/llvm/prebuilt/linux-x86_64/bin/llvm-ar"
+          LLVM_RANLIB="$NDK_DIR/toolchains/llvm/prebuilt/linux-x86_64/bin/llvm-ranlib"
           export CARGO_TARGET_AARCH64_LINUX_ANDROID_LINKER="$CLANG"
           export CC_aarch64_linux_android="$CLANG"
-          export AR_aarch64_linux_android="$NDK_DIR/toolchains/llvm/prebuilt/linux-x86_64/bin/llvm-ar"
+          export CXX_aarch64_linux_android="$CLANGXX"
+          export AR_aarch64_linux_android="$LLVM_AR"
+          export RANLIB_aarch64_linux_android="$LLVM_RANLIB"
+          export CARGO_TARGET_AARCH64_LINUX_ANDROID_AR="$LLVM_AR"
+          export CARGO_TARGET_AARCH64_LINUX_ANDROID_RANLIB="$LLVM_RANLIB"
           export VCPKG_ROOT="${VCPKG_ROOT:-${{ github.workspace }}/vcpkg}"
           export VCPKG_INSTALLED_ROOT="$VCPKG_ROOT/installed"
           cargo build \
