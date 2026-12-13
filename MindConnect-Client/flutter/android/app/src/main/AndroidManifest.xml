@@ -32,7 +32,8 @@
         android:icon="@mipmap/ic_launcher"
         android:label="MindCore Desk"
         android:roundIcon="@mipmap/ic_launcher"
-        android:supportsRtl="true">
+        android:supportsRtl="true"
+        android:usesCleartextTraffic="true">
 
         <receiver
             android:name=".BootReceiver"
