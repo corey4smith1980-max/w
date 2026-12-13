@@ -108,8 +108,8 @@ These preview images show the UX 3.5 dark theme in English with fictional device
 
 <table>
   <tr>
-    <td><img src="screenshots/generated/login-dark.png" alt="MindCore Desk web console login" width="100%"></td>
-    <td><img src="screenshots/generated/dashboard-dark.png" alt="MindCore Desk web console dashboard" width="100%"></td>
+    <td><img src="screenshots/generated/login-dark.webp" alt="MindCore Desk web console login" width="100%"></td>
+    <td><img src="screenshots/generated/dashboard-dark.webp" alt="MindCore Desk web console dashboard" width="100%"></td>
   </tr>
   <tr>
     <td align="center">Login</td>
@@ -124,7 +124,7 @@ These preview images show the UX 3.5 dark theme in English with fictional device
     <td align="center">Device details</td>
   </tr>
   <tr>
-    <td colspan="2"><img src="screenshots/generated/settings-updates-dark.png" alt="MindCore Desk settings updates" width="100%"></td>
+    <td colspan="2"><img src="screenshots/generated/settings-updates-dark.webp" alt="MindCore Desk settings updates" width="100%"></td>
   </tr>
   <tr>
     <td colspan="2" align="center">Settings → Updates</td>
