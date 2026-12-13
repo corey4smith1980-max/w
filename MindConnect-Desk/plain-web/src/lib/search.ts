@@ -162,7 +162,7 @@ export const parseQuery = (q: string): IFilterField[] => {
  * parser reads as a `text` field directly, skipping the operator sniffing that
  * would eat a leading `=`, `<` or `>`.
  *
- * Mirrors `SearchHelper.buildTextFilter` in plain-app; the same table is pinned
+ * Mirrors `SearchHelper.buildTextFilter` in MindCoreApp; the same table is pinned
  * by tests on both sides and by `plain-rs`'s own parser tests.
  */
 export const buildTextFilter = (text: string) => {

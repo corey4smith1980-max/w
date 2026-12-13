@@ -14,7 +14,7 @@ import { graphqlRequestPayload } from './graphql-request'
 /**
  * Client for the shared-file-link (`/s`) page.
  *
- * Talks to the plain-app **guest** endpoints:
+ * Talks to the MindCoreApp **guest** endpoints:
  * - `POST /guest_graphql` — request body is ChaCha20-encrypted with the
  *   link's `shared_token` (from the URL fragment), `c-id` carries the public
  *   `shared_id`. Exposes only the `sharedInfo` query.

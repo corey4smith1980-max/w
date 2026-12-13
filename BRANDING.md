@@ -17,7 +17,7 @@ Legacy upstream folder names were renamed:
 |-----|-----|
 | MindConnect-Desk | mindcore-desk |
 | betterdesk-server | mindcore-desk-server |
-| plain-app | mindcore-android |
+| MindCoreApp | mindcore-android |
 | plain-web | mindcore-web |
 | plain-core | mindcore-core |
 | plainweb-dist | mindcore-web-dist |

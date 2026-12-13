@@ -23,7 +23,7 @@ export interface IFile extends IData {
   size: number
 }
 
-// Keep in sync with String.isTextFile() in plain-app shared-lib (same whitelist).
+// Keep in sync with String.isTextFile() in MindCoreApp shared-lib (same whitelist).
 export function isTextFile(name: string) {
   const v = name.toLowerCase()
   return [

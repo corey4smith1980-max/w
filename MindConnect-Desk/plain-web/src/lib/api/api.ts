@@ -123,7 +123,7 @@ export function getPhoneIp(): string {
 // ─── Request headers ──────────────────────────────────────────────────────────
 
 // Client self-identification for the `c-platform` header, mirroring
-// plain-app's RequestHeaders (android/ios there). This describes the
+// MindCoreApp's RequestHeaders (android/ios there). This describes the
 // CLIENT runtime only — which server product we talk to is reported by
 // the server's own APIs.
 function clientPlatform(): string {
