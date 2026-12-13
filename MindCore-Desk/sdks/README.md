@@ -1,7 +1,7 @@
-# MindCore Desk CDAP — SDKs & Bridges
+# MindCore-Desk CDAP — SDKs & Bridges
 
 Software Development Kits and reference bridge implementations for the
-**Connected Device Automation Protocol (CDAP)** used by MindCore Desk server.
+**Connected Device Automation Protocol (CDAP)** used by MindCore-Desk server.
 
 ## SDKs
 
@@ -20,13 +20,13 @@ Software Development Kits and reference bridge implementations for the
 
 ## Native Agent
 
-The **MindCore Desk Agent** is a standalone Go binary that runs on target devices,
+The **MindCore-Desk Agent** is a standalone Go binary that runs on target devices,
 providing system monitoring, terminal access, file browsing, screenshots, and
 clipboard sync through CDAP.
 
 | Component | Directory | Language |
 |-----------|-----------|----------|
-| **Agent** | [`betterdesk-agent/`](betterdesk-agent/) | Go 1.25+ |
+| **Agent** | [`mindcore-desk-agent/`](mindcore-desk-agent/) | Go 1.25+ |
 
 ## Quick Start
 
@@ -57,9 +57,9 @@ bridge.run();
 ### Go Agent
 
 ```bash
-cd betterdesk-agent
-go build -o betterdesk-agent .
-./betterdesk-agent -server ws://your-server:21122/cdap -auth api_key -key YOUR_KEY
+cd mindcore-desk-agent
+go build -o mindcore-desk-agent .
+./mindcore-desk-agent -server ws://your-server:21122/cdap -auth api_key -key YOUR_KEY
 ```
 
 ## CDAP Protocol Overview

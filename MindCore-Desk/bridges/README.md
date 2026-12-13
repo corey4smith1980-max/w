@@ -1,9 +1,9 @@
-# MindCore Desk CDAP — Reference Bridges
+# MindCore-Desk CDAP — Reference Bridges
 
 This directory contains ready-to-use bridge implementations that connect
-external systems to MindCore Desk via the CDAP protocol. Each bridge uses
+external systems to MindCore-Desk via the CDAP protocol. Each bridge uses
 the **Python SDK** (`sdks/python/`) and can be deployed as a standalone
-service alongside MindCore Desk server.
+service alongside MindCore-Desk server.
 
 ## Available Bridges
 
@@ -27,7 +27,7 @@ External Device/API
        │ WebSocket (CDAP)
        ▼
 ┌──────────────┐
-│ MindCore Desk   │
+│ MindCore-Desk   │
 │ CDAP Gateway │
 │ (:21122)     │
 └──────────────┘
@@ -57,7 +57,7 @@ python bridge_modbus.py --config config.json
 Use the Python SDK directly:
 
 ```python
-from betterdesk_cdap import CDAPBridge, gauge, toggle
+from mindcore-desk_cdap import CDAPBridge, gauge, toggle
 
 bridge = CDAPBridge(
     server="ws://your-server:21122/cdap",

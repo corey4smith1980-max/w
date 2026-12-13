@@ -1,6 +1,6 @@
 # Documentation
 
-User guides live in the **[GitHub Wiki](https://github.com/UNITRONIX/BetterDesk/wiki)** (source: [`wiki/`](wiki/), sync with `scripts/sync-wiki.ps1` / `scripts/sync-wiki.sh`).
+User guides live in the **[GitHub Wiki](https://github.com/UNITRONIX/MindCore-Desk/wiki)** (source: [`wiki/`](wiki/), sync with `scripts/sync-wiki.ps1` / `scripts/sync-wiki.sh`).
 
 Root entry points: [README](../README.md), [PRIVACY.md](../PRIVACY.md), [CHANGELOG.md](../CHANGELOG.md).
 
@@ -8,7 +8,7 @@ Root entry points: [README](../README.md), [PRIVACY.md](../PRIVACY.md), [CHANGEL
 
 ## For operators
 
-Start on the wiki: [Home](https://github.com/UNITRONIX/BetterDesk/wiki) → Installation → Client setup → TLS as needed.
+Start on the wiki: [Home](https://github.com/UNITRONIX/MindCore-Desk/wiki) → Installation → Client setup → TLS as needed.
 
 Longer runbooks in this tree:
 
@@ -39,7 +39,7 @@ Longer runbooks in this tree:
 | Threat model / encryption | [security/THREAT_MODEL.md](security/THREAT_MODEL.md), [security/ENCRYPTION_SPEC.md](security/ENCRYPTION_SPEC.md) |
 | Port notes | ~~[architecture/PORT_SECURITY.md](architecture/PORT_SECURITY.md)~~ **historical** — use [CONNECTION_PORTS.md](CONNECTION_PORTS.md) |
 
-Wiki mirrors for common topics: [API](https://github.com/UNITRONIX/BetterDesk/wiki/API-Reference), [CDAP](https://github.com/UNITRONIX/BetterDesk/wiki/CDAP), [SDK](https://github.com/UNITRONIX/BetterDesk/wiki/SDK).
+Wiki mirrors for common topics: [API](https://github.com/UNITRONIX/MindCore-Desk/wiki/API-Reference), [CDAP](https://github.com/UNITRONIX/MindCore-Desk/wiki/CDAP), [SDK](https://github.com/UNITRONIX/MindCore-Desk/wiki/SDK).
 
 ---
 

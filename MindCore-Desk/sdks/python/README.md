@@ -1,11 +1,11 @@
-# MindCore Desk CDAP Python SDK
+# MindCore-Desk CDAP Python SDK
 
 Build CDAP device bridges in Python for IoT sensors, industrial equipment, and automation systems.
 
 ## Installation
 
 ```bash
-pip install betterdesk-cdap
+pip install mindcore-desk-cdap
 # or from source
 pip install -e sdks/python/
 ```
@@ -14,7 +14,7 @@ pip install -e sdks/python/
 
 ```python
 import asyncio
-from betterdesk_cdap import CDAPBridge, gauge, toggle, button
+from mindcore-desk_cdap import CDAPBridge, gauge, toggle, button
 
 # Create bridge
 bridge = CDAPBridge(

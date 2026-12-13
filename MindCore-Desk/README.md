@@ -1,8 +1,8 @@
-# MindCore Desk
+# MindCore-Desk
 
 <div align="center">
 
-<img src="betterdesk.png" alt="MindCore Desk" width="280">
+<img src="mindcore-desk.png" alt="MindCore-Desk" width="280">
 
 <br><br>
 
@@ -15,9 +15,9 @@
 [![Buy Me a Coffee](https://img.shields.io/badge/Buy%20me%20a%20coffee-%23FFDD00?logo=buy-me-a-coffee&logoColor=black&style=flat)](https://buymeacoffee.com/unitronix)
 [![Discord](https://img.shields.io/badge/Discord-Join%20us-5865F2?logo=discord&logoColor=white&style=flat)](https://discord.gg/MPp9hyyG97)
 
-**Self-hosted MindCore Desk-compatible server in Go** (one binary instead of hbbs + hbbr) **plus a Node.js web console.**
+**Self-hosted MindCore-Desk-compatible server in Go** (one binary instead of hbbs + hbbr) **plus a Node.js web console.**
 
-[Wiki](https://github.com/UNITRONIX/BetterDesk/wiki) · [Privacy](PRIVACY.md) · [Sponsors](SPONSORS.md) · [Changelog](CHANGELOG.md)
+[Wiki](https://github.com/UNITRONIX/MindCore-Desk/wiki) · [Privacy](PRIVACY.md) · [Sponsors](SPONSORS.md) · [Changelog](CHANGELOG.md)
 
 <br>
 
@@ -33,11 +33,11 @@
 
 ---
 
-> **Alpha desktop apps:** Tauri MGMT / Agent clients are not for production. Use the **web console** and a normal **MindCore Desk** client. Details: [Alpha notice](https://github.com/UNITRONIX/BetterDesk/wiki/Alpha-Software-Notice).
+> **Alpha desktop apps:** Tauri MGMT / Agent clients are not for production. Use the **web console** and a normal **MindCore-Desk** client. Details: [Alpha notice](https://github.com/UNITRONIX/MindCore-Desk/wiki/Alpha-Software-Notice).
 
 Your data stays on **your** server. The project does not run vendor analytics — [PRIVACY.md](PRIVACY.md).
 
-> **AI-assisted development:** MindCore Desk is created and maintained with the assistance of artificial intelligence tools.
+> **AI-assisted development:** MindCore-Desk is created and maintained with the assistance of artificial intelligence tools.
 
 ---
 
@@ -46,21 +46,21 @@ Your data stays on **your** server. The project does not run vendor analytics �
 ### Linux
 
 ```bash
-git clone https://github.com/UNITRONIX/BetterDesk.git
-cd MindCore Desk
-sudo ./betterdesk.sh
+git clone https://github.com/UNITRONIX/MindCore-Desk.git
+cd MindCore-Desk
+sudo ./mindcore-desk.sh
 ```
 
-Choose **1** for a new install, or `sudo ./betterdesk.sh --auto`.
+Choose **1** for a new install, or `sudo ./mindcore-desk.sh --auto`.
 
 ### Docker
 
 One container with everything inside (server + relay + web console) — the recommended setup:
 
 ```bash
-curl -fsSL https://raw.githubusercontent.com/UNITRONIX/BetterDesk/main/docker-compose.quick.single.yml -o docker-compose.yml
+curl -fsSL https://raw.githubusercontent.com/UNITRONIX/MindCore-Desk/main/docker-compose.quick.single.yml -o docker-compose.yml
 docker compose pull && docker compose up -d
-docker compose exec betterdesk betterdesk-show-admin-credentials
+docker compose exec mindcore-desk mindcore-desk-show-admin-credentials
 ```
 
 Open **http://your-server:5000** (plain HTTP, not HTTPS).
@@ -69,9 +69,9 @@ Open **http://your-server:5000** (plain HTTP, not HTTPS).
 <summary>Legacy two-container layout (split images)</summary>
 
 ```bash
-curl -fsSL https://raw.githubusercontent.com/UNITRONIX/BetterDesk/main/docker-compose.quick.yml -o docker-compose.yml
+curl -fsSL https://raw.githubusercontent.com/UNITRONIX/MindCore-Desk/main/docker-compose.quick.yml -o docker-compose.yml
 docker compose pull && docker compose up -d
-docker compose exec console betterdesk-show-admin-credentials
+docker compose exec console mindcore-desk-show-admin-credentials
 ```
 
 The split layout is kept for existing deployments (API port **21114**, single container uses **21121**). New installs should use the all-in-one image above.
@@ -80,7 +80,7 @@ The split layout is kept for existing deployments (API port **21114**, single co
 
 ### Windows
 
-Run `betterdesk.ps1` as Administrator — see the [Installation wiki](https://github.com/UNITRONIX/BetterDesk/wiki/Installation).
+Run `mindcore-desk.ps1` as Administrator — see the [Installation wiki](https://github.com/UNITRONIX/MindCore-Desk/wiki/Installation).
 
 ---
 
@@ -88,13 +88,13 @@ Run `betterdesk.ps1` as Administrator — see the [Installation wiki](https://gi
 
 | Topic | Where |
 |-------|--------|
-| Full guides | **[GitHub Wiki](https://github.com/UNITRONIX/BetterDesk/wiki)** |
-| Install / Docker / clients | [Installation](https://github.com/UNITRONIX/BetterDesk/wiki/Installation) · [Docker](https://github.com/UNITRONIX/BetterDesk/wiki/Docker) · [Client setup](https://github.com/UNITRONIX/BetterDesk/wiki/Client-Setup) |
-| Config, TLS, updates | [Configuration](https://github.com/UNITRONIX/BetterDesk/wiki/Configuration) · [TLS](https://github.com/UNITRONIX/BetterDesk/wiki/TLS-SSL) · [Panel updates](https://github.com/UNITRONIX/BetterDesk/wiki/Panel-Updates) |
-| Monitoring / WoL | [Monitoring](https://github.com/UNITRONIX/BetterDesk/wiki/Monitoring) · [Unattended & WoL](https://github.com/UNITRONIX/BetterDesk/wiki/Unattended-and-WoL) |
-| Help | [Troubleshooting](https://github.com/UNITRONIX/BetterDesk/wiki/Troubleshooting) · [FAQ](https://github.com/UNITRONIX/BetterDesk/wiki/FAQ) |
-| Privacy / license | [PRIVACY.md](PRIVACY.md) · [Licensing](https://github.com/UNITRONIX/BetterDesk/wiki/Licensing) |
-| Developers | [docs/](docs/) · [API](https://github.com/UNITRONIX/BetterDesk/wiki/API-Reference) · [CDAP](https://github.com/UNITRONIX/BetterDesk/wiki/CDAP) · [Contributing](docs/development/CONTRIBUTING.md) |
+| Full guides | **[GitHub Wiki](https://github.com/UNITRONIX/MindCore-Desk/wiki)** |
+| Install / Docker / clients | [Installation](https://github.com/UNITRONIX/MindCore-Desk/wiki/Installation) · [Docker](https://github.com/UNITRONIX/MindCore-Desk/wiki/Docker) · [Client setup](https://github.com/UNITRONIX/MindCore-Desk/wiki/Client-Setup) |
+| Config, TLS, updates | [Configuration](https://github.com/UNITRONIX/MindCore-Desk/wiki/Configuration) · [TLS](https://github.com/UNITRONIX/MindCore-Desk/wiki/TLS-SSL) · [Panel updates](https://github.com/UNITRONIX/MindCore-Desk/wiki/Panel-Updates) |
+| Monitoring / WoL | [Monitoring](https://github.com/UNITRONIX/MindCore-Desk/wiki/Monitoring) · [Unattended & WoL](https://github.com/UNITRONIX/MindCore-Desk/wiki/Unattended-and-WoL) |
+| Help | [Troubleshooting](https://github.com/UNITRONIX/MindCore-Desk/wiki/Troubleshooting) · [FAQ](https://github.com/UNITRONIX/MindCore-Desk/wiki/FAQ) |
+| Privacy / license | [PRIVACY.md](PRIVACY.md) · [Licensing](https://github.com/UNITRONIX/MindCore-Desk/wiki/Licensing) |
+| Developers | [docs/](docs/) · [API](https://github.com/UNITRONIX/MindCore-Desk/wiki/API-Reference) · [CDAP](https://github.com/UNITRONIX/MindCore-Desk/wiki/CDAP) · [Contributing](docs/development/CONTRIBUTING.md) |
 
 Wiki source in-repo: [`docs/wiki/`](docs/wiki/) (sync with `scripts/sync-wiki.ps1` / `.sh`).
 
@@ -102,36 +102,36 @@ Wiki source in-repo: [`docs/wiki/`](docs/wiki/) (sync with `scripts/sync-wiki.ps
 
 ## Web console preview
 
-The MindCore Desk web console defaults to the UX 3.5 interface; an opt-in **UX 3.6 beta** layout
+The MindCore-Desk web console defaults to the UX 3.5 interface; an opt-in **UX 3.6 beta** layout
 (grouped sidebar, list-first devices, per-topic settings) is available in Settings → General.
 These preview images show the UX 3.5 dark theme in English with fictional device data:
 
 <table>
   <tr>
-    <td><img src="screenshots/generated/login-dark.webp" alt="MindCore Desk web console login" width="100%"></td>
-    <td><img src="screenshots/generated/dashboard-dark.webp" alt="MindCore Desk web console dashboard" width="100%"></td>
+    <td><img src="screenshots/generated/login-dark.png" alt="MindCore-Desk web console login" width="100%"></td>
+    <td><img src="screenshots/generated/dashboard-dark.png" alt="MindCore-Desk web console dashboard" width="100%"></td>
   </tr>
   <tr>
     <td align="center">Login</td>
     <td align="center">Dashboard</td>
   </tr>
   <tr>
-    <td><img src="screenshots/generated/devices-list-dark.png" alt="MindCore Desk devices list" width="100%"></td>
-    <td><img src="screenshots/generated/device-details-dark.png" alt="MindCore Desk device details" width="100%"></td>
+    <td><img src="screenshots/generated/devices-list-dark.png" alt="MindCore-Desk devices list" width="100%"></td>
+    <td><img src="screenshots/generated/device-details-dark.png" alt="MindCore-Desk device details" width="100%"></td>
   </tr>
   <tr>
     <td align="center">Devices</td>
     <td align="center">Device details</td>
   </tr>
   <tr>
-    <td colspan="2"><img src="screenshots/generated/settings-updates-dark.webp" alt="MindCore Desk settings updates" width="100%"></td>
+    <td colspan="2"><img src="screenshots/generated/settings-updates-dark.png" alt="MindCore-Desk settings updates" width="100%"></td>
   </tr>
   <tr>
     <td colspan="2" align="center">Settings → Updates</td>
   </tr>
 </table>
 
-See the [Web Console wiki page](https://github.com/UNITRONIX/BetterDesk/wiki/Web-Console) for the full visual tour and panel capabilities.
+See the [Web Console wiki page](https://github.com/UNITRONIX/MindCore-Desk/wiki/Web-Console) for the full visual tour and panel capabilities.
 
 ---
 
@@ -141,7 +141,7 @@ See the [Web Console wiki page](https://github.com/UNITRONIX/BetterDesk/wiki/Web
 |------|------|
 | 21116 TCP+UDP | Signal |
 | 21117 TCP | Relay |
-| 21121 | MindCore Desk Client API (Go; optional Node proxy) |
+| 21121 | MindCore-Desk Client API (Go; optional Node proxy) |
 | 21114 | Admin REST (usually localhost) |
 | 5000 | Web console |
 | 21122 | CDAP (optional) |
@@ -150,7 +150,7 @@ See the [Web Console wiki page](https://github.com/UNITRONIX/BetterDesk/wiki/Web
 
 ## Contributing
 
-Diagnostics → [issue](https://github.com/UNITRONIX/BetterDesk/issues) → fork / PR. See [docs/development/CONTRIBUTING.md](docs/development/CONTRIBUTING.md).
+Diagnostics → [issue](https://github.com/UNITRONIX/MindCore-Desk/issues) → fork / PR. See [docs/development/CONTRIBUTING.md](docs/development/CONTRIBUTING.md).
 
 ---
 
@@ -163,9 +163,9 @@ The **UX 3.6 beta** console layout is modelled on the community redesign by
 sidebar (Devices / Support / People / Activity / Settings), the list-first
 device view with side panels, per-topic Settings with search, and light/dark
 coverage across all 26 locales. The redesign was proposed in
-[issue #493](https://github.com/UNITRONIX/BetterDesk/issues/493)
-([PR #495](https://github.com/UNITRONIX/BetterDesk/pull/495)) and is
-implemented in MindCore Desk's existing EJS/JavaScript/CSS stack rather than
+[issue #493](https://github.com/UNITRONIX/MindCore-Desk/issues/493)
+([PR #495](https://github.com/UNITRONIX/MindCore-Desk/pull/495)) and is
+implemented in MindCore-Desk's existing EJS/JavaScript/CSS stack rather than
 merged as a branch.
 
 Design credit is recorded in
@@ -183,5 +183,5 @@ and shown in the console (Settings → General → Console interface).
 ## Support
 
 - [Discord](https://discord.gg/MPp9hyyG97)
-- [GitHub Issues](https://github.com/UNITRONIX/BetterDesk/issues)
-- [Discussions](https://github.com/UNITRONIX/BetterDesk/discussions)
+- [GitHub Issues](https://github.com/UNITRONIX/MindCore-Desk/issues)
+- [Discussions](https://github.com/UNITRONIX/MindCore-Desk/discussions)

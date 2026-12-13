@@ -1,6 +1,6 @@
-# MindCore Desk Console v2.0 (Node.js)
+# MindCore-Desk Console v2.0 (Node.js)
 
-Modern web management console for MindCore Desk/MindCore Desk server.
+Modern web management console for MindCore-Desk/MindCore-Desk server.
 
 ## Features
 
@@ -39,11 +39,11 @@ npm start
 ### Docker
 
 ```bash
-docker build -f Dockerfile.console.node -t betterdesk-console .
+docker build -f Dockerfile.console.node -t mindcore-desk-console .
 docker run -d -p 5000:5000 \
   -v /opt/rustdesk:/opt/rustdesk \
   -e SESSION_SECRET=your-secret-here \
-  betterdesk-console
+  mindcore-desk-console
 ```
 
 ## Environment Variables
@@ -55,7 +55,7 @@ docker run -d -p 5000:5000 \
 | `DB_PATH` | `/opt/rustdesk/db_v2.sqlite3` | Path to SQLite database |
 | `KEYS_PATH` | `/opt/rustdesk` | Path to key files directory |
 | `SESSION_SECRET` | auto-generated | Session cookie secret |
-| `BETTERDESK_API_URL` | `http://127.0.0.1:21121` | MindCore Desk Go server API endpoint |
+| `MINDCORE_DESK_API_URL` | `http://127.0.0.1:21121` | MindCore-Desk Go server API endpoint |
 | `DEFAULT_LANG` | `en` | Default language code |
 
 ## Project Structure
@@ -88,7 +88,7 @@ web-nodejs/
 ├── services/
 │   ├── authService.js   # Password hashing
 │   ├── database.js      # SQLite operations
-│   ├── betterdeskApi.js  # MindCore Desk Go server REST API client
+│   ├── mindcore-deskApi.js  # MindCore-Desk Go server REST API client
 │   ├── i18nService.js   # Translation manager
 │   └── keyService.js    # Key file operations
 ├── views/
