@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="<%= typeof lang !== 'undefined' ? lang : 'en' %>">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Create a MindCore-Desk hosted account">
+    <title>Create account - <%= typeof appName !== 'undefined' ? appName : 'MindCore-Desk' %></title>
+    <link rel="icon" type="image/svg+xml" href="/branding/favicon.svg">
+    <link rel="stylesheet" href="/css/main.css?v=<%= typeof cacheVersion !== 'undefined' ? cacheVersion : '1' %>">
+    <link rel="stylesheet" href="/css/theme.css?v=<%= typeof cacheVersion !== 'undefined' ? cacheVersion : '1' %>">
+    <link rel="stylesheet" href="/css/login.css?v=<%= typeof cacheVersion !== 'undefined' ? cacheVersion : '1' %>">
+    <%- include('partials/mindcore-head') %>
+    <style>
+      .signup-plans{display:grid;gap:10px;margin:12px 0 16px}
+      .signup-plan{display:block;border:1px solid #334155;border-radius:10px;padding:12px;cursor:pointer;background:#0f172a}
+      .signup-plan:has(input:checked){border-color:#38bdf8;box-shadow:0 0 0 1px #38bdf8}
+      .signup-plan strong{display:block;font-size:15px}
+      .signup-price{color:#38bdf8;font-weight:700}
+      .signup-hint{color:#94a3b8;font-size:12px;margin:4px 0 0}
+      .signup-success{background:#052e16;border:1px solid #16a34a;color:#bbf7d0;padding:16px;border-radius:10px}
+      .signup-error{background:#450a0a;border:1px solid #ef4444;color:#fecaca;padding:10px 12px;border-radius:8px;margin-bottom:12px}
+    </style>
+</head>
+<body class="login-page">
+<div class="login-container" style="max-width:560px;margin:40px auto;padding:0 16px">
+  <div class="login-card" style="padding:28px">
+    <h1 style="margin-top:0">Create a MindCore-Desk account</h1>
+    <p style="color:#94a3b8">Hosted remote desktop and Control Hub. Choose a plan — a trial starts immediately. Pay with BTC, LTC, USDT (ERC20/TRC20) or USDC, now or any time from your account.</p>
+    <% if (signupDisabled) { %>
+      <p class="signup-error">Public signup is currently disabled. Contact support@mindcore.network.</p>
+      <p><a href="/login">Back to login</a></p>
+    <% } else { %>
+    <div id="signup-error" class="signup-error" hidden></div>
+    <form id="signup-form">
+      <input type="hidden" name="_csrf" value="<%= typeof csrfToken !== 'undefined' ? csrfToken : '' %>">
+      <div class="form-group"><label class="form-label">Full name</label>
+        <input class="form-input" name="name" required maxlength="80" autocomplete="name"></div>
+      <div class="form-group"><label class="form-label">Email</label>
+        <input class="form-input" type="email" name="email" required maxlength="120" autocomplete="email"></div>
+      <div class="form-group"><label class="form-label">Company (optional)</label>
+        <input class="form-input" name="company" maxlength="80"></div>
+      <div class="form-group"><label class="form-label">Billing period</label>
+        <select class="form-input" name="interval" id="signup-interval">
+          <option value="monthly">Monthly</option>
+          <option value="yearly">Yearly (2 months free at list prices)</option>
+        </select>
+      </div>
+      <div class="signup-plans" id="signup-plans">
+        <% (plans || []).forEach(function (p, i) { %>
+        <label class="signup-plan">
+          <input type="radio" name="plan_id" value="<%= p.id %>" <%= i===0 ? 'checked' : '' %>>
+          <strong><%= p.name %></strong>
+          <span class="signup-price" data-monthly="<%= p.price_monthly %>" data-yearly="<%= p.price_yearly %>" data-currency="<%= p.currency %>"><%= p.currency %> <%= p.price_monthly %>/mo</span>
+          <div class="signup-hint"><%= p.description %> · <%= p.user_limit || 0 %> account<%= p.user_limit === 1 ? '' : 's' %> · <% if (p.device_limit) { %><%= p.device_limit %> devices<% } else { %>unlimited devices<% } %> · <% if (p.session_limit) { %><%= p.session_limit %> session<%= p.session_limit === 1 ? '' : 's' %><% } else { %>unlimited sessions<% } %></div>
+        </label>
+        <% }) %>
+      </div>
+      <% if (typeof payMethods !== 'undefined' && payMethods.length) { %>
+      <div class="form-group"><label class="form-label" for="signup-pay">Payment</label>
+        <select class="form-input" name="pay_method" id="signup-pay">
+          <option value="trial">Start the free trial — pay later</option>
+          <% payMethods.forEach(function (m) { %>
+          <option value="<%= m.id %>">Pay now with <%= m.symbol %> — <%= m.network %></option>
+          <% }) %>
+        </select>
+        <p class="signup-hint">Pay with BTC, LTC, USDT (ERC20/TRC20), USDC. Crypto is sent straight to our wallet and verified on-chain; your plan activates automatically once it confirms.</p>
+      </div>
+      <% } %>
+      <button type="submit" class="btn btn-primary btn-full" id="signup-submit">Create account</button>
+    </form>
+    <div id="signup-result" class="signup-success" hidden></div>
+    <p style="margin-top:16px"><a href="/login">Already have an account? Sign in</a></p>
+    <% } %>
+  </div>
+</div>
+<script nonce="<%= typeof cspNonce !== 'undefined' ? cspNonce : '' %>">
+window.__csrfToken = <%- JSON.stringify(typeof csrfToken !== 'undefined' ? csrfToken : '') %>;
+</script>
+<script src="/js/signup.js?v=<%= typeof cacheVersion !== 'undefined' ? cacheVersion : '1' %>"></script>
+</body>
+</html>

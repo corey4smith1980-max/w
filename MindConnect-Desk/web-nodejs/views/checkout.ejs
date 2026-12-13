@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex,nofollow">
+  <meta name="referrer" content="no-referrer">
+  <title>Pay invoice — MindCore-Desk</title>
+  <link rel="icon" type="image/png" sizes="32x32" href="/img/mindcore/favicon-32.png">
+  <meta name="theme-color" content="#0b1024">
+  <meta name="csrf-token" content="<%= csrfToken %>">
+  <link rel="stylesheet" href="/css/crypto-checkout.css?v=1">
+</head>
+<% const inv = invoice; const net = inv.network; const isStable = inv.stable; %>
+<body class="cc-body" data-api-base="<%= apiBase %>" data-status="<%= inv.status %>" data-expires="<%= inv.quote_expires_at %>" data-server-time="<%= inv.server_time %>">
+  <header class="cc-header">
+    <div class="cc-wrap cc-nav">
+      <a class="cc-brand" href="<%= loggedIn ? '/account' : '/' %>"><img src="/img/mindcore/mindcore-desk-icon-64.png" alt="" width="28" height="28"><span>MindCore-Desk</span></a>
+      <span class="cc-secure">Secure checkout · <%= inv.id %></span>
+    </div>
+  </header>
+
+  <main class="cc-wrap cc-main">
+    <section class="cc-grid">
+      <div class="cc-card cc-pay">
+        <div class="cc-coin">
+          <span class="cc-coin-badge cc-<%= inv.method %>"><%= inv.coin %></span>
+          <div>
+            <h1>Pay with <%= inv.coin_label %> (<%= inv.coin %>)</h1>
+            <div class="cc-net">Network: <strong><%= net %></strong></div>
+          </div>
+        </div>
+
+        <div class="cc-warn" role="alert">
+          <strong>Send only <%= inv.coin %> on the <%= net %> network.</strong>
+          <% if (inv.method === 'usdt_trc20') { %> Do not send from Ethereum, BNB Chain or any other network — those funds cannot be recovered.<% } else if (inv.method === 'usdt_erc20' || inv.method === 'usdc_erc20') { %> Do not send TRC20, BEP20, Polygon, Arbitrum or other L2/side-chain tokens — only Ethereum mainnet ERC20.<% } else { %> Do not send other coins or wrapped tokens to this address.<% } %>
+        </div>
+
+        <div id="cc-state" class="cc-state cc-state-<%= inv.status %>">
+          <span class="cc-dot"></span><span id="cc-state-text"><%= ({awaiting_payment:'Awaiting payment', submitted:'Transaction submitted — looking for it on-chain', confirming:'Confirming on-chain', paid:'Paid — subscription activated', expired:'Quote expired', underpaid:'Underpaid — held for review', needs_review:'Held for admin review', rejected:'Rejected', superseded:'Replaced by a newer invoice — if you already paid this one, paste the TXID below'})[inv.status] || inv.status %></span>
+        </div>
+
+        <div class="cc-field">
+          <label>Amount to send (exact)</label>
+          <div class="cc-copyrow">
+            <code id="cc-amount" class="cc-big"><%= inv.amount %></code><span class="cc-unit"><%= inv.coin %></span>
+            <button type="button" class="cc-btn cc-copy" data-copy="<%= inv.amount %>">Copy</button>
+          </div>
+          <p class="cc-hint">≈ $<%= Number(inv.usd_amount).toFixed(2) %> USD<% if (!isStable && inv.rate_usd) { %> · rate $<%= Number(inv.rate_usd).toLocaleString('en-US') %>/<%= inv.coin %> (<%= inv.rate_source %>)<% } else { %> · 1 <%= inv.coin %> = $1<% } %>. The last digits are unique to this invoice — send the exact amount.<% if (!isStable) { %> Network fees are paid by the sender on top of this amount.<% } %></p>
+        </div>
+
+        <div class="cc-field">
+          <label>Send to this <%= inv.network_short %> address</label>
+          <div class="cc-copyrow">
+            <code id="cc-address" class="cc-addr"><%= inv.address %></code>
+            <button type="button" class="cc-btn cc-copy" data-copy="<%= inv.address %>">Copy</button>
+          </div>
+          <% if (inv.token_contract) { %><p class="cc-hint">Token contract (<%= inv.coin %> <%= inv.network_short %>): <code><%= inv.token_contract %></code></p><% } %>
+        </div>
+
+        <div class="cc-timer" id="cc-timer-wrap">
+          <span>Quote locked for</span> <% const _left = Math.max(0, inv.quote_expires_at - inv.server_time); const _m = Math.floor(_left/60000), _s = Math.floor((_left%60000)/1000); %><strong id="cc-timer"><%= (_m<10?"0":"") + _m + ":" + (_s<10?"0":"") + _s %></strong>
+          <button type="button" class="cc-btn cc-ghost" id="cc-requote" hidden>Get a new quote</button>
+        </div>
+
+        <form id="cc-tx-form" class="cc-field" autocomplete="off">
+          <label for="cc-tx">After sending, paste the transaction hash / TXID</label>
+          <div class="cc-copyrow">
+            <input id="cc-tx" name="tx_hash" maxlength="80" spellcheck="false" placeholder="<%= inv.method.endsWith('erc20') ? '0x…' : '64-character transaction ID' %>" value="<%= inv.tx_hash || '' %>" <%= inv.tx_hash ? 'readonly' : '' %>>
+            <button type="submit" class="cc-btn cc-primary" id="cc-submit">Verify payment</button>
+          </div>
+          <p class="cc-hint">We verify it directly on the blockchain: recipient, <%= inv.token_contract ? 'token contract, ' : '' %>amount and <%= inv.method === 'usdt_trc20' ? 'Tron solid-block confirmation' : inv.min_confirmations + ' confirmations' %>. Each transaction can be used once.</p>
+        </form>
+
+        <div id="cc-msg" class="cc-msg" role="status" <%= inv.last_error ? '' : 'hidden' %>><%= inv.last_error || '' %></div>
+        <div id="cc-progress" class="cc-progress" <%= inv.tx_hash ? '' : 'hidden' %>>
+          <div>Confirmations: <strong id="cc-conf"><%= inv.confirmations %></strong> / <%= inv.min_confirmations %></div>
+          <% if (inv.tx_explorer_url) { %><a id="cc-explorer" href="<%= inv.tx_explorer_url %>" target="_blank" rel="noopener noreferrer">View transaction</a><% } else { %><a id="cc-explorer" href="#" target="_blank" rel="noopener noreferrer" hidden>View transaction</a><% } %>
+        </div>
+        <div id="cc-done" class="cc-done" <%= inv.status === 'paid' ? '' : 'hidden' %>>
+          <strong>Payment confirmed.</strong> Your <%= inv.plan_name %> plan is active. <a href="/account">Go to your workspace →</a>
+        </div>
+      </div>
+
+      <aside class="cc-card cc-side">
+        <div class="cc-qr">
+          <% if (qr) { %><img src="<%= qr %>" alt="QR code for <%= inv.coin %> payment" width="220" height="220"><% } %>
+          <p class="cc-hint"><%= (inv.method === 'btc' || inv.method === 'ltc') ? 'Scan with your wallet — address and amount are pre-filled.' : 'Scan for the address, then enter the exact amount above.' %></p>
+        </div>
+        <h2>Order summary</h2>
+        <ul class="cc-items">
+          <% (inv.line_items || []).forEach(function (li) { %>
+            <li><span><%= li.name %></span><strong>$<%= Number(li.amount).toFixed(2) %></strong></li>
+          <% }) %>
+          <li class="cc-total"><span>Total</span><strong>$<%= Number(inv.usd_amount).toFixed(2) %> USD</strong></li>
+        </ul>
+        <p class="cc-hint">Plan: <strong><%= inv.plan_name %></strong> · billed <%= inv.interval %>. Your plan activates automatically once the payment confirms. Payments go directly to MindCore-Desk's own wallet; we never ask for your keys or seed phrase.</p>
+        <p class="cc-hint">Questions? <a href="mailto:support@mindcore.network">support@mindcore.network</a> — include invoice <code><%= inv.id %></code>.</p>
+      </aside>
+    </section>
+  </main>
+  <script src="/js/crypto-checkout.js?v=1" nonce="<%= cspNonce %>"></script>
+</body>
+</html>

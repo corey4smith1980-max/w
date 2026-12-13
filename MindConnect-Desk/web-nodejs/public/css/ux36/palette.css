@@ -1,0 +1,117 @@
+/*
+ * MindCore-Desk Console — UX 3.6 (beta) palette.
+ *
+ * The redesign by @rathlinus (issue #493 / PR #495) uses its own colour
+ * system: neutral greys instead of blue-black, a softer accent set and a
+ * light theme built on white rather than off-white. These are his values,
+ * applied only while the beta shell is active, so UX 3.5 keeps the palette
+ * operators already tuned.
+ *
+ * Skipped for `themeMode: custom` — the layout does not load this sheet then,
+ * because the operator's own colours must win.
+ */
+
+html[data-ui-shell="ux36"] {
+    /* MindCore-Desk dark — deep navy scale tuned to the brand splash
+       (electric blue -> violet -> green). Content (--bg-primary) sits a step
+       above the top bar (--bg-chrome) so the canvas reads apart from chrome. */
+    --bg-chrome: #060a18;
+    --bg-primary: #0a0f22;
+    --bg-secondary: #10172f;
+    --bg-tertiary: #19213f;
+    --bg-elevated: #141c38;
+    --bg-hover: rgba(120, 150, 255, 0.08);
+
+    --text-primary: #e6eaff;
+    --text-secondary: #a6b0d4;
+    --text-tertiary: #8590b8;
+
+    --accent-blue: #4c8dff;
+    --accent-blue-hover: #7aabff;
+    --accent-blue-muted: rgba(76, 141, 255, 0.15);
+
+    --accent-green: #34d27f;
+    --accent-green-hover: #5ee39b;
+    --accent-green-muted: rgba(52, 210, 127, 0.15);
+
+    --accent-red: #ff8f80;
+    --accent-red-hover: #ffaba0;
+    --accent-red-muted: rgba(255, 143, 128, 0.15);
+
+    --accent-yellow: #e3b85a;
+    --accent-yellow-hover: #ecc97c;
+    --accent-yellow-muted: rgba(227, 184, 90, 0.15);
+
+    --accent-purple: #b77cff;
+    --accent-purple-hover: #cb9dff;
+    --accent-purple-muted: rgba(183, 124, 255, 0.15);
+
+    --border-primary: #5d6aa8;
+    --border-secondary: #1d2648;
+    --border-color: #5d6aa8;
+    --border-hover: #7d89c4;
+
+    --status-online: #34d27f;
+    --status-offline: #8590b8;
+    --status-banned: #ff8f80;
+    --status-warning: #e3b85a;
+
+    --card-bg: #10172f;
+    --surface-glass-bg-secondary: #10172f;
+    --surface-glass-bg-tertiary: #19213f;
+    --surface-glass-bg-elevated: #141c38;
+    --surface-glass-border: #1d2648;
+    --surface-glass-blur: 0px;
+    --surface-glass-saturate: 1;
+}
+
+html[data-ui-shell="ux36"][data-theme="light"] {
+    --bg-chrome: #ffffff;
+    --bg-primary: #ffffff;
+    --bg-secondary: #f3f4f4;
+    --bg-tertiary: #e8ebeb;
+    --bg-elevated: #ffffff;
+    --bg-hover: rgba(0, 0, 0, 0.05);
+
+    --text-primary: #1b1e1f;
+    --text-secondary: #566064;
+    --text-tertiary: #6f7a7d;
+
+    --accent-blue: #1f5fe0;
+    --accent-blue-hover: #1849b3;
+    --accent-blue-muted: rgba(31, 95, 224, 0.15);
+
+    --accent-green: #1c7a3b;
+    --accent-green-hover: #135c2b;
+    --accent-green-muted: rgba(28, 122, 59, 0.15);
+
+    --accent-red: #b3261e;
+    --accent-red-hover: #8c1d17;
+    --accent-red-muted: rgba(179, 38, 30, 0.15);
+
+    --accent-yellow: #875b00;
+    --accent-yellow-hover: #6a4700;
+    --accent-yellow-muted: rgba(135, 91, 0, 0.15);
+
+    --accent-purple: #6d28d9;
+    --accent-purple-hover: #5b21b6;
+    --accent-purple-muted: rgba(109, 40, 217, 0.15);
+
+    --border-primary: #7e888b;
+    --border-secondary: #dde1e2;
+    --border-color: #7e888b;
+    --border-hover: #5c6669;
+
+    --status-online: #1c7a3b;
+    --status-offline: #566064;
+    --status-banned: #b3261e;
+    --status-warning: #875b00;
+
+    --card-bg: #ffffff;
+    --surface-glass-bg-secondary: #ffffff;
+    --surface-glass-bg-tertiary: #f3f4f4;
+    --surface-glass-bg-elevated: #ffffff;
+    --surface-glass-border: #dde1e2;
+    --surface-glass-blur: 0px;
+    --surface-glass-saturate: 1;
+}

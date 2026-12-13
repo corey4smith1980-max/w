@@ -1,0 +1,51 @@
+<%- include('_head') %>
+<section class="hero">
+  <div class="pub-wrap">
+    <div class="kicker">Remote desktop, built for operators</div>
+    <h1>Control every machine you own — <em>from one console.</em></h1>
+    <p class="lede">MindCore-Desk is a self-hosted remote desktop and unattended device platform. Connect Windows, macOS, Linux, and — on Professional and Enterprise — Android and iOS, with dedicated hosting, plan-gated features, and a 14-day full-feature trial.</p>
+    <div class="hero-actions">
+      <a class="btn btn-primary" href="/signup">Start a 14-day trial</a>
+      <a class="btn btn-ghost" href="/pricing">See pricing</a>
+    </div>
+  </div>
+</section>
+<section class="section">
+  <div class="pub-wrap grid grid-3">
+    <article class="card">
+      <h3>Unattended access</h3>
+      <p>Reach your desktops and servers without someone sitting at the keyboard. Persistent agents reconnect automatically.</p>
+    </article>
+    <article class="card">
+      <h3>Dedicated hosting</h3>
+      <p>Every subscription runs on isolated capacity in our VPS fabric — not a shared free relay. Caps stay honest so performance stays predictable.</p>
+    </article>
+    <article class="card">
+      <h3>Plan-gated control</h3>
+      <p>Advanced tools — remote shell, camera, mobile agents, SSO — are included only on the plans that need them, and are locked server-side when they are not.</p>
+    </article>
+  </div>
+</section>
+<section class="section">
+  <div class="pub-wrap">
+    <div class="kicker">Plans</div>
+    <h2>Straightforward tiers. Two months free on annual.</h2>
+    <p class="lede">Starter from $29/month. Mobile access starts at Professional. Every paid plan includes a 14-day trial, no card required. Pay with BTC, LTC, USDT (ERC20/TRC20), USDC.</p>
+    <div class="grid grid-4" style="margin-top:28px">
+      <% (plans || []).forEach(function (plan) { %>
+        <article class="card plan <%= plan.highlighted ? 'featured' : '' %>">
+          <% if (plan.highlighted) { %><div class="badge">Most popular</div><% } %>
+          <h3><%= plan.name %></h3>
+          <div class="price">$<%= plan.price %><span>/mo</span></div>
+          <p><%= plan.blurb %></p>
+          <ul>
+            <% plan.features.slice(0,4).forEach(function (f) { %><li><%= f %></li><% }) %>
+          </ul>
+          <a class="btn <%= plan.highlighted ? 'btn-primary' : 'btn-ghost' %>" href="/signup">Start trial</a>
+        </article>
+      <% }) %>
+    </div>
+    <p style="margin-top:22px"><a href="/pricing">Compare all features and add-ons →</a></p>
+  </div>
+</section>
+<%- include('_foot') %>

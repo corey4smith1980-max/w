@@ -1,0 +1,15 @@
+<%# MindCore-Desk brand head: icons, PWA manifest, social preview, brand layer CSS. %>
+<% var _mcName = (typeof appName !== 'undefined' && appName) ? appName : 'MindCore-Desk'; %>
+<% var _mcV = (typeof cacheVersion !== 'undefined' && cacheVersion) ? cacheVersion : 'mc1'; %>
+    <link rel="icon" type="image/png" sizes="32x32" href="/img/mindcore/favicon-32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="/img/mindcore/favicon-16.png">
+    <link rel="apple-touch-icon" sizes="180x180" href="/img/mindcore/apple-touch-icon.png">
+    <link rel="manifest" href="/manifest.webmanifest">
+    <meta name="theme-color" content="#0b1024">
+    <meta name="application-name" content="<%= _mcName %>">
+    <meta property="og:site_name" content="<%= _mcName %>">
+    <meta property="og:title" content="<%= _mcName %>">
+    <meta property="og:image" content="/img/mindcore/og-image.jpg">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="/img/mindcore/og-image.jpg">
+    <link rel="stylesheet" href="/css/mindcore-brand.css?v=<%= _mcV %>">

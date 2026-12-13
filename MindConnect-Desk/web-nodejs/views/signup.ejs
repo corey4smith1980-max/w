@@ -1,0 +1,173 @@
+<%# Public sign-up page. Mirrors views/login.ejs (split promo + form layout, brand waves,
+    logo header) so both pages share one look. Form fields/ids are unchanged: public/js/signup.js drives them. %>
+<%
+    var _t = (typeof _ === 'function') ? _ : function (k) { return ''; };
+    var _app = (typeof appName !== 'undefined' && appName) ? appName : 'MindCore-Desk';
+    var _br = (typeof branding !== 'undefined' && branding) ? branding : {};
+    var promoMode = _br.loginPromoMode || 'slides';
+    if (promoMode !== 'classic' && promoMode !== 'single' && promoMode !== 'slides') promoMode = 'slides';
+    var loginSlides = (Array.isArray(_br.loginSlides) && _br.loginSlides.length) ? _br.loginSlides : [];
+    if (promoMode === 'slides' && !loginSlides.length) promoMode = 'classic';
+    function slideTitle(slide) {
+        if (slide.title) return slide.title;
+        if (slide.slideKey) return _t('login_promo.slides.' + slide.slideKey + '.title');
+        return '';
+    }
+    function slideBody(slide) {
+        if (slide.body) return slide.body;
+        if (slide.slideKey) return _t('login_promo.slides.' + slide.slideKey + '.body');
+        return '';
+    }
+%>
+<!DOCTYPE html>
+<html lang="<%= typeof lang !== 'undefined' ? lang : 'en' %>">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Create a MindCore-Desk hosted account">
+    <title>Create account - <%= _app %></title>
+    <link rel="icon" type="image/svg+xml" href="/branding/favicon.svg">
+    <link rel="stylesheet" href="/css/main.css?v=<%= typeof cacheVersion !== 'undefined' ? cacheVersion : '1' %>">
+    <link rel="stylesheet" href="/css/theme.css?v=<%= typeof cacheVersion !== 'undefined' ? cacheVersion : '1' %>">
+    <link rel="stylesheet" href="/css/branding.css?v=<%= typeof brandingRevision !== 'undefined' ? brandingRevision : (typeof cacheVersion !== 'undefined' ? cacheVersion : '1') %>">
+    <link rel="stylesheet" href="/css/login.css?v=<%= typeof cacheVersion !== 'undefined' ? cacheVersion : '1' %>">
+    <%- include('partials/mindcore-head') %>
+    <link rel="stylesheet" href="/css/signup.css?v=<%= typeof cacheVersion !== 'undefined' ? cacheVersion : '1' %>">
+</head>
+<body class="login-page login-layout-<%= promoMode %> signup-page">
+    <% if (promoMode === 'slides' && loginSlides.length) { %>
+    <aside class="login-promo" id="login-promo" aria-roledescription="carousel" aria-label="<%= _app %>">
+        <div class="login-promo-slides" id="login-promo-slides">
+            <% loginSlides.forEach(function(slide, idx) { %>
+            <div class="login-promo-slide<%= idx === 0 ? ' is-active' : '' %>"
+                 data-slide-index="<%= idx %>"
+                 role="group"
+                 aria-roledescription="slide"
+                 aria-hidden="<%= idx === 0 ? 'false' : 'true' %>"
+                 style="--slide-overlay: <%= Math.min(90, Math.max(0, Number(slide.overlay) || 45)) / 100 %>;">
+                <% if (slide.imageUrl) { %>
+                <div class="login-promo-slide-bg" style="background-image: url('<%= slide.imageUrl %>');"></div>
+                <% } %>
+                <div class="login-promo-slide-overlay"></div>
+                <div class="login-promo-copy">
+                    <% var t = slideTitle(slide); var b = slideBody(slide); %>
+                    <% if (t) { %><h2 class="login-promo-title"><%= t %></h2><% } %>
+                    <% if (b) { %><p class="login-promo-body"><%= b %></p><% } %>
+                </div>
+            </div>
+            <% }); %>
+        </div>
+        <div class="mc-wave-layer" aria-hidden="true">
+            <div class="mc-wave mc-wave-1"><svg viewBox="0 0 1440 320" preserveAspectRatio="none"><defs><linearGradient id="mcw1" x1="0" x2="1440" y1="0" y2="0" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#1e90ff"/><stop offset="0.17" stop-color="#22d3ee"/><stop offset="0.3" stop-color="#8b5cf6"/><stop offset="0.42" stop-color="#22c55e"/><stop offset="0.5" stop-color="#1e90ff"/><stop offset="0.67" stop-color="#22d3ee"/><stop offset="0.8" stop-color="#8b5cf6"/><stop offset="0.92" stop-color="#22c55e"/><stop offset="1" stop-color="#1e90ff"/></linearGradient></defs><path d="M0 180 C 120 110, 240 110, 360 180 S 600 250, 720 180 S 960 110, 1080 180 S 1320 250, 1440 180" fill="none" stroke="url(#mcw1)" stroke-width="2.2"/><path d="M0 200 C 120 145, 240 145, 360 200 S 600 255, 720 200 S 960 145, 1080 200 S 1320 255, 1440 200" fill="none" stroke="url(#mcw1)" stroke-width="1.2" opacity="0.7"/></svg></div>
+            <div class="mc-wave mc-wave-2"><svg viewBox="0 0 1440 320" preserveAspectRatio="none"><defs><linearGradient id="mcw2" x1="0" x2="1440" y1="0" y2="0" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#22c55e"/><stop offset="0.25" stop-color="#22d3ee"/><stop offset="0.5" stop-color="#22c55e"/><stop offset="0.75" stop-color="#22d3ee"/><stop offset="1" stop-color="#22c55e"/></linearGradient></defs><path d="M0 170 C 120 250, 240 250, 360 170 S 600 90, 720 170 S 960 250, 1080 170 S 1320 90, 1440 170" fill="none" stroke="url(#mcw2)" stroke-width="1.8"/></svg></div>
+            <div class="mc-wave mc-wave-3"><svg viewBox="0 0 1440 320" preserveAspectRatio="none"><defs><linearGradient id="mcw3" x1="0" x2="1440" y1="0" y2="0" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#d946ef"/><stop offset="0.25" stop-color="#4c8dff"/><stop offset="0.5" stop-color="#d946ef"/><stop offset="0.75" stop-color="#4c8dff"/><stop offset="1" stop-color="#d946ef"/></linearGradient></defs><path d="M0 150 C 120 90, 240 90, 360 150 S 600 210, 720 150 S 960 90, 1080 150 S 1320 210, 1440 150" fill="none" stroke="url(#mcw3)" stroke-width="1.4"/></svg></div>
+        </div>
+        <% if (loginSlides.length > 1) { %>
+        <div class="login-promo-controls">
+            <button type="button" class="login-promo-nav" id="login-promo-prev" aria-label="Previous">
+                <span class="material-icons" aria-hidden="true">chevron_left</span>
+            </button>
+            <div class="login-promo-dots" id="login-promo-dots" role="tablist">
+                <% loginSlides.forEach(function(s, idx) { %>
+                <button type="button" class="login-promo-dot<%= idx === 0 ? ' is-active' : '' %>" data-slide-to="<%= idx %>" aria-label="<%= idx + 1 %>"></button>
+                <% }); %>
+            </div>
+            <button type="button" class="login-promo-nav" id="login-promo-next" aria-label="Next">
+                <span class="material-icons" aria-hidden="true">chevron_right</span>
+            </button>
+        </div>
+        <% } %>
+    </aside>
+    <% } else if (promoMode === 'single') { %>
+    <aside class="login-promo login-promo-single" id="login-promo" aria-hidden="true"></aside>
+    <% } %>
+
+    <div class="login-main">
+        <div class="login-container signup-scroll">
+            <div class="login-card">
+                <div class="login-header">
+                    <div class="login-logo">
+                        <% if (_br.logoType === 'text' && _br.logoText) { %>
+                        <span class="brand-text-logo brand-text-logo-lg"><%= _br.logoText %><% if (_br.logoTextAccent) { %><span class="brand-text-accent"><%= _br.logoTextAccent %></span><% } %></span>
+                        <% } else if (_br.logoType === 'svg' && _br.logoSvg) { %>
+                        <span class="login-logo-svg"><%- _br.logoSvg %></span>
+                        <% } else if (_br.logoType === 'image' && _br.logoUrl) { %>
+                        <img src="<%= _br.logoUrl %>" alt="<%= _app %>" class="login-logo-img">
+                        <span class="mc-login-wordmark"><%= _app %></span>
+                        <% } else { %>
+                        <span class="material-icons">dns</span>
+                        <span class="login-logo-text"><%= _app %></span>
+                        <% } %>
+                    </div>
+                    <h1 class="login-title">Create your account</h1>
+                    <p class="login-subtitle">Hosted remote desktop and Control Hub. Choose a plan &mdash; a trial starts immediately. Pay with BTC, LTC, USDT (ERC20/TRC20) or USDC, now or any time from your account.</p>
+                </div>
+
+                <% if (signupDisabled) { %>
+                <div class="login-error signup-error">
+                    <span class="material-icons">error</span>
+                    <span>Public signup is currently disabled. Contact support@mindcore.network.</span>
+                </div>
+                <p class="login-signup-link"><a href="/login">Back to login</a></p>
+                <% } else { %>
+                <div id="signup-error" class="login-error signup-error" hidden></div>
+                <form id="signup-form" class="login-form signup-form">
+                    <input type="hidden" name="_csrf" value="<%= typeof csrfToken !== 'undefined' ? csrfToken : '' %>">
+                    <div class="form-group"><label class="form-label"><span class="material-icons" style="font-size: 16px;">person</span>Full name</label>
+                        <input class="form-input" name="name" required maxlength="80" autocomplete="name" placeholder="Your full name"></div>
+                    <div class="form-group"><label class="form-label"><span class="material-icons" style="font-size: 16px;">mail</span>Email</label>
+                        <input class="form-input" type="email" name="email" required maxlength="120" autocomplete="email" placeholder="you@company.com"></div>
+                    <div class="form-group"><label class="form-label"><span class="material-icons" style="font-size: 16px;">business</span>Company (optional)</label>
+                        <input class="form-input" name="company" maxlength="80" placeholder="Company name"></div>
+                    <div class="form-group"><label class="form-label"><span class="material-icons" style="font-size: 16px;">event</span>Billing period</label>
+                        <select class="form-input" name="interval" id="signup-interval">
+                            <option value="monthly">Monthly</option>
+                            <option value="yearly">Yearly (2 months free at list prices)</option>
+                        </select>
+                    </div>
+      <div class="signup-plans" id="signup-plans">
+        <% (plans || []).forEach(function (p, i) { %>
+        <label class="signup-plan">
+          <input type="radio" name="plan_id" value="<%= p.id %>" <%= i===0 ? 'checked' : '' %>>
+          <strong class="signup-plan-name"><%= p.name %></strong>
+          <span class="signup-price" data-monthly="<%= p.price_monthly %>" data-yearly="<%= p.price_yearly %>" data-currency="<%= p.currency %>"><%= p.currency %> <%= p.price_monthly %>/mo</span>
+          <div class="signup-hint"><%= p.description %> · <%= p.user_limit || 0 %> account<%= p.user_limit === 1 ? '' : 's' %> · <% if (p.device_limit) { %><%= p.device_limit %> devices<% } else { %>unlimited devices<% } %> · <% if (p.session_limit) { %><%= p.session_limit %> session<%= p.session_limit === 1 ? '' : 's' %><% } else { %>unlimited sessions<% } %></div>
+        </label>
+        <% }) %>
+      </div>
+      <% if (typeof payMethods !== 'undefined' && payMethods.length) { %>
+      <div class="form-group"><label class="form-label" for="signup-pay"><span class="material-icons" style="font-size: 16px;">payments</span>Payment</label>
+        <select class="form-input" name="pay_method" id="signup-pay">
+          <option value="trial">Start the free trial — pay later</option>
+          <% payMethods.forEach(function (m) { %>
+          <option value="<%= m.id %>">Pay now with <%= m.symbol %> — <%= m.network %></option>
+          <% }) %>
+        </select>
+        <p class="signup-hint">Pay with BTC, LTC, USDT (ERC20/TRC20), USDC. Crypto is sent straight to our wallet and verified on-chain; your plan activates automatically once it confirms.</p>
+      </div>
+      <% } %>
+                    <button type="submit" class="btn btn-primary btn-full login-btn" id="signup-submit">Create account</button>
+                </form>
+                <div id="signup-result" class="signup-success" hidden></div>
+                <p class="login-signup-link"><a href="/login">Already have an account? Sign in</a></p>
+                <% } %>
+
+                <div class="login-footer">
+                    <% if (_br.footerText) { %>
+                    <p class="login-footer-custom"><%= _br.footerText %></p>
+                    <% } %>
+                    <% if (_br.showPoweredBy !== 'false') { %>
+                    <p><%= _app %><% if (typeof appVersion !== 'undefined') { %> v<%= appVersion %><% } %></p>
+                    <% } %>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script nonce="<%= typeof cspNonce !== 'undefined' ? cspNonce : '' %>">
+    window.__csrfToken = <%- JSON.stringify(typeof csrfToken !== 'undefined' ? csrfToken : '') %>;
+    </script>
+    <script src="/js/promo-carousel.js?v=<%= typeof cacheVersion !== 'undefined' ? cacheVersion : '1' %>"></script>
+    <script src="/js/signup.js?v=<%= typeof cacheVersion !== 'undefined' ? cacheVersion : '1' %>"></script>
+</body>
+</html>

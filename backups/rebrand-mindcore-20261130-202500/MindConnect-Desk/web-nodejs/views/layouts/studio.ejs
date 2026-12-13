@@ -1,0 +1,57 @@
+<%# Audit M11 (2026-11-13): data embedded in inline script blocks must not be
+    able to close the block. Uses the server helper when present, with an
+    equivalent fallback for standalone template rendering (tests/previews). %>
+<% var bdJson = (typeof safeJsonScript === 'function') ? safeJsonScript : function (v) {
+    return JSON.stringify(v === undefined ? null : v)
+        .replace(/</g, '\\u003c').replace(/>/g, '\\u003e').replace(/&/g, '\\u0026');
+}; %>
+<!DOCTYPE html>
+<html lang="<%= lang || 'en' %>">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="robots" content="noindex, nofollow">
+    <title><%= typeof title !== 'undefined' ? title + ' - ' : '' %><%= appName %></title>
+    
+    <!-- Favicon -->
+    <link rel="icon" type="image/svg+xml" href="/branding/favicon.svg">
+    
+    <!-- Stylesheets -->
+    <link rel="stylesheet" href="/css/main.css?v=<%= cacheVersion %>">
+    <link rel="stylesheet" href="/css/theme.css?v=<%= cacheVersion %>">
+    <link rel="stylesheet" href="/css/branding.css?v=<%= typeof brandingRevision !== 'undefined' ? brandingRevision : cacheVersion %>">
+    <% if (typeof pageStyles !== 'undefined' && pageStyles.length) { %>
+        <% pageStyles.forEach(style => { %>
+    <link rel="stylesheet" href="/css/<%= style %>.css?v=<%= cacheVersion %>">
+        <% }); %>
+    <% } %>
+    <style>
+        html, body { margin: 0; padding: 0; height: 100%; overflow: hidden; }
+        .studio-fullpage { display: flex; flex-direction: column; height: 100vh; }
+    </style>
+</head>
+<body>
+    <div class="studio-fullpage">
+        <%- body %>
+    </div>
+    
+    <!-- Scripts -->
+    <script nonce="<%= cspNonce %>">
+        window.BetterDesk = {
+            lang: '<%= lang || "en" %>',
+            translations: <%- bdJson(translations || {}) %>,
+            cacheVersion: '<%= cacheVersion %>',
+            csrfToken: '<%= typeof csrfToken !== "undefined" ? csrfToken : "" %>',
+            user: <%- bdJson(user || null) %>,
+            branding: <%- bdJson(branding || {}) %>
+        };
+    </script>
+    <script src="/js/i18n-client.js?v=<%= cacheVersion %>"></script>
+    <script src="/js/toast.js?v=<%= cacheVersion %>"></script>
+    <% if (typeof pageScripts !== 'undefined' && pageScripts.length) { %>
+        <% pageScripts.forEach(script => { %>
+    <script src="/js/<%= script %>.js?v=<%= cacheVersion %>"></script>
+        <% }); %>
+    <% } %>
+</body>
+</html>

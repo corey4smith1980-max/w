@@ -1,0 +1,69 @@
+<%- include('layouts/main', {
+    title: 'Android app updates',
+    pageStyles: ['pages'],
+    pageScripts: [],
+    currentPage: 'settings',
+    breadcrumb: [{ label: 'Settings', href: '/settings' }, { label: 'Android app updates' }],
+    body: `
+        <div class="page-header">
+            <h1 class="page-title">Android app updates</h1>
+            <p class="page-subtitle">Every new APK build is published to the public downloads portal and written into <a href="/downloads/latest.json">/downloads/latest.json</a>. Enrolled apps check that manifest from Settings &gt; Check for update. Use Push to tell online devices to download and install now.</p>
+        </div>
+        <div class="card" style="padding:24px;max-width:880px;">
+            <h2 style="margin-top:0;">Current manifest</h2>
+            <pre id="apk-manifest" style="white-space:pre-wrap;word-break:break-all;background:rgba(0,0,0,0.25);padding:16px;border-radius:8px;">Loading…</pre>
+            <div id="apk-files" style="margin:16px 0;"></div>
+            <div style="display:flex;gap:12px;flex-wrap:wrap;">
+                <button type="button" class="btn btn-secondary" id="apk-refresh">Refresh</button>
+                <button type="button" class="btn btn-secondary" id="apk-sync">Sync from GitHub releases</button>
+                <button type="button" class="btn btn-primary" id="apk-push">Push update to online apps</button>
+            </div>
+            <p id="apk-status" style="margin-top:16px;"></p>
+        </div>
+        <script>
+        (function () {
+            const csrf = (window.BetterDesk && window.BetterDesk.csrfToken) || '';
+            const headers = { 'Accept': 'application/json', 'Content-Type': 'application/json' };
+            if (csrf) headers['X-CSRF-Token'] = csrf;
+            const statusEl = document.getElementById('apk-status');
+            function setStatus(msg, ok) {
+                statusEl.textContent = msg || '';
+                statusEl.style.color = ok === false ? '#f87171' : '#86efac';
+            }
+            async function load() {
+                const res = await fetch('/api/agent-updates/status', { credentials: 'same-origin' });
+                const data = await res.json();
+                document.getElementById('apk-manifest').textContent = data.manifest
+                    ? JSON.stringify(data.manifest, null, 2)
+                    : 'No latest.json yet. Build the APK or click Sync from GitHub.';
+                const files = (data.files || []).map(function (f) {
+                    return '<div><a href="' + f.url + '">' + f.name + '</a> — ' + Math.round(f.size / 1048576) + ' MB — ' + f.mtime + '</div>';
+                }).join('');
+                document.getElementById('apk-files').innerHTML = files || '';
+            }
+            document.getElementById('apk-refresh').addEventListener('click', function () {
+                load().catch(function (e) { setStatus(e.message, false); });
+            });
+            document.getElementById('apk-sync').addEventListener('click', async function () {
+                setStatus('Syncing…');
+                try {
+                    const res = await fetch('/api/agent-updates/sync-github', { method: 'POST', credentials: 'same-origin', headers, body: '{}' });
+                    const data = await res.json();
+                    setStatus(data.synced ? 'Published ' + (data.manifest && data.manifest.filename) : (data.reason || 'No new APK'), data.success !== false);
+                    await load();
+                } catch (e) { setStatus(e.message, false); }
+            });
+            document.getElementById('apk-push').addEventListener('click', async function () {
+                setStatus('Pushing…');
+                try {
+                    const res = await fetch('/api/agent-updates/push', { method: 'POST', credentials: 'same-origin', headers, body: '{}' });
+                    const data = await res.json();
+                    setStatus('Pushed to ' + (data.pushed || 0) + ' device(s)' + ((data.failed && data.failed.length) ? '; failed: ' + data.failed.map(function (f) { return f.id + ' (' + f.error + ')'; }).join(', ') : ''), !!data.success);
+                    await load();
+                } catch (e) { setStatus(e.message, false); }
+            });
+            load().catch(function (e) { setStatus(e.message, false); });
+        })();
+        </script>
+    `
+}) %>

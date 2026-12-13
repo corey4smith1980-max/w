@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title><%= title || 'MindCore-Desk' %></title>
+  <meta name="description" content="MindCore-Desk is secure remote desktop and unattended device control for teams that need to operate their own machines — desktops, servers, and mobile.">
+  <link rel="icon" type="image/png" sizes="32x32" href="/img/mindcore/favicon-32.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="/img/mindcore/apple-touch-icon.png">
+  <meta name="theme-color" content="#0b1024">
+  <meta property="og:site_name" content="MindCore">
+  <meta property="og:title" content="<%= title || 'MindCore-Desk' %>">
+  <meta property="og:image" content="/img/mindcore/og-image.jpg">
+  <link rel="stylesheet" href="/css/mindcore-public.css">
+</head>
+<body>
+  <header class="pub-header">
+    <div class="pub-wrap pub-nav">
+      <a class="pub-brand" href="/">
+        <img src="/img/mindcore/mindcore-desk-logo.png" alt="MindCore-Desk">
+        <span>MindCore-Desk</span>
+      </a>
+      <nav class="pub-links">
+        <a href="/product" class="hide-sm <%= page === 'product' ? 'active' : '' %>">Product</a>
+        <a href="/pricing" class="<%= page === 'pricing' ? 'active' : '' %>">Pricing</a>
+        <a href="/downloads" class="<%= page === 'downloads' ? 'active' : '' %>">Downloads</a>
+        <a href="/about" class="hide-sm <%= page === 'about' ? 'active' : '' %>">About</a>
+        <a href="/contact" class="hide-sm <%= page === 'contact' ? 'active' : '' %>">Contact</a>
+        <a class="btn btn-ghost" href="/login">Sign in</a>
+        <a class="btn btn-primary" href="/signup">Start free trial</a>
+      </nav>
+    </div>
+  </header>
+  <main>

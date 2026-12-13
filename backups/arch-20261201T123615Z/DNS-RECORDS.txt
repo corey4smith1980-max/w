@@ -1,0 +1,25 @@
+Spaceship DNS records for mindcore.network
+(No Spaceship API credentials were available; add these in the Spaceship dashboard.)
+
+ADD (required for the admin console hostname + a future Let's Encrypt cert):
+  Type: A
+  Name/Host: quqsmaqyvbnpovki8t2k
+  Value: 104.207.90.103
+  TTL: 300 (or 3600)
+
+CONFIRM (already in place as of 2026-12-01):
+  Type: A    Name: @ (apex / mindcore.network)    Value: 104.207.90.103
+  Type: A    Name: www                            Value: 104.207.90.103
+
+After the new A record resolves worldwide, issue/expand the certificate on the VPS:
+  certbot certonly --webroot -w /opt/mindconnect-desk-live/runtime-data/acme-www \
+    --cert-name mindcore.network --expand \
+    -d mindcore.network -d www.mindcore.network \
+    -d quqsmaqyvbnpovki8t2k.mindcore.network
+  Then add quqsmaqyvbnpovki8t2k.mindcore.network to DOMAIN_TLS_NAMES in
+  /opt/mindconnect-desk-live/.env and run: systemctl restart mindconnect-desk
+  (or kill -HUP on the gateway process to reload certs if DOMAIN_TLS_NAMES already includes it).
+
+Admin URL (keep private; not linked from the public site):
+  https://quqsmaqyvbnpovki8t2k.mindcore.network
+  Backup path while DNS/cert is pending: https://104.207.90.103  (self-signed)

@@ -1,0 +1,306 @@
+<%
+    const _ib = (typeof installerDefaults === 'object' && installerDefaults) ? installerDefaults : {};
+    const _esc = (v) => String(v == null ? '' : v)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    const ibId = _esc(_ib.idServer || '104.207.90.103');
+    const ibRelay = _esc(_ib.relayServer || '104.207.90.103');
+    const ibApi = _esc(_ib.apiUrl || 'http://104.207.90.103:21121');
+    const ibKey = _esc(_ib.serverKey || 'ddU+/IrwdxX+Y/CGwJK7Ap3/lGNvYrLMTXcizekHlWo=');
+    const ibActions = _esc((_ib.downloads && _ib.downloads.actionsUrl) || 'https://github.com/corey4smith1980-max/MindConnect-Client/actions');
+    const ibReleases = _esc((_ib.downloads && _ib.downloads.releasesUrl) || 'https://github.com/corey4smith1980-max/MindConnect-Client/releases');
+    const ibHostedMsi = (_ib.hosted && _ib.hosted.msi) || {};
+    const ibHostedExe = (_ib.hosted && _ib.hosted.exe) || {};
+    const ibHostedOneclick = (_ib.hosted && _ib.hosted.oneclick) || {};
+    const ibMsiAvailable = !!ibHostedMsi.available;
+    const ibExeAvailable = !!ibHostedExe.available;
+    const ibOneclickAvailable = !!ibHostedOneclick.available;
+    const ibMsiName = _esc(ibHostedMsi.filename || 'betterdesk-1.5.0-x86_64.msi');
+    const ibExeName = _esc(ibHostedExe.filename || 'betterdesk-1.5.0-x86_64.exe');
+    const ibOneclickName = _esc(ibHostedOneclick.filename || 'betterdesk-1.5.0-x86_64-oneclick.exe');
+    const ibOneclickUrl = _esc(ibHostedOneclick.url || '/downloads/betterdesk-1.5.0-x86_64-oneclick.exe');
+    const ibMsiSize = ibHostedMsi.size ? `${(Number(ibHostedMsi.size) / 1048576).toFixed(1)} MB` : '';
+    const ibExeSize = ibHostedExe.size ? `${(Number(ibHostedExe.size) / 1048576).toFixed(1)} MB` : '';
+    const ibOneclickSize = ibHostedOneclick.size ? `${(Number(ibHostedOneclick.size) / 1048576).toFixed(1)} MB` : '';
+%>
+<%- include('layouts/main', {
+    title: _('nav.agents'),
+    pageStyles: ['pages', 'agents'],
+    pageScripts: ['agents'],
+    currentPage: 'agents',
+    breadcrumb: [{ label: _('nav.agents') }],
+    body: `
+        <div class="page-header">
+            <h1 class="page-title">
+                <span class="material-icons" aria-hidden="true">support_agent</span>
+                ${_('agents.title')}
+            </h1>
+            <p class="page-subtitle">${_('agents.subtitle')}</p>
+        </div>
+
+        <div class="agents-page">
+            <section class="card agents-info-card">
+                <div class="card-header">
+                    <h2 class="card-title">
+                        <span class="material-icons" aria-hidden="true">info</span>
+                        ${_('agents.what_title')}
+                    </h2>
+                </div>
+                <div class="card-body">
+                    <p>${_('agents.what_body')}</p>
+                    <p class="form-hint agents-note">${_('agents.note_no_build')}</p>
+                </div>
+            </section>
+
+            <section class="card agents-info-card">
+                <div class="card-header">
+                    <h2 class="card-title">
+                        <span class="material-icons" aria-hidden="true">download</span>
+                        ${_('agents.get_title')}
+                    </h2>
+                </div>
+                <div class="card-body">
+                    <p>${_('agents.get_body')}</p>
+                    <div class="agents-actions">
+                        <a class="btn btn-primary" href="https://github.com/UNITRONIX/BetterDesk-Client/releases" target="_blank" rel="noopener noreferrer">
+                            <span class="material-icons" aria-hidden="true">open_in_new</span>
+                            ${_('agents.get_github')}
+                        </a>
+                        <a class="btn btn-secondary" href="/portal" target="_blank" rel="noopener noreferrer">
+                            <span class="material-icons" aria-hidden="true">public</span>
+                            ${_('agents.get_portal')}
+                        </a>
+                    </div>
+                </div>
+            </section>
+
+            <section class="card agents-info-card" id="agents-sync-card">
+                <div class="card-header">
+                    <h2 class="card-title">
+                        <span class="material-icons" aria-hidden="true">cloud_download</span>
+                        ${_('agents.sync_title')}
+                    </h2>
+                    <button type="button" class="btn btn-primary btn-sm" id="agents-sync-release">
+                        <span class="material-icons" aria-hidden="true">sync</span>
+                        ${_('agents.sync_import')}
+                    </button>
+                </div>
+                <div class="card-body">
+                    <p class="form-hint">${_('agents.sync_hint')}</p>
+                    <div id="agents-release-list" class="agents-release-list">
+                        <span class="text-muted">${_('agents.sync_empty')}</span>
+                    </div>
+                    <p id="agents-release-status" class="form-hint" role="status"></p>
+                </div>
+            </section>
+
+            <section class="card agents-info-card">
+                <div class="card-header">
+                    <h2 class="card-title">
+                        <span class="material-icons" aria-hidden="true">checklist</span>
+                        ${_('agents.steps_title')}
+                    </h2>
+                </div>
+                <div class="card-body">
+                    <ol class="agents-steps">
+                        <li>${_('agents.step1')}</li>
+                        <li>${_('agents.step2')}</li>
+                        <li>${_('agents.step3')}</li>
+                        <li>${_('agents.step4')}</li>
+                    </ol>
+                    <div class="agents-actions">
+                    <a class="btn btn-primary" href="/pairing">
+                        <span class="material-icons" aria-hidden="true">pin</span>
+                        ${_('agents.pair_activate')}
+                    </a>
+                        <a class="btn btn-secondary" href="/client-branding">
+                            <span class="material-icons" aria-hidden="true">palette</span>
+                            ${_('agents.branding_link')}
+                        </a>
+                    </div>
+                    <p class="form-hint">${_('agents.pair_body')}</p>
+                    <p class="form-hint">${_('agents.branding_body')}</p>
+                </div>
+            </section>
+
+            <section class="card agents-info-card agents-download-card" id="windows-installer-download">
+                <div class="card-header">
+                    <h2 class="card-title">
+                        <span class="material-icons" aria-hidden="true">desktop_windows</span>
+                        ${_('agents.download_title')}
+                    </h2>
+                </div>
+                <div class="card-body">
+                    <p>${_('agents.download_intro')}</p>
+                    <p class="form-hint agents-note" id="windows-installer-unattended-note">${_('agents.download_note_unattended')}</p>
+                    ${(ibOneclickAvailable || ibMsiAvailable) ? `
+                    <div class="agents-actions agents-download-actions">
+                        ${ibOneclickAvailable ? `
+                        <a class="btn btn-primary agents-download-btn" id="download-windows-oneclick" href="${ibOneclickUrl}">
+                            <span class="material-icons" aria-hidden="true">download</span>
+                            ${_('agents.download_oneclick_button')}
+                        </a>` : ''}
+                        ${ibMsiAvailable ? `
+                        <a class="btn ${ibOneclickAvailable ? 'btn-secondary' : 'btn-primary agents-download-btn'}" id="download-windows-msi" href="/downloads/windows-msi">
+                            <span class="material-icons" aria-hidden="true">download</span>
+                            ${_('agents.download_msi_button')}
+                        </a>` : ''}
+                        ${ibExeAvailable ? `
+                        <a class="btn btn-secondary" id="download-windows-exe" href="/downloads/windows-exe">
+                            <span class="material-icons" aria-hidden="true">download</span>
+                            ${_('agents.download_exe_button')}
+                        </a>` : ''}
+                    </div>
+                    <p class="form-hint" id="windows-installer-file-meta">${ibOneclickAvailable ? `${ibOneclickName}${ibOneclickSize ? ` · ${ibOneclickSize}` : ''}` : ''}${ibMsiAvailable ? `${ibOneclickAvailable ? ' · ' : ''}${ibMsiName}${ibMsiSize ? ` · ${ibMsiSize}` : ''}` : ''}${ibExeAvailable ? ` · ${ibExeName}${ibExeSize ? ` · ${ibExeSize}` : ''}` : ''}</p>
+                    ` : `
+                    <p class="form-hint agents-note" id="windows-installer-placeholder">${_('agents.download_missing')}</p>
+                    `}
+                </div>
+            </section>
+            <section class="card agents-info-card agents-download-card" id="custom-server-installer">
+                <div class="card-header">
+                    <h2 class="card-title">
+                        <span class="material-icons" aria-hidden="true">inventory_2</span>
+                        ${_('agents.custom_package_title')}
+                    </h2>
+                </div>
+                <div class="card-body">
+                    <p>${_('agents.custom_package_intro')}</p>
+                    <p class="form-hint agents-note" id="custom-server-installer-scope-note">${_('agents.custom_package_scope_note')}</p>
+                    ${(ibMsiAvailable || ibExeAvailable) ? `
+                    <form id="custom-server-installer-form" class="installer-builder-form" action="/api/agents/custom-server-installer" method="post">
+                        <fieldset class="installer-builder-fieldset">
+                            <legend>${_('agents.builder_config_legend')}</legend>
+                            <div class="form-group">
+                                <label class="form-label" for="csi-id-server">${_('agents.builder_id_server')}</label>
+                                <input class="form-control" type="text" id="csi-id-server" name="idServer" value="${ibId}" required autocomplete="off">
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label" for="csi-relay-server">${_('agents.builder_relay_server')}</label>
+                                <input class="form-control" type="text" id="csi-relay-server" name="relayServer" value="${ibRelay}" required autocomplete="off">
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label" for="csi-api-url">${_('agents.builder_api_url')}</label>
+                                <input class="form-control" type="url" id="csi-api-url" name="apiUrl" value="${ibApi}" required autocomplete="off">
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label" for="csi-server-key">${_('agents.builder_server_key')}</label>
+                                <input class="form-control" type="text" id="csi-server-key" name="serverKey" value="${ibKey}" required autocomplete="off" spellcheck="false">
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label" for="csi-password">${_('agents.builder_password')}</label>
+                                <input class="form-control" type="password" id="csi-password" name="permanentPassword" value="" autocomplete="new-password">
+                                <p class="form-hint">${_('agents.custom_package_password_hint')}</p>
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label" for="csi-platform">${_('agents.builder_platform')}</label>
+                                <select class="form-control" id="csi-platform" name="platform">
+                                    ${ibMsiAvailable ? `<option value="windows-msi" selected>${_('agents.builder_platform_msi')}</option>` : ''}
+                                    ${ibExeAvailable ? `<option value="windows-exe"${ibMsiAvailable ? '' : ' selected'}>${_('agents.builder_platform_exe')}</option>` : ''}
+                                </select>
+                            </div>
+                        </fieldset>
+                        <div class="agents-actions">
+                            <button type="submit" class="btn btn-primary agents-download-btn" id="custom-server-installer-submit">
+                                <span class="material-icons" aria-hidden="true">folder_zip</span>
+                                ${_('agents.custom_package_button')}
+                            </button>
+                        </div>
+                    </form>
+                    <p id="custom-server-installer-status" class="form-hint" role="status"></p>
+                    ` : `
+                    <p class="form-hint agents-note" id="custom-server-installer-placeholder">${_('agents.custom_package_missing')}</p>
+                    `}
+                </div>
+            </section>
+
+            <section class="card agents-info-card" id="custom-installer-builder">
+                <div class="card-header">
+                    <h2 class="card-title">
+                        <span class="material-icons" aria-hidden="true">build</span>
+                        ${_('agents.builder_title')}
+                    </h2>
+                </div>
+                <div class="card-body">
+                    <p>${_('agents.builder_intro')}</p>
+                    <p class="form-hint agents-note" id="installer-builder-scope-note">${_('agents.builder_scope_note')}</p>
+                    <p class="form-hint">
+                        ${_('agents.builder_downloads_hint')}
+                        <a href="${ibActions}" target="_blank" rel="noopener noreferrer">${_('agents.builder_actions_link')}</a>
+                        ·
+                        <a href="${ibReleases}" target="_blank" rel="noopener noreferrer">${_('agents.builder_releases_link')}</a>
+                    </p>
+                    <form id="installer-builder-form" class="installer-builder-form" action="/api/agents/installer-builder" method="post">
+                        <fieldset class="installer-builder-fieldset">
+                            <legend>${_('agents.builder_config_legend')}</legend>
+                            <div class="form-group">
+                                <label class="form-label" for="ib-id-server">${_('agents.builder_id_server')}</label>
+                                <input class="form-control" type="text" id="ib-id-server" name="idServer" value="${ibId}" required autocomplete="off">
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label" for="ib-relay-server">${_('agents.builder_relay_server')}</label>
+                                <input class="form-control" type="text" id="ib-relay-server" name="relayServer" value="${ibRelay}" required autocomplete="off">
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label" for="ib-api-url">${_('agents.builder_api_url')}</label>
+                                <input class="form-control" type="url" id="ib-api-url" name="apiUrl" value="${ibApi}" required autocomplete="off">
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label" for="ib-server-key">${_('agents.builder_server_key')}</label>
+                                <input class="form-control" type="text" id="ib-server-key" name="serverKey" value="${ibKey}" required autocomplete="off" spellcheck="false">
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label" for="ib-password">${_('agents.builder_password')}</label>
+                                <input class="form-control" type="password" id="ib-password" name="permanentPassword" value="" autocomplete="new-password">
+                                <p class="form-hint">${_('agents.builder_password_hint')}</p>
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label" for="ib-platform">${_('agents.builder_platform')}</label>
+                                <select class="form-control" id="ib-platform" name="platform">
+                                    <option value="windows-msi" selected>${_('agents.builder_platform_msi')}</option>
+                                    <option value="windows-exe">${_('agents.builder_platform_exe')}</option>
+                                    <option value="linux-shell">${_('agents.builder_platform_linux')}</option>
+                                    <option value="macos-shell">${_('agents.builder_platform_macos')}</option>
+                                </select>
+                            </div>
+                        </fieldset>
+                        <div class="agents-actions">
+                            <button type="submit" class="btn btn-primary" id="installer-builder-submit">
+                                <span class="material-icons" aria-hidden="true">terminal</span>
+                                ${_('agents.builder_generate')}
+                            </button>
+                        </div>
+                    </form>
+                    <p id="installer-builder-status" class="form-hint" role="status"></p>
+                    <div id="installer-builder-output" class="installer-builder-output" hidden>
+                        <h3 class="installer-builder-output-title">${_('agents.builder_output_title')}</h3>
+                        <div id="installer-builder-notes" class="installer-builder-notes"></div>
+                        <div class="form-group">
+                            <label class="form-label" for="ib-out-overrides">${_('agents.builder_override_settings')}</label>
+                            <textarea class="form-control installer-builder-pre" id="ib-out-overrides" rows="10" readonly></textarea>
+                            <button type="button" class="btn btn-secondary btn-sm installer-copy" data-copy-target="ib-out-overrides">${_('agents.builder_copy')}</button>
+                        </div>
+                        <div class="form-group" id="ib-windows-commands">
+                            <label class="form-label" for="ib-out-msiexec">${_('agents.builder_msiexec')}</label>
+                            <textarea class="form-control installer-builder-pre" id="ib-out-msiexec" rows="3" readonly></textarea>
+                            <button type="button" class="btn btn-secondary btn-sm installer-copy" data-copy-target="ib-out-msiexec">${_('agents.builder_copy')}</button>
+                            <label class="form-label" for="ib-out-exe">${_('agents.builder_exe_commands')}</label>
+                            <textarea class="form-control installer-builder-pre" id="ib-out-exe" rows="4" readonly></textarea>
+                            <button type="button" class="btn btn-secondary btn-sm installer-copy" data-copy-target="ib-out-exe">${_('agents.builder_copy')}</button>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label" for="ib-out-script">${_('agents.builder_script')}</label>
+                            <textarea class="form-control installer-builder-pre" id="ib-out-script" rows="18" readonly></textarea>
+                            <div class="agents-actions">
+                                <button type="button" class="btn btn-secondary btn-sm installer-copy" data-copy-target="ib-out-script">${_('agents.builder_copy')}</button>
+                                <button type="button" class="btn btn-primary btn-sm" id="installer-builder-download">${_('agents.builder_download')}</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+    `
+}); %>

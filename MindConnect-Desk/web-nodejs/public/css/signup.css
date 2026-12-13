@@ -1,0 +1,131 @@
+/*
+ * Sign-up page — layered on top of login.css + mindcore-brand.css so it looks and
+ * animates like the login page (split promo/waves + brand card). Only the extras
+ * the sign-up form needs (long scrolling form column, plan cards, result box) live here.
+ */
+.signup-page [hidden] { display: none !important; }
+
+/* Form column: login's column is a fixed-height, non-scrolling card; the sign-up
+   form is longer, so the column scrolls inside while the aurora + gradient edge stay put. */
+@media (min-width: 901px) {
+    .login-page.signup-page.login-layout-single,
+    .login-page.signup-page.login-layout-slides {
+        grid-template-columns: minmax(0, 1fr) clamp(440px, 37%, 580px);
+    }
+    .signup-page .login-main .signup-scroll {
+        height: 100%;
+        overflow-y: auto;
+        overflow-x: hidden;
+        display: block;
+        scrollbar-width: thin;
+        scrollbar-color: rgba(120, 135, 210, 0.45) transparent;
+    }
+    .signup-page .login-main .signup-scroll .login-card {
+        height: auto;
+        min-height: 100%;
+        overflow: visible;
+        padding: clamp(24px, 4vh, 44px) clamp(20px, 7%, 40px);
+    }
+}
+.signup-page.login-layout-classic .login-container { max-width: 560px; }
+.signup-page.login-layout-classic .login-card { margin: 24px 0; }
+
+/* Mobile: promo hidden (same as login) — let the page scroll normally */
+@media (max-width: 900px) {
+    html:has(body.signup-page) { height: auto; overflow: auto; }
+    body.signup-page { height: auto; overflow: auto; }
+    .signup-page .login-container { max-width: 560px; }
+    .signup-page .login-card {
+        background: rgba(13, 19, 40, 0.78);
+        backdrop-filter: blur(14px);
+        border-color: rgba(91, 104, 166, 0.45);
+        box-shadow: var(--mc-glow);
+    }
+    .signup-page .login-main { background: transparent; }
+    .signup-page .login-main::before, .signup-page .login-main::after { display: none; }
+}
+
+.signup-page .login-subtitle { line-height: 1.5; max-width: 38em; margin-left: auto; margin-right: auto; }
+.signup-page .login-header { margin-bottom: 20px; }
+.signup-page .login-logo-img { width: 76px !important; height: 76px !important; max-height: 76px !important; }
+.signup-page select.form-input {
+    background-color: rgba(9, 14, 32, 0.75);
+    color: var(--text-primary);
+    padding: var(--space-md);
+}
+.signup-page select.form-input option { background: #0b1024; color: #e6eaff; }
+.signup-page .login-btn { margin-top: 6px; }
+
+/* Plan cards — brand glass cards with gradient border on the selected plan */
+.signup-plans { display: grid; gap: 10px; margin: 4px 0 16px; }
+.signup-plan {
+    position: relative;
+    display: block;
+    cursor: pointer;
+    padding: 14px 44px 14px 16px;
+    border-radius: 12px;
+    border: 1px solid rgba(93, 106, 168, 0.55);
+    background: rgba(9, 14, 32, 0.75);
+    transition: border-color 0.2s ease, box-shadow 0.25s ease, transform 0.15s ease, background 0.2s ease;
+    animation: signupRise 0.5s ease both;
+}
+.signup-plan:nth-child(2) { animation-delay: 0.06s; }
+.signup-plan:nth-child(3) { animation-delay: 0.12s; }
+.signup-plan:nth-child(4) { animation-delay: 0.18s; }
+.signup-plan:nth-child(5) { animation-delay: 0.24s; }
+.signup-plan:hover { border-color: #6c8cff; transform: translateY(-1px); background: rgba(14, 22, 50, 0.85); }
+.signup-plan:has(input:checked) {
+    border-color: #6c8cff;
+    background: linear-gradient(120deg, rgba(30, 144, 255, 0.16), rgba(139, 92, 246, 0.16) 55%, rgba(34, 197, 94, 0.1));
+    box-shadow: 0 0 0 1px rgba(108, 140, 255, 0.9), 0 0 22px -4px rgba(168, 85, 247, 0.5);
+}
+.signup-plan input[type="radio"] {
+    position: absolute; right: 16px; top: 16px;
+    width: 18px; height: 18px; margin: 0;
+    accent-color: #8b5cf6; cursor: pointer;
+}
+.signup-plan-name, .signup-plan strong { display: block; font-size: 15px; color: #e6eaff; }
+.signup-price {
+    display: inline-block; margin-top: 2px; font-weight: 700;
+    background: var(--mc-text-gradient);
+    background-size: 220% 100%;
+    -webkit-background-clip: text; background-clip: text;
+    -webkit-text-fill-color: transparent; color: transparent;
+    animation: mcGradientFlow 9s ease-in-out infinite;
+}
+.signup-hint { color: #8590b8; font-size: 12px; line-height: 1.45; margin: 6px 0 0; }
+
+/* Error / success — same family as .login-error */
+.signup-page .signup-error {
+    display: flex; align-items: center; gap: var(--space-sm);
+    margin-bottom: var(--space-md);
+}
+.signup-success {
+    background: linear-gradient(120deg, rgba(34, 197, 94, 0.14), rgba(30, 144, 255, 0.1));
+    border: 1px solid rgba(34, 197, 94, 0.55);
+    color: #d6f8e3;
+    padding: 16px;
+    border-radius: 12px;
+    margin-bottom: var(--space-md);
+    font-size: var(--font-size-sm);
+    line-height: 1.5;
+    box-shadow: 0 0 22px -8px rgba(34, 197, 94, 0.5);
+    animation: signupRise 0.45s ease both;
+}
+.signup-success p { margin: 8px 0 0; }
+.signup-success a { color: #7dd3fc; word-break: break-all; }
+.signup-success a.btn { color: #fff; word-break: normal; display: block; text-align: center; text-decoration: none; }
+.signup-success code { background: rgba(0, 0, 0, 0.3); padding: 1px 6px; border-radius: 4px; }
+
+.signup-page .login-signup-link { margin: 16px 0 0; text-align: center; }
+.signup-page .login-signup-link a { color: var(--text-link); text-decoration: none; }
+.signup-page .login-signup-link a:hover { text-decoration: underline; }
+.signup-page .login-footer { margin-top: 18px; }
+
+@keyframes signupRise {
+    from { opacity: 0; transform: translateY(8px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+@media (prefers-reduced-motion: reduce) {
+    .signup-plan, .signup-success, .signup-price { animation: none !important; }
+}

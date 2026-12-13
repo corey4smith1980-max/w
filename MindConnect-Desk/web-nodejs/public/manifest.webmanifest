@@ -1,0 +1,15 @@
+{
+  "name": "MindCore-Desk",
+  "short_name": "MindCore-Desk",
+  "description": "MindCore-Desk remote management console",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#070b1a",
+  "theme_color": "#0b1024",
+  "icons": [
+    { "src": "/img/mindcore/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "/img/mindcore/icon-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "/img/mindcore/icon-512-maskable.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

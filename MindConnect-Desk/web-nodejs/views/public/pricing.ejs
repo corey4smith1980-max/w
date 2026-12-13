@@ -1,0 +1,40 @@
+<%- include('_head') %>
+<section class="hero">
+  <div class="pub-wrap">
+    <div class="kicker">Pricing</div>
+    <h1>Four plans. A full 14-day trial on all of them.</h1>
+    <p class="lede">Annual billing is 10× monthly — two months free. Device and account caps are real compute limits on a dedicated VPS, not marketing “unlimited.” Add-ons are available if you need more seats, devices, or sessions without jumping a tier. Mobile and other advanced features still require Professional or Enterprise.</p>
+    <p class="lede"><strong>Pay with BTC, LTC, USDT (ERC20/TRC20), USDC.</strong> Payments go straight to our own wallets and are verified on-chain; your plan activates automatically once the payment confirms.</p>
+  </div>
+</section>
+<section class="section">
+  <div class="pub-wrap grid grid-4">
+    <% (plans || []).forEach(function (plan) { %>
+      <article class="card plan <%= plan.highlighted ? 'featured' : '' %>">
+        <% if (plan.highlighted) { %><div class="badge">Most popular</div><% } %>
+        <% if (plan.mobile) { %><div class="badge" style="margin-left:6px">Includes mobile</div><% } %>
+        <h3><%= plan.name %></h3>
+        <div class="price">$<%= plan.price %><span>/mo</span></div>
+        <p>$<%= plan.annual %>/yr · <%= plan.accounts %> account<%= plan.accounts === 1 ? '' : 's' %> · <%= plan.devices %> devices · <%= plan.sessions %> session<%= plan.sessions === 1 ? '' : 's' %></p>
+        <p><%= plan.blurb %></p>
+        <ul>
+          <% plan.features.forEach(function (f) { %><li><%= f %></li><% }) %>
+        </ul>
+        <a class="btn <%= plan.highlighted ? 'btn-primary' : 'btn-ghost' %>" href="/signup">Start 14-day trial</a>
+      </article>
+    <% }) %>
+  </div>
+</section>
+<section class="section">
+  <div class="pub-wrap">
+    <h2>Optional add-ons</h2>
+    <p class="lede">Stack these on any paid plan. Annual is 10× monthly. Add-ons never unlock mobile or other plan-gated advanced features — those still require upgrading to Professional or Enterprise.</p>
+    <div class="grid grid-3" style="margin-top:22px">
+      <article class="card"><h3>Extra seat</h3><div class="price">$10<span>/mo</span></div><p>$100/yr per additional admin or operator account.</p></article>
+      <article class="card"><h3>Extra devices</h3><div class="price">$2<span>/device/mo</span></div><p>Sold in 10-packs ($20/mo). Volume: $1.75/device at 100+, $1.50/device at 250+.</p></article>
+      <article class="card"><h3>Extra session</h3><div class="price">$15<span>/mo</span></div><p>$150/yr each. Available on Business and above.</p></article>
+    </div>
+    <p class="lede" style="margin-top:28px">When a subscription expires, the instance is suspended. If it is not renewed within 21 days, it is wiped and its capacity is recycled.</p>
+  </div>
+</section>
+<%- include('_foot') %>

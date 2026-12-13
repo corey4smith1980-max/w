@@ -1,0 +1,390 @@
+<%- include('layouts/main', {
+    title: title,
+    pageStyles: pageStyles,
+    pageScripts: pageScripts,
+    currentPage: currentPage,
+    breadcrumb: breadcrumb,
+    body: `
+
+<div class="commercialization-page" data-active-tab="${typeof activeTab !== 'undefined' ? activeTab : 'packages'}" data-open-settings="${typeof openBillingSettings !== 'undefined' && openBillingSettings ? '1' : '0'}">
+    <div class="page-header">
+        <h1>${activeTab === 'subscriptions' ? 'Subscriptions' : _('commercialization.tabs.' + (activeTab || 'packages'))} <span class="beta-badge" title="${_('commercialization.alpha_tooltip')}">${_('commercialization.alpha_badge')}</span></h1>
+        <p class="page-subtitle">${_('commercialization.subtitle')}</p>
+    </div>
+
+    <div id="timesync-banner" class="timesync-banner hidden"></div>
+
+    <section id="tab-packages" class="tab-panel ${activeTab === 'packages' ? '' : 'hidden'}">
+        <div class="panel-toolbar">
+            <input type="search" id="filter-package-search" class="form-input" placeholder="${_('commercialization.filters.search_placeholder')}">
+            <button type="button" class="btn btn-primary" id="btn-new-package">${_('commercialization.packages.new')}</button>
+            <button type="button" class="btn btn-secondary" id="btn-new-contract">${_('commercialization.contracts.new')}</button>
+            <button type="button" class="btn btn-ghost" id="btn-billing-settings" title="${_('commercialization.tabs.settings')}">
+                <span class="material-icons">settings</span>
+            </button>
+        </div>
+        <h3 class="section-heading">${_('commercialization.packages.heading')}</h3>
+        <div class="table-wrap devices-table-container packages-table-wrap">
+            <table class="data-table devices-table" id="packages-table">
+                <thead>
+                    <tr>
+                        <th class="sortable" data-sort="name">${_('commercialization.packages.name')}</th>
+                        <th>${_('commercialization.preview.company')}</th>
+                        <th>${_('commercialization.preview.devices')}</th>
+                        <th>${_('commercialization.packages.included_minutes')}</th>
+                        <th>${_('commercialization.preview.used')}</th>
+                        <th>${_('commercialization.preview.remaining')}</th>
+                        <th>${_('commercialization.packages.overage_rate')}</th>
+                        <th>${_('commercialization.packages.currency')}</th>
+                        <th>${_('commercialization.contracts.actions')}</th>
+                    </tr>
+                </thead>
+                <tbody></tbody>
+            </table>
+        </div>
+        <div id="packages-context-menu" class="kebab-menu devices-context-menu" hidden></div>
+
+        <h3 class="section-heading">${_('commercialization.contracts.assignments_title')}</h3>
+        <div class="panel-toolbar filters-toolbar">
+            <label class="filter-label">${_('commercialization.contracts.status')}
+                <select id="filter-contract-status" class="form-select">
+                    <option value="">${_('commercialization.filters.all_statuses')}</option>
+                    <option value="active">${_('commercialization.status.active')}</option>
+                    <option value="suspended">${_('commercialization.status.suspended')}</option>
+                </select>
+            </label>
+            <label class="filter-label">${_('commercialization.filters.search')}
+                <input type="search" id="filter-contract-search" class="form-input" placeholder="${_('commercialization.filters.search_placeholder')}">
+            </label>
+            <input type="hidden" id="filter-contract-type" value="device_group">
+        </div>
+        <div class="table-wrap">
+            <table class="data-table" id="contracts-table">
+                <thead>
+                    <tr>
+                        <th>${_('commercialization.contracts.target')}</th>
+                        <th>${_('commercialization.contracts.package')}</th>
+                        <th>${_('commercialization.contracts.remaining')}</th>
+                        <th>${_('commercialization.contracts.status')}</th>
+                        <th>${_('commercialization.contracts.validity')}</th>
+                        <th>${_('commercialization.contracts.actions')}</th>
+                    </tr>
+                </thead>
+                <tbody></tbody>
+            </table>
+        </div>
+
+        <div id="billing-settings-panel" class="card billing-settings-panel hidden" style="margin-top:1.5rem;">
+            <div class="panel-toolbar" style="justify-content:space-between;">
+                <h3 style="margin:0;">${_('commercialization.tabs.settings')}</h3>
+                <button type="button" class="btn btn-ghost btn-sm" id="btn-close-billing-settings" aria-label="${_('actions.close') || 'Close'}">
+                    <span class="material-icons">close</span>
+                </button>
+            </div>
+            <p class="text-muted">
+                <a href="/settings#time">${_('commercialization.clock.open_time_settings') || 'Open Settings → Time / timezones (NTP & billing timezone)'}</a>
+            </p>
+            <div class="card" style="margin-top: 1rem;">
+                <h3>${_('commercialization.notifications.title')}</h3>
+                <p class="text-muted">${_('commercialization.notifications.desc')}</p>
+                <p id="email-smtp-status" class="smtp-status-line"></p>
+                <p><a href="/settings#email">${_('commercialization.notifications.smtp_link')}</a></p>
+                <form id="email-notifications-form" class="settings-form">
+                    <div class="form-group">
+                        <label><input type="checkbox" id="notif-help-requests-enabled"> ${_('commercialization.notifications.help_requests_enabled')}</label>
+                    </div>
+                    <div class="form-group">
+                        <label><input type="checkbox" id="notif-assigned-operators"> ${_('commercialization.notifications.notify_assigned_operators')}</label>
+                    </div>
+                    <div class="form-group">
+                        <label><input type="checkbox" id="notif-fallback-alert"> ${_('commercialization.notifications.fallback_alert_email')}</label>
+                    </div>
+                    <div class="form-group">
+                        <label><input type="checkbox" id="notif-folder-subject"> ${_('commercialization.notifications.include_folder_in_subject')}</label>
+                    </div>
+                    <button type="button" class="btn btn-primary" id="btn-save-email-notifications">${_('commercialization.notifications.save')}</button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <section id="tab-sessions" class="tab-panel ${activeTab === 'sessions' ? '' : 'hidden'}">
+        <div class="panel-toolbar filters-toolbar">
+            <label class="filter-label">${_('commercialization.filters.organization')}
+                <select id="filter-session-org" class="form-select"></select>
+            </label>
+            <label class="filter-label">${_('commercialization.contracts.status')}
+                <select id="filter-session-status" class="form-select">
+                    <option value="">${_('commercialization.filters.all_statuses')}</option>
+                    <option value="active">${_('commercialization.status.active')}</option>
+                    <option value="pending_report">${_('commercialization.status.pending_report')}</option>
+                    <option value="closed">${_('commercialization.status.closed')}</option>
+                </select>
+            </label>
+            <label class="filter-label">${_('commercialization.sessions.device')}
+                <input type="text" id="filter-session-device" class="form-input" placeholder="${_('commercialization.filters.device_id_placeholder')}">
+            </label>
+            <button type="button" class="btn btn-secondary" id="btn-refresh-sessions">${_('commercialization.actions.refresh')}</button>
+            <button type="button" class="btn btn-secondary" id="btn-export-sessions">${_('commercialization.export.sessions_csv')}</button>
+            <button type="button" class="btn btn-secondary" id="btn-export-reports-csv">${_('commercialization.export.csv')}</button>
+            <button type="button" class="btn btn-secondary" id="btn-export-reports-pdf">${_('commercialization.export.pdf')}</button>
+        </div>
+        <div class="table-wrap">
+            <table class="data-table" id="sessions-table">
+                <thead>
+                    <tr>
+                        <th>${_('commercialization.sessions.device')}</th>
+                        <th>${_('commercialization.sessions.operator')}</th>
+                        <th>${_('commercialization.sessions.started')}</th>
+                        <th>${_('commercialization.sessions.ended')}</th>
+                        <th>${_('commercialization.sessions.duration')}</th>
+                        <th>${_('commercialization.sessions.report')}</th>
+                        <th>${_('commercialization.contracts.actions')}</th>
+                    </tr>
+                </thead>
+                <tbody></tbody>
+            </table>
+        </div>
+        <input type="hidden" id="filter-report-org" value="">
+    </section>
+
+    <section id="tab-subscriptions" class="tab-panel ${activeTab === 'subscriptions' ? '' : 'hidden'}">
+        <p class="page-subtitle">Hosted plan prices, feature flags, add-ons, and customer accounts. Payment is invoice/manual until a live processor is connected. Do not switch the provider to Stripe until you give an explicit go-ahead. Add-ons adjust seats, devices, or sessions only — they never unlock plan-gated features.</p>
+        <p id="sub-load-error" class="form-error" hidden></p>
+        <div class="panel-toolbar" style="gap:12px;flex-wrap:wrap;align-items:end">
+            <label class="filter-label">Public signup
+                <input type="checkbox" id="sub-signup-enabled"> enable /signup
+            </label>
+            <label class="filter-label">Trial days
+                <input type="number" id="sub-trial-days" class="form-input" min="0" max="90" style="width:80px">
+            </label>
+            <label class="filter-label">Retention days after expiry
+                <input type="number" id="sub-retention-days" class="form-input" min="1" max="365" style="width:80px" title="Instance stays suspended this many days, then is wiped and its IP/port returned to the pool">
+            </label>
+            <label class="filter-label">Payment provider
+                <select id="sub-provider" class="form-select">
+                    <option value="manual">Manual / invoice (default)</option>
+                    <option value="stripe">Stripe (placeholder — not connected)</option>
+                </select>
+            </label>
+            <button type="button" class="btn btn-primary" id="sub-save-settings">Save settings</button>
+            <a class="btn btn-ghost" href="/signup" target="_blank" rel="noopener">Open public signup</a>
+        </div>
+        <h2 style="margin-top:24px">Plans</h2>
+        <p>Approved catalog: Starter $29, Business $49, Professional $99, Enterprise $199 (annual = 10× monthly). Session field blank means unlimited. Changes apply to new signups immediately. Feature flags below are the source of truth for gating.</p>
+        <div class="table-wrap">
+            <table class="data-table">
+                <thead><tr><th>Name</th><th>Monthly</th><th>Yearly</th><th>Currency</th><th>Users</th><th>Devices</th><th>Sessions</th><th>Description</th></tr></thead>
+                <tbody id="sub-plans-body"></tbody>
+            </table>
+        </div>
+        <h3 style="margin-top:20px">Feature flags</h3>
+        <p class="text-muted">Check a flag to include it in that plan. Server-side middleware reads these same flags; unchecked features are denied even if the UI is bypassed.</p>
+        <div class="table-wrap" id="sub-feature-matrix"></div>
+        <p style="margin-top:12px"><button type="button" class="btn btn-primary" id="sub-save-plans">Save plans &amp; flags</button></p>
+        <h2 style="margin-top:28px">Add-ons</h2>
+        <p>Stack on any paid plan unless a plan checkbox is cleared. Extra sessions are Business+ only. Volume tiers for device packs use <code>min_devices:unit_price</code> (e.g. <code>100:1.75, 250:1.50</code>). Add-ons cannot grant feature flags.</p>
+        <div class="table-wrap">
+            <table class="data-table">
+                <thead><tr><th>Name</th><th>Monthly</th><th>Yearly</th><th>Unit</th><th>Pack size</th><th>Unit $/mo</th><th>Volume tiers</th><th>Available on</th><th>Description</th></tr></thead>
+                <tbody id="sub-addons-body"></tbody>
+            </table>
+        </div>
+        <p style="margin-top:12px"><button type="button" class="btn btn-primary" id="sub-save-addons">Save add-ons</button></p>
+        <h2 style="margin-top:28px">Accounts</h2>
+        <p class="text-muted">Expired subscriptions are suspended immediately, then wiped and their IP/port/subdomain released after the retention window if they are not renewed.</p>
+        <div class="table-wrap">
+            <table class="data-table">
+                <thead><tr><th>Username</th><th>Email</th><th>Plan</th><th>Status</th><th>Payment</th><th>Trial until</th><th>Welcome email</th><th></th></tr></thead>
+                <tbody id="sub-accounts-body"></tbody>
+            </table>
+        </div>
+        <h2 style="margin-top:28px">Instance allocations</h2>
+        <p class="text-muted">Each subscriber gets a unique internal IP from <code>10.200.200.0/23</code>, a unique high port, and an unguessable <code>*.mindcore.network</code> subdomain that reverse-proxies to their plan-scoped panel. Public access still fronts through 104.207.90.103. Suspend keeps the allocation during retention; release/wipe returns IP, port, and subdomain to the pool.</p>
+        <div class="table-wrap">
+            <table class="data-table">
+                <thead><tr><th>Subscriber</th><th>Plan</th><th>Account</th><th>Internal IP</th><th>Port</th><th>Subdomain</th><th>Instance</th><th>Retention</th><th>Actions</th></tr></thead>
+                <tbody id="sub-alloc-body"></tbody>
+            </table>
+        </div>
+
+        <h2 style="margin-top:28px" id="crypto-payments">Crypto payments</h2>
+        <p class="text-muted">Subscribers pay in BTC, LTC, USDT (TRC20 / ERC20) or USDC (ERC20) straight to these receiving addresses. Only public receiving addresses go here — never a private key or seed phrase. Every change is validated (checksum + network) and written to the audit log. Stripe stays off.</p>
+        <p id="crypto-error" class="form-error" hidden></p>
+        <div class="panel-toolbar" style="gap:12px;flex-wrap:wrap;align-items:end">
+            <label class="filter-label"><input type="checkbox" id="crypto-enabled"> Accept crypto payments</label>
+            <label class="filter-label">Quote lock (minutes)
+                <input type="number" id="crypto-ttl" class="form-input" min="10" max="120" style="width:80px"></label>
+            <label class="filter-label">BTC/LTC underpay tolerance (%)
+                <input type="number" id="crypto-tol" class="form-input" min="0" max="3" step="0.1" style="width:80px"></label>
+            <label class="filter-label">Late-payment grace (minutes)
+                <input type="number" id="crypto-grace" class="form-input" min="0" max="1440" style="width:90px"></label>
+        </div>
+        <div class="table-wrap">
+            <table class="data-table">
+                <thead><tr><th>On</th><th>Method</th><th>Network</th><th>Receiving address</th><th>Confirmations</th></tr></thead>
+                <tbody id="crypto-methods-body"></tbody>
+            </table>
+        </div>
+        <p style="margin-top:12px"><button type="button" class="btn btn-primary" id="crypto-save">Save crypto settings</button> <span class="text-muted" id="crypto-saved"></span></p>
+
+        <h3 style="margin-top:20px">Invoices</h3>
+        <div class="panel-toolbar" style="gap:12px;align-items:end">
+            <label class="filter-label">Status
+                <select id="crypto-inv-filter" class="form-select">
+                    <option value="">All</option>
+                    <option value="needs_review">Needs review</option>
+                    <option value="underpaid">Underpaid</option>
+                    <option value="confirming">Confirming</option>
+                    <option value="submitted">Submitted</option>
+                    <option value="awaiting_payment">Awaiting payment</option>
+                    <option value="paid">Paid</option>
+                    <option value="expired">Expired</option>
+                    <option value="rejected">Rejected</option>
+                </select></label>
+            <button type="button" class="btn btn-ghost" id="crypto-inv-refresh">Refresh</button>
+        </div>
+        <div class="table-wrap">
+            <table class="data-table">
+                <thead><tr><th>Invoice</th><th>Subscriber</th><th>Plan</th><th>Amount</th><th>Status</th><th>Tx</th><th>Created</th><th>Actions</th></tr></thead>
+                <tbody id="crypto-inv-body"></tbody>
+            </table>
+        </div>
+    </section>
+</div>
+
+<div class="modal-overlay" id="package-preview-modal" role="presentation">
+    <div class="modal package-preview-modal" id="package-preview-panel" role="dialog" aria-modal="true" aria-labelledby="package-preview-title">
+        <div class="modal-header package-preview-header">
+            <h2 class="modal-title" id="package-preview-title">${_('commercialization.preview.title')}</h2>
+            <button type="button" class="modal-close" id="btn-close-package-preview" aria-label="${_('actions.close') || 'Close'}">&times;</button>
+        </div>
+        <div class="modal-body package-preview-body">
+            <div class="package-preview-period">
+                <button type="button" class="btn btn-ghost btn-sm" id="btn-preview-prev-month" title="${_('commercialization.preview.prev_month')}">
+                    <span class="material-icons">chevron_left</span>
+                </button>
+                <select id="package-preview-period" class="form-select" aria-label="${_('commercialization.preview.title')}"></select>
+                <button type="button" class="btn btn-ghost btn-sm" id="btn-preview-next-month" title="${_('commercialization.preview.next_month')}">
+                    <span class="material-icons">chevron_right</span>
+                </button>
+            </div>
+            <dl class="package-preview-stats" id="package-preview-stats"></dl>
+            <p class="text-muted package-preview-hint">${_('commercialization.preview.hint')}</p>
+        </div>
+    </div>
+</div>
+
+<div class="modal-overlay" id="package-modal">
+    <div class="modal" role="dialog" aria-modal="true">
+        <div class="modal-header">
+            <h2 class="modal-title" id="package-modal-title">${_('commercialization.packages.create_title')}</h2>
+            <button type="button" class="modal-close" data-close-modal="package-modal" aria-label="${_('actions.close') || 'Close'}">&times;</button>
+        </div>
+        <div class="modal-body">
+            <div class="form-group">
+                <label class="form-label" for="package-name">${_('commercialization.packages.name')}</label>
+                <input type="text" id="package-name" class="form-input" maxlength="128" required autocomplete="off">
+            </div>
+            <div class="form-group">
+                <label class="form-label" for="package-description">${_('commercialization.packages.description')}</label>
+                <textarea id="package-description" class="form-textarea" rows="3" maxlength="512"></textarea>
+            </div>
+            <div class="form-row">
+                <div class="form-group">
+                    <label class="form-label" for="package-unit">${_('commercialization.packages.unit')}</label>
+                    <select id="package-unit" class="form-select">
+                        <option value="minutes">${_('commercialization.packages.unit_minutes')}</option>
+                        <option value="hours" selected>${_('commercialization.packages.unit_hours')}</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label class="form-label" for="package-amount">${_('commercialization.packages.included_amount')}</label>
+                    <input type="number" id="package-amount" class="form-input" value="10" min="1" step="1" required>
+                </div>
+            </div>
+            <input type="hidden" id="package-minutes" value="600">
+            <div class="form-group">
+                <label class="form-label" for="package-rounding">${_('commercialization.packages.rounding')}</label>
+                <select id="package-rounding" class="form-select">
+                    <option value="5">5</option>
+                    <option value="10" selected>10</option>
+                    <option value="20">20</option>
+                    <option value="30">30</option>
+                    <option value="custom">${_('commercialization.packages.rounding_custom')}</option>
+                </select>
+            </div>
+            <div class="form-group hidden" id="package-rounding-custom-wrap">
+                <label class="form-label" for="package-rounding-custom">${_('commercialization.packages.rounding_custom_value')}</label>
+                <input type="number" id="package-rounding-custom" class="form-input" min="1" step="1" value="15">
+            </div>
+            <div class="form-row">
+                <div class="form-group">
+                    <label class="form-label" for="package-overage">${_('commercialization.packages.overage_rate')}</label>
+                    <input type="number" id="package-overage" class="form-input" value="100" min="0" step="0.01" required>
+                </div>
+                <div class="form-group">
+                    <label class="form-label" for="package-currency">${_('commercialization.packages.currency')}</label>
+                    <input type="text" id="package-currency" class="form-input" value="USD" maxlength="8" required>
+                </div>
+            </div>
+            <p id="package-modal-error" class="form-error hidden"></p>
+        </div>
+        <div class="modal-footer">
+            <button type="button" class="btn btn-secondary" data-close-modal="package-modal">${_('commercialization.form.cancel')}</button>
+            <button type="button" class="btn btn-primary" id="package-modal-submit">${_('commercialization.packages.create_submit')}</button>
+        </div>
+    </div>
+</div>
+
+<div class="modal-overlay" id="assign-modal">
+    <div class="modal modal-wide" role="dialog" aria-modal="true">
+        <div class="modal-header">
+            <h2 class="modal-title" id="assign-modal-title">${_('commercialization.assign.title')}</h2>
+            <button type="button" class="modal-close" data-close-modal="assign-modal" aria-label="${_('actions.close') || 'Close'}">&times;</button>
+        </div>
+        <div class="modal-body">
+            <input type="hidden" id="assign-target-type" value="device_group">
+            <div class="form-group">
+                <label class="form-label" for="assign-target-select">${_('commercialization.targets.device_group')}</label>
+                <select id="assign-target-select" class="form-select" required></select>
+            </div>
+            <div class="form-group">
+                <label class="form-label" for="assign-package-select">${_('commercialization.contracts.package')}</label>
+                <select id="assign-package-select" class="form-select" required></select>
+            </div>
+            <div class="form-row">
+                <div class="form-group">
+                    <label class="form-label" for="assign-remaining">${_('commercialization.contracts.remaining')}</label>
+                    <input type="number" id="assign-remaining" class="form-input" min="0" step="1" placeholder="${_('commercialization.assign.optional')}">
+                </div>
+                <div class="form-group">
+                    <label class="form-label" for="assign-hourly-rate">${_('commercialization.contracts.hourly_rate')}</label>
+                    <input type="number" id="assign-hourly-rate" class="form-input" min="0" step="0.01" placeholder="${_('commercialization.assign.optional')}">
+                </div>
+            </div>
+            <div class="form-group">
+                <label class="form-label" for="assign-overage-rate">${_('commercialization.contracts.custom_overage')}</label>
+                <input type="number" id="assign-overage-rate" class="form-input" min="0" step="0.01" placeholder="${_('commercialization.assign.optional')}">
+            </div>
+            <div class="form-row form-row--dates">
+                <div class="form-group">
+                    <label class="form-label" for="assign-valid-from">${_('commercialization.contracts.valid_from')}</label>
+                    <input type="date" id="assign-valid-from" class="form-input">
+                </div>
+                <div class="form-group">
+                    <label class="form-label" for="assign-valid-until">${_('commercialization.contracts.valid_until')}</label>
+                    <input type="date" id="assign-valid-until" class="form-input">
+                </div>
+            </div>
+            <p id="assign-modal-error" class="form-error hidden"></p>
+        </div>
+        <div class="modal-footer">
+            <button type="button" class="btn btn-secondary" data-close-modal="assign-modal">${_('commercialization.form.cancel')}</button>
+            <button type="button" class="btn btn-primary" id="assign-modal-submit">${_('commercialization.assign.submit')}</button>
+        </div>
+    </div>
+</div>
+
+`
+}) %>

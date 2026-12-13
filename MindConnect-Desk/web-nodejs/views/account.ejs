@@ -1,0 +1,452 @@
+<!DOCTYPE html>
+<html lang="<%= typeof lang !== 'undefined' ? lang : 'en' %>">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Workspace — MindCore-Desk</title>
+  <link rel="icon" type="image/png" sizes="32x32" href="/img/mindcore/favicon-32.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="/img/mindcore/apple-touch-icon.png">
+  <meta name="theme-color" content="#0b1024">
+  <meta name="csrf-token" content="<%= typeof csrfToken !== 'undefined' ? csrfToken : '' %>">
+  <link rel="stylesheet" href="/css/subscriber-panel.css?v=1">
+</head>
+<body class="sp-body">
+  <header class="sp-header">
+    <div class="sp-wrap sp-nav">
+      <a class="sp-brand" href="/account">
+        <img src="/img/mindcore/mindcore-desk-logo.png" alt="MindCore-Desk">
+        <span>MindCore-Desk</span>
+      </a>
+      <div class="sp-user">
+        <span class="who"><%= user && user.username ? user.username : '' %></span>
+        <span class="badge" id="planBadge"><%= (typeof overview !== "undefined" && overview && overview.entitlements && (overview.entitlements.plan_name || "")) || (typeof overview !== "undefined" && overview && overview.account && overview.account.plan_name) || "—" %> · <%= (typeof overview !== "undefined" && overview && overview.entitlements && overview.entitlements.status) || (typeof overview !== "undefined" && overview && overview.account && overview.account.status) || "" %></span>
+        <a class="btn btn-ghost btn-sm" href="<%= typeof pricingUrl !== 'undefined' ? pricingUrl : 'https://mindcore.network/pricing' %>">Upgrade</a>
+        <form method="post" action="/logout" style="margin:0">
+          <input type="hidden" name="_csrf" value="<%= typeof csrfToken !== 'undefined' ? csrfToken : '' %>">
+          <button type="submit" class="btn btn-ghost btn-sm">Sign out</button>
+        </form>
+      </div>
+    </div>
+  </header>
+
+  <main class="sp-wrap sp-main">
+    <div class="sp-hero">
+      <div>
+        <div class="kicker">Subscriber workspace</div>
+        <h1>Your devices, your plan</h1>
+        <p class="lede">Manage enrolled devices and start remote sessions. Features not in your plan stay visible but locked — upgrade to unlock them.</p>
+      </div>
+      <a class="btn btn-primary" id="upgradeCta" href="<%= typeof pricingUrl !== 'undefined' ? pricingUrl : 'https://mindcore.network/pricing' %>">Upgrade to unlock</a>
+    </div>
+
+    <div id="flash" class="flash" role="status"></div>
+
+    <%
+  const ov = (typeof overview !== 'undefined' && overview) ? overview : { entitlements: { features: [] }, usage: {}, account: {}, features: [], settings: {} };
+  const ent0 = ov.entitlements || {};
+  const use0 = ov.usage || {};
+  const acc0 = ov.account || {};
+  const feat0 = ov.features || [];
+  function _pct(used, limit) { if (!limit) return 0; return Math.max(0, Math.min(100, Math.round((used / limit) * 100))); }
+  function _fmt(v) { if (!v) return '—'; try { return new Date(v).toLocaleString(); } catch (e) { return String(v); } }
+  const planName0 = ent0.plan_name || acc0.plan_name || 'No plan';
+  const status0 = ent0.status || acc0.status || 'none';
+  const sessLabel0 = use0.sessions_unlimited ? ((use0.sessions_used || 0) + ' / unlimited') : ((use0.sessions_used || 0) + ' / ' + (use0.sessions_limit || 0));
+%>
+<section class="grid grid-4" id="usageCards" style="margin-bottom:22px">
+  <div class="card"><div class="kicker">Devices</div><div class="metric"><%= use0.devices_used || 0 %> <span>/ <%= use0.devices_limit || 0 %></span></div><div class="bar"><i style="width:<%= _pct(use0.devices_used, use0.devices_limit) %>%"></i></div></div>
+  <div class="card"><div class="kicker">Seats</div><div class="metric"><%= use0.seats_used || 0 %> <span>/ <%= use0.seats_limit || 0 %></span></div><div class="bar"><i style="width:<%= _pct(use0.seats_used, use0.seats_limit) %>%"></i></div></div>
+  <div class="card"><div class="kicker">Sessions</div><div class="metric"><%= sessLabel0 %></div><% if (!use0.sessions_unlimited) { %><div class="bar"><i style="width:<%= _pct(use0.sessions_used, use0.sessions_limit) %>%"></i></div><% } %></div>
+  <div class="card"><div class="kicker">Status</div><div class="metric"><%= status0 %></div></div>
+</section>
+
+    <section class="card" style="margin-bottom:22px">
+      <h2>Plan &amp; billing</h2>
+      <div id="planRows">
+        <div class="row"><span class="muted">Plan</span><strong><%= planName0 %></strong></div>
+        <div class="row"><span class="muted">Status</span><strong><%= status0 %></strong></div>
+        <% if (acc0.interval) { %><div class="row"><span class="muted">Interval</span><strong><%= acc0.interval %><%= acc0.price != null ? (' · $' + acc0.price) : '' %></strong></div><% } %>
+        <% if (acc0.trial_until) { %><div class="row"><span class="muted">Trial until</span><strong><%= _fmt(acc0.trial_until) %></strong></div><% } %>
+        <% if (acc0.expires_at) { %><div class="row"><span class="muted">Renews / expires</span><strong><%= _fmt(acc0.expires_at) %></strong></div><% } %>
+        <% if (acc0.retention_deadline) { %><div class="row"><span class="muted">Retention deadline</span><strong><%= _fmt(acc0.retention_deadline) %> (instance held, then wiped and IP recycled)</strong></div><% } else if (ov.settings && ov.settings.retentionDays) { %><div class="row"><span class="muted">Retention after expiry</span><strong><%= ov.settings.retentionDays %> days</strong></div><% } %>
+        <% if (acc0.instance_hostname) { %><div class="row"><span class="muted">Panel hostname</span><strong><%= acc0.instance_hostname %></strong></div><% } %>
+        <% if (acc0.instance_status) { %><div class="row"><span class="muted">Instance</span><strong><%= acc0.instance_status %></strong></div><% } %>
+      </div>
+      <p class="muted" style="margin:14px 0 0">Pay with BTC, LTC, USDT (ERC20/TRC20), USDC — sent straight to our wallet and verified on-chain. Your plan activates or renews automatically once the payment confirms. No card is charged from this panel.</p>
+    </section>
+
+    <section class="card" style="margin-bottom:22px" id="billingCard">
+      <h2>Renew or upgrade</h2>
+      <form id="billingForm" class="form-row" style="margin:12px 0;flex-wrap:wrap;gap:10px">
+        <label class="muted" style="display:flex;flex-direction:column;gap:4px;min-width:160px">Plan
+          <select name="plan_id" id="billPlan" required><option value="">Loading…</option></select></label>
+        <label class="muted" style="display:flex;flex-direction:column;gap:4px;min-width:140px">Billing
+          <select name="interval" id="billInterval"><option value="monthly">Monthly</option><option value="yearly">Yearly (2 months free)</option></select></label>
+        <label class="muted" style="display:flex;flex-direction:column;gap:4px;min-width:220px">Pay with
+          <select name="method" id="billMethod" required></select></label>
+        <div style="display:flex;flex-direction:column;justify-content:flex-end;gap:4px">
+          <span class="muted" id="billTotal">&nbsp;</span>
+          <button type="submit" class="btn btn-primary" id="billSubmit">Create invoice &amp; pay</button>
+        </div>
+      </form>
+      <p class="muted" id="billNote" style="margin:0 0 12px">Current add-ons are carried over on renewals. Renewing the same plan extends from your current expiry; switching plans starts a new period today. Only the account owner can pay.</p>
+      <div id="billError" class="flash" role="alert" hidden></div>
+      <div class="table-wrap">
+        <table class="sp-table">
+          <thead><tr><th>Invoice</th><th>Plan</th><th>Amount</th><th>Status</th><th>Created</th><th></th></tr></thead>
+          <tbody id="billRows"><tr><td colspan="6" class="muted">Loading…</td></tr></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="card" style="margin-bottom:22px">
+      <div style="display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:center">
+        <h2 style="margin:0">Devices</h2>
+        <span class="muted" id="deviceCount"></span>
+      </div>
+      <form id="enrollForm" class="form-row" style="margin:16px 0">
+        <input type="text" name="device_id" placeholder="Device ID" required autocomplete="off" style="flex:1;min-width:180px">
+        <input type="text" name="label" placeholder="Label (optional)" autocomplete="off" style="flex:1;min-width:140px">
+        <button type="submit" class="btn btn-primary">Enroll device</button>
+      </form>
+      <p class="muted" style="margin:0 0 12px">Install the agent on a machine you own, then enroll its ID here. Android and iOS enrollment requires Professional or Enterprise.</p>
+      <div class="table-wrap">
+        <table class="sp-table">
+          <thead>
+            <tr>
+              <th>Status</th>
+              <th>Device</th>
+              <th>OS</th>
+              <th>ID</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody id="deviceRows">
+            <tr><td colspan="5" class="muted">Loading…</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section>
+      <h2 style="margin:0 0 12px">Features</h2>
+      <p class="muted" style="margin:0 0 16px">Everything in your catalog is listed. Locked items are faded and not clickable.</p>
+      <div class="feature-grid" id="featureGrid">
+        <% feat0.forEach(function (f) { const locked = !f.included; %>
+        <article class="feature-card<%= locked ? ' is-locked' : '' %>" data-feature="<%= f.id %>" aria-disabled="<%= locked ? 'true' : 'false' %>">
+          <div style="display:flex;justify-content:space-between;gap:8px;align-items:flex-start">
+            <h3><%= f.label %></h3>
+            <% if (locked) { %><span class="badge warn"><%= f.unlocks_on || 'Upgrade' %></span><% } else { %><span class="badge ok">Included</span><% } %>
+          </div>
+          <p><%= locked ? ('Unlocks on the ' + (f.unlocks_on || 'higher') + ' plan.') : 'Included in your plan.' %></p>
+          <div class="feature-actions">
+            <% if (locked) { %>
+              <a class="upgrade-pill" href="<%= typeof pricingUrl !== 'undefined' ? pricingUrl : 'https://mindcore.network/pricing' %>">Upgrade to unlock</a>
+            <% } else { %>
+              <span class="badge ok">Included</span>
+            <% } %>
+          </div>
+        </article>
+        <% }); %>
+      </div>
+    </section>
+  </main>
+
+  <footer class="sp-footer">
+    <div class="sp-wrap">MindCore-Desk subscriber workspace · <a href="https://mindcore.network">mindcore.network</a></div>
+  </footer>
+
+  <script nonce="<%= typeof cspNonce !== 'undefined' ? cspNonce : '' %>">
+    window.MindCorePanel = {
+      csrf: document.querySelector('meta[name="csrf-token"]').getAttribute('content') || '',
+      pricingUrl: <%- JSON.stringify(typeof pricingUrl !== 'undefined' ? pricingUrl : 'https://mindcore.network/pricing') %>,
+      portalUrl: <%- JSON.stringify(typeof portalUrl !== 'undefined' ? portalUrl : 'https://mindcore.network/portal') %>,
+      downloadsUrl: <%- JSON.stringify(typeof downloadsUrl !== 'undefined' ? downloadsUrl : 'https://mindcore.network/downloads') %>,
+      overview: <%- JSON.stringify(typeof overview !== 'undefined' ? overview : null) %>
+    };
+  </script>
+  <script nonce="<%= typeof cspNonce !== 'undefined' ? cspNonce : '' %>">
+  (function () {
+    const P = window.MindCorePanel;
+    const flashEl = document.getElementById('flash');
+    function flash(msg, kind) {
+      flashEl.textContent = msg;
+      flashEl.className = 'flash show ' + (kind || 'ok');
+    }
+    function csrfHeaders(extra) {
+      const h = Object.assign({ 'Accept': 'application/json' }, extra || {});
+      if (P.csrf) h['X-CSRF-Token'] = P.csrf;
+      return h;
+    }
+    async function api(url, opts) {
+      const res = await fetch(url, Object.assign({ credentials: 'same-origin', headers: csrfHeaders(opts && opts.json ? { 'Content-Type': 'application/json' } : null) }, opts || {}));
+      const data = await res.json().catch(function () { return { success: false, error: 'Unexpected response' }; });
+      data._status = res.status;
+      return data;
+    }
+    function esc(s) {
+      return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) {
+        return ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' })[c];
+      });
+    }
+    function pct(used, limit) {
+      if (!limit) return 0;
+      return Math.max(0, Math.min(100, Math.round((used / limit) * 100)));
+    }
+    function fmtDate(v) {
+      if (!v) return '—';
+      try { return new Date(v).toLocaleString(); } catch (e) { return String(v); }
+    }
+    function hasFeature(ent, id) {
+      if (!ent) return false;
+      if (ent.bypass || ent.admin) return true;
+      if (ent.suspended || ent.expired) return false;
+      return (ent.features || []).indexOf(id) !== -1;
+    }
+
+    let state = {
+      entitlements: (P.overview && P.overview.entitlements) || { features: [] },
+      usage: (P.overview && P.overview.usage) || null,
+      account: (P.overview && P.overview.account) || null,
+      features: (P.overview && P.overview.features) || [],
+      settings: (P.overview && P.overview.settings) || {},
+      pricingUrl: (P.overview && P.overview.pricing_url) || P.pricingUrl,
+      portalUrl: (P.overview && P.overview.portal_url) || P.portalUrl,
+      downloadsUrl: (P.overview && P.overview.downloads_url) || P.downloadsUrl,
+      devices: []
+    };
+
+    function renderUsage() {
+      const u = state.usage || {};
+      const a = state.account || {};
+      const ent = state.entitlements || {};
+      const planName = ent.plan_name || a.plan_name || 'No plan';
+      const status = ent.status || a.status || 'none';
+      document.getElementById('planBadge').textContent = planName + ' · ' + status;
+      const sessLabel = u.sessions_unlimited ? (u.sessions_used || 0) + ' / unlimited' : (u.sessions_used || 0) + ' / ' + (u.sessions_limit || 0);
+      const cards = [
+        { k: 'Devices', v: (u.devices_used || 0) + ' <span>/ ' + (u.devices_limit || 0) + '</span>', p: pct(u.devices_used, u.devices_limit) },
+        { k: 'Seats', v: (u.seats_used || 0) + ' <span>/ ' + (u.seats_limit || 0) + '</span>', p: pct(u.seats_used, u.seats_limit) },
+        { k: 'Sessions', v: sessLabel, p: u.sessions_unlimited ? 0 : pct(u.sessions_used, u.sessions_limit) },
+        { k: 'Status', v: esc(status), p: null }
+      ];
+      document.getElementById('usageCards').innerHTML = cards.map(function (c) {
+        return '<div class="card"><div class="kicker">' + c.k + '</div><div class="metric">' + c.v + '</div>' +
+          (c.p == null ? '' : '<div class="bar"><i style="width:' + c.p + '%"></i></div>') + '</div>';
+      }).join('');
+
+      const rows = [];
+      rows.push(['Plan', planName]);
+      rows.push(['Status', status]);
+      if (a.interval) rows.push(['Interval', a.interval + (a.price != null ? ' · $' + a.price : '')]);
+      if (a.trial_until) rows.push(['Trial until', fmtDate(a.trial_until)]);
+      if (a.expires_at) rows.push(['Renews / expires', fmtDate(a.expires_at)]);
+      if (a.retention_deadline) rows.push(['Retention deadline', fmtDate(a.retention_deadline) + ' (instance held, then wiped and IP recycled)']);
+      else if (state.settings && state.settings.retentionDays) rows.push(['Retention after expiry', state.settings.retentionDays + ' days']);
+      if (a.instance_hostname) rows.push(['Panel hostname', a.instance_hostname]);
+      if (a.instance_status) rows.push(['Instance', a.instance_status]);
+      document.getElementById('planRows').innerHTML = rows.map(function (r) {
+        return '<div class="row"><span class="muted">' + esc(r[0]) + '</span><strong>' + esc(r[1]) + '</strong></div>';
+      }).join('');
+    }
+
+    function renderDevices() {
+      const tb = document.getElementById('deviceRows');
+      document.getElementById('deviceCount').textContent = (state.devices.length) + ' enrolled';
+      if (!state.devices.length) {
+        tb.innerHTML = '<tr><td colspan="5" class="muted">No devices enrolled yet.</td></tr>';
+        return;
+      }
+      const canDesktop = hasFeature(state.entitlements, 'unattended_desktop');
+      tb.innerHTML = state.devices.map(function (d) {
+        const name = d.label || d.hostname || d.id;
+        const st = d.present ? (d.online ? '<span class="dot on"></span>Online' : '<span class="dot"></span>Offline') : '<span class="dot"></span>Waiting';
+        let connect;
+        if (!canDesktop) {
+          connect = '<a class="upgrade-pill" href="' + esc(state.pricingUrl) + '">Upgrade to unlock</a>';
+        } else if (d.family === 'android' && !hasFeature(state.entitlements, 'android_apk')) {
+          connect = '<a class="upgrade-pill" href="' + esc(state.pricingUrl) + '">Upgrade for Android</a>';
+        } else if (d.family === 'ios' && !hasFeature(state.entitlements, 'ios_app')) {
+          connect = '<a class="upgrade-pill" href="' + esc(state.pricingUrl) + '">Upgrade for iOS</a>';
+        } else {
+          connect = '<a class="btn btn-primary btn-sm" href="/account/remote/' + encodeURIComponent(d.id) + '">Start session</a>';
+        }
+        return '<tr>' +
+          '<td>' + st + '</td>' +
+          '<td><strong>' + esc(name) + '</strong></td>' +
+          '<td>' + esc(d.os || d.family || '—') + '</td>' +
+          '<td><code>' + esc(d.id) + '</code></td>' +
+          '<td class="actions">' + connect +
+          '<button type="button" class="btn btn-ghost btn-sm" data-unenroll="' + esc(d.id) + '">Remove</button>' +
+          '</td></tr>';
+      }).join('');
+    }
+
+    const FEATURE_ACTIONS = {
+      unattended_desktop: function () { return '<span class="muted">Use Start session on a device</span>'; },
+      file_transfer: function () { return '<span class="muted">Available during a remote session</span>'; },
+      in_session_chat: function () { return '<span class="muted">Available during a remote session</span>'; },
+      multi_monitor: function () { return '<span class="muted">Available during a remote session</span>'; },
+      two_factor: function () { return '<span class="muted">Manage 2FA from your sign-in security settings</span>'; },
+      basic_audit: function () { return '<span class="muted">Included with your workspace activity</span>'; },
+      remote_shell: function () { return '<button type="button" class="btn btn-ghost btn-sm" data-feature-action="remote_shell">Send command</button>'; },
+      file_manager_crud: function () { return '<button type="button" class="btn btn-ghost btn-sm" data-feature-action="file_manager_crud">Open file manager</button>'; },
+      session_recording: function () { return '<button type="button" class="btn btn-ghost btn-sm" data-feature-action="session_recording">View recordings</button>'; },
+      wol_restart: function () { return '<button type="button" class="btn btn-ghost btn-sm" data-feature-action="wol_restart">Wake / restart</button>'; },
+      android_apk: function () { return '<a class="btn btn-ghost btn-sm" href="' + esc(state.portalUrl) + '">Download APK</a>'; },
+      ios_app: function () { return '<button type="button" class="btn btn-ghost btn-sm" data-feature-action="ios_app">iOS access</button>'; },
+      camera_mic: function () { return '<button type="button" class="btn btn-ghost btn-sm" data-feature-action="camera_mic">Camera / mic</button>'; },
+      software_install: function () { return '<button type="button" class="btn btn-ghost btn-sm" data-feature-action="software_install">Install software</button>'; },
+      admin_push_updates: function () { return '<button type="button" class="btn btn-ghost btn-sm" data-feature-action="admin_push_updates">Push update</button>'; },
+      branding: function () { return '<button type="button" class="btn btn-ghost btn-sm" data-feature-action="branding">Branding</button>'; },
+      full_audit: function () { return '<button type="button" class="btn btn-ghost btn-sm" data-feature-action="full_audit">Export audit log</button>'; },
+      api_access: function () { return '<button type="button" class="btn btn-ghost btn-sm" data-feature-action="api_access">API access</button>'; },
+      sso: function () { return '<button type="button" class="btn btn-ghost btn-sm" data-feature-action="sso">SSO setup</button>'; }
+    };
+
+    function renderFeatures() {
+      const grid = document.getElementById('featureGrid');
+      const list = state.features.length ? state.features : [];
+      grid.innerHTML = list.map(function (f) {
+        const locked = !f.included;
+        const cls = 'feature-card' + (locked ? ' is-locked' : '');
+        const action = locked
+          ? '<a class="upgrade-pill" href="' + esc(state.pricingUrl) + '">Upgrade to unlock</a>'
+          : (FEATURE_ACTIONS[f.id] ? FEATURE_ACTIONS[f.id]() : '<span class="badge ok">Included</span>');
+        const badge = locked
+          ? '<span class="badge warn">' + esc(f.unlocks_on || 'Upgrade') + '</span>'
+          : '<span class="badge ok">Included</span>';
+        return '<article class="' + cls + '" data-feature="' + esc(f.id) + '" aria-disabled="' + (locked ? 'true' : 'false') + '">' +
+          '<div style="display:flex;justify-content:space-between;gap:8px;align-items:flex-start">' +
+          '<h3>' + esc(f.label) + '</h3>' + badge + '</div>' +
+          '<p>' + (locked ? ('Unlocks on the ' + esc(f.unlocks_on) + ' plan.') : 'Included in your plan.') + '</p>' +
+          '<div class="feature-actions">' + action + '</div></article>';
+      }).join('');
+    }
+
+    function renderAll() {
+      renderUsage();
+      renderDevices();
+      renderFeatures();
+    }
+
+    async function refreshOverview() {
+      const [ent, ov] = await Promise.all([
+        api('/api/subscription/entitlements'),
+        api('/api/account/overview')
+      ]);
+      if (ent.success && ent.entitlements) state.entitlements = ent.entitlements;
+      if (ov.success) {
+        state.usage = ov.usage;
+        state.account = ov.account;
+        state.features = ov.features;
+        state.settings = ov.settings || state.settings;
+        if (ov.entitlements) state.entitlements = ov.entitlements;
+        if (ov.pricing_url) state.pricingUrl = ov.pricing_url;
+      }
+      // Entitlements from GET /api/subscription/entitlements are the source of truth for included flags.
+      if (state.features && state.entitlements) {
+        const have = new Set(state.entitlements.features || []);
+        state.features = state.features.map(function (f) {
+          return Object.assign({}, f, { included: have.has(f.id) || !!(state.entitlements.bypass || state.entitlements.admin) });
+        });
+      }
+    }
+
+    async function refreshDevices() {
+      const data = await api('/api/account/devices');
+      if (data.success) state.devices = data.devices || [];
+    }
+
+    function firstDeviceId() {
+      return state.devices[0] && state.devices[0].id;
+    }
+
+    document.getElementById('enrollForm').addEventListener('submit', async function (e) {
+      e.preventDefault();
+      const fd = new FormData(e.target);
+      const body = { device_id: String(fd.get('device_id') || '').trim(), label: String(fd.get('label') || '').trim() };
+      const data = await api('/api/account/devices/enroll', { method: 'POST', json: true, body: JSON.stringify(body) });
+      if (!data.success) { flash(data.error || 'Could not enroll device', 'err'); return; }
+      e.target.reset();
+      flash(data.already ? 'Device was already enrolled.' : 'Device enrolled.');
+      if (data.usage) state.usage = data.usage;
+      await refreshDevices();
+      renderAll();
+    });
+
+    document.addEventListener('click', async function (e) {
+      const un = e.target.closest('[data-unenroll]');
+      if (un) {
+        const id = un.getAttribute('data-unenroll');
+        if (!confirm('Remove device ' + id + ' from this subscription?')) return;
+        const data = await api('/api/account/devices/' + encodeURIComponent(id), { method: 'DELETE' });
+        if (!data.success) { flash(data.error || 'Could not remove device', 'err'); return; }
+        flash('Device removed.');
+        if (data.usage) state.usage = data.usage;
+        await refreshDevices();
+        renderAll();
+        return;
+      }
+      const act = e.target.closest('[data-feature-action]');
+      if (!act) return;
+      const card = act.closest('.feature-card');
+      if (card && card.classList.contains('is-locked')) {
+        e.preventDefault();
+        e.stopPropagation();
+        return;
+      }
+      const flag = act.getAttribute('data-feature-action');
+      const deviceId = firstDeviceId();
+      let data;
+      if (flag === 'remote_shell') {
+        if (!deviceId) { flash('Enroll a device first, then send a command.', 'err'); return; }
+        const command = window.prompt('Command to run on ' + deviceId + ':');
+        if (!command) return;
+        data = await api('/api/account/devices/' + encodeURIComponent(deviceId) + '/shell', { method: 'POST', json: true, body: JSON.stringify({ command: command }) });
+      } else if (flag === 'file_manager_crud') {
+        data = await api('/api/account/files', { method: 'POST', json: true, body: JSON.stringify({ action: 'list', device_id: deviceId || '' }) });
+      } else if (flag === 'session_recording') {
+        data = await api('/api/account/recordings');
+      } else if (flag === 'wol_restart') {
+        if (!deviceId) { flash('Enroll a device first.', 'err'); return; }
+        data = await api('/api/account/devices/' + encodeURIComponent(deviceId) + '/wol', { method: 'POST', json: true, body: JSON.stringify({}) });
+      } else if (flag === 'ios_app') {
+        data = await api('/api/account/mobile/ios');
+      } else if (flag === 'camera_mic') {
+        if (!deviceId) { flash('Enroll a device first, then open camera / mic from a session.', 'err'); return; }
+        data = await api('/api/account/devices/' + encodeURIComponent(deviceId) + '/camera', { method: 'POST', json: true, body: JSON.stringify({}) });
+        if (data.success && data.viewer_url) { window.location.href = data.viewer_url; return; }
+      } else if (flag === 'software_install') {
+        if (!deviceId) { flash('Enroll a device first.', 'err'); return; }
+        const pkg = window.prompt('Package or app name to install:');
+        if (!pkg) return;
+        data = await api('/api/account/devices/' + encodeURIComponent(deviceId) + '/software', { method: 'POST', json: true, body: JSON.stringify({ action: 'install', package: pkg }) });
+      } else if (flag === 'admin_push_updates') {
+        data = await api('/api/account/updates/push', { method: 'POST', json: true, body: JSON.stringify({}) });
+      } else if (flag === 'branding') {
+        data = await api('/api/account/branding');
+      } else if (flag === 'full_audit') {
+        data = await api('/api/account/audit');
+      } else if (flag === 'api_access') {
+        data = await api('/api/account/api-access');
+      } else if (flag === 'sso') {
+        data = await api('/api/account/sso');
+      }
+      if (!data) return;
+      if (data._status === 403 || !data.success) {
+        flash(data.error || 'This feature is not included in your plan.', 'err');
+        return;
+      }
+      flash(data.message || (flag + ' is available on your plan.'));
+    }, true);
+
+    renderAll();
+    Promise.all([refreshOverview(), refreshDevices()]).then(renderAll).catch(function (err) {
+      flash(err.message || 'Could not refresh workspace', 'err');
+    });
+  })();
+  </script>
+  <script src="/js/account-billing.js?v=1" nonce="<%= typeof cspNonce !== 'undefined' ? cspNonce : '' %>"></script>
+</body>
+</html>
