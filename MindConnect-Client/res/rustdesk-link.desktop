@@ -1,0 +1,11 @@
+[Desktop Entry]
+Name=RustDesk
+NoDisplay=true
+MimeType=x-scheme-handler/rustdesk;
+TryExec=betterdesk
+Exec=betterdesk %u
+Icon=rustdesk
+Terminal=false
+Type=Application
+StartupNotify=false
+StartupWMClass=betterdesk

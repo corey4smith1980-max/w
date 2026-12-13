@@ -1,10 +1,11 @@
-name: Build MindCore Desk Android Agent APK
+name: Build MindCore Desk Android APK
 
 on:
   push:
     branches: [main, master, dev]
     paths:
-      - 'MindCoreApp/**'
+      - 'MindConnect-Client/**'
+      - 'MindConnect-Client-mindcore-desk-v4.0.11-r25.zip'
       - '.github/workflows/build-agent-apk.yml'
   workflow_dispatch:
     inputs:
@@ -16,10 +17,6 @@ on:
         description: "MindCore Desk API URL"
         required: true
         default: "http://104.207.90.103:21121"
-      cdap_ws_url:
-        description: "CDAP WebSocket URL"
-        required: true
-        default: "ws://104.207.90.103:21122/cdap"
       id_port:
         description: "ID Port"
         required: true
@@ -42,11 +39,19 @@ jobs:
     runs-on: ubuntu-latest
     defaults:
       run:
-        working-directory: MindCoreApp
+        working-directory: MindConnect-Client
     env:
-      RUSTUP_TOOLCHAIN: stable
-      CARGO_BUILD_JOBS: "2"
-      CARGO_PROFILE_DEV_DEBUG: "0"
+      RUST_VERSION: "1.85"
+      FLUTTER_VERSION: "3.24.5"
+      CARGO_EXPAND_VERSION: "1.0.95"
+      FLUTTER_RUST_BRIDGE_VERSION: "1.80.1"
+      VCPKG_COMMIT_ID: "9e593bb18ea69cc5095e012465dcd675a822ed0d"
+      VCPKG_BINARY_SOURCES: "clear;x-gha,readwrite"
+      ID_SERVER: ${{ github.event.inputs.id_server || '104.207.90.103' }}
+      API_URL: ${{ github.event.inputs.api_url || 'http://104.207.90.103:21121' }}
+      ID_PORT: ${{ github.event.inputs.id_port || '21116' }}
+      RELAY_PORT: ${{ github.event.inputs.relay_port || '21117' }}
+      SERVER_KEY: ${{ github.event.inputs.server_key || 'ddU+/IrwdxX+Y/CGwJK7Ap3/lGNvYrLMTXcizekHlWo=' }}
     steps:
       - uses: actions/checkout@v4
         with:
@@ -55,95 +60,110 @@ jobs:
       - uses: actions/setup-java@v4
         with:
           distribution: temurin
-          java-version: '17'
-          cache: gradle
-          cache-dependency-path: |
-            MindCoreApp/**/*.gradle*
-            MindCoreApp/**/gradle-wrapper.properties
+          java-version: "17"
 
       - uses: android-actions/setup-android@v4
 
       - uses: dtolnay/rust-toolchain@stable
         with:
+          toolchain: ${{ env.RUST_VERSION }}
           targets: aarch64-linux-android
+          components: rustfmt
 
-      - name: Configure Android SDK, NDK, and Debug Keystore
+      - uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          flutter-version: ${{ env.FLUTTER_VERSION }}
+          cache: true
+
+      - name: Setup vcpkg
+        uses: lukka/run-vcpkg@v11
+        with:
+          vcpkgDirectory: ${{ github.workspace }}/vcpkg
+          vcpkgGitCommitId: ${{ env.VCPKG_COMMIT_ID }}
+          doNotCache: false
+
+      - name: Install Android native dependencies
         run: |
-          SDK_DIR="${ANDROID_HOME:-$ANDROID_SDK_ROOT}"
-          if [ ! -d "$SDK_DIR/ndk" ] || [ -z "$(ls -A "$SDK_DIR/ndk" 2>/dev/null)" ]; then
-            yes | sdkmanager --licenses >/dev/null || true
-            sdkmanager --install "ndk;27.2.12479018"
-          fi
-          echo "sdk.dir=$SDK_DIR" > local.properties
-          ls -la "$SDK_DIR/ndk"
-          NDK_DIR=$(find "$SDK_DIR/ndk" -mindepth 1 -maxdepth 1 -name "27*" | head -n 1)
-          if [ -n "$NDK_DIR" ]; then
-            echo "ANDROID_NDK_HOME=$NDK_DIR" >> $GITHUB_ENV
-            echo "ndk.dir=$NDK_DIR" >> local.properties
-          fi
-          mkdir -p "$HOME/.android"
-          if [ ! -f "$HOME/.android/debug.keystore" ]; then
-            keytool -genkeypair -v \
-              -keystore "$HOME/.android/debug.keystore" \
-              -storepass android \
-              -alias androiddebugkey \
-              -keypass android \
-              -keyalg RSA \
-              -keysize 2048 \
-              -validity 10000 \
-              -dname "CN=Android Debug,O=Android,C=US"
-          fi
+          "$VCPKG_ROOT/vcpkg" install \
+            --triplet arm64-android \
+            --x-install-root="$VCPKG_ROOT/installed"
 
-      - name: Build MindCore Desk Agent APK (arm64-v8a, debug-signed)
+      - name: Generate Flutter bridge
+        run: |
+          cargo install cargo-expand --version "$CARGO_EXPAND_VERSION" --locked
+          cargo install flutter_rust_bridge_codegen --version "$FLUTTER_RUST_BRIDGE_VERSION" --features uuid --locked
+          pushd flutter
+          flutter pub get
+          popd
+          flutter_rust_bridge_codegen \
+            --rust-input ./src/flutter_ffi.rs \
+            --dart-output ./flutter/lib/generated_bridge.dart \
+            --c-output ./flutter/macos/Runner/bridge_generated.h
+          cp ./flutter/macos/Runner/bridge_generated.h ./flutter/ios/Runner/bridge_generated.h
+
+      - name: Build native Rust library
+        run: |
+          NDK_DIR=$(find "$ANDROID_HOME/ndk" -mindepth 1 -maxdepth 1 -type d | sort | tail -1)
+          CLANG="$NDK_DIR/toolchains/llvm/prebuilt/linux-x86_64/bin/aarch64-linux-android21-clang"
+          export CARGO_TARGET_AARCH64_LINUX_ANDROID_LINKER="$CLANG"
+          export CC_aarch64_linux_android="$CLANG"
+          export AR_aarch64_linux_android="$NDK_DIR/toolchains/llvm/prebuilt/linux-x86_64/bin/llvm-ar"
+          export VCPKG_ROOT="${VCPKG_ROOT:-${{ github.workspace }}/vcpkg}"
+          export VCPKG_INSTALLED_ROOT="$VCPKG_ROOT/installed"
+          cargo build \
+            --locked \
+            --target aarch64-linux-android \
+            --lib \
+            --features flutter,mediacodec \
+            --release
+          mkdir -p flutter/android/app/src/main/jniLibs/arm64-v8a
+          cp target/aarch64-linux-android/release/librustdesk.so \
+            flutter/android/app/src/main/jniLibs/arm64-v8a/librustdesk.so
+
+      - name: Build MindCore Desk APK
         id: build
         run: |
-          chmod +x ./gradlew
-          ID_SERVER="${{ github.event.inputs.id_server || '104.207.90.103' }}"
-          API_URL="${{ github.event.inputs.api_url || 'http://104.207.90.103:21121' }}"
-          CDAP_WS_URL="${{ github.event.inputs.cdap_ws_url || 'ws://104.207.90.103:21122/cdap' }}"
-          ID_PORT="${{ github.event.inputs.id_port || '21116' }}"
-          RELAY_PORT="${{ github.event.inputs.relay_port || '21117' }}"
-          SERVER_KEY="${{ github.event.inputs.server_key || 'ddU+/IrwdxX+Y/CGwJK7Ap3/lGNvYrLMTXcizekHlWo=' }}"
-          ./gradlew assembleGithubDebug \
-            --no-daemon \
-            --max-workers=2 \
-            -PabiFilters=arm64-v8a \
-            -PMINDCORE_REMOTE_CONTROL_ENABLED=true \
-            -PMINDCORE_ID_SERVER="$ID_SERVER" \
-            -PMINDCORE_ID_PORT="$ID_PORT" \
-            -PMINDCORE_RELAY_SERVER="$ID_SERVER" \
-            -PMINDCORE_RELAY_PORT="$RELAY_PORT" \
-            -PMINDCORE_API_URL="$API_URL" \
-            -PMINDCORE_CDAP_WS_URL="$CDAP_WS_URL" \
-            -PMINDCORE_SERVER_KEY="$SERVER_KEY"
-          VERSION=$(grep versionName app/build.gradle.kts | awk -F '"' '{print $2}')
-          APK_NAME="MindCore-App-${VERSION}-64bit-Recommended.apk"
-          cp app/build/outputs/apk/github/debug/app-github-debug.apk "$APK_NAME"
-          unzip -l "$APK_NAME" | grep "lib/arm64-v8a/"
-          echo "version=$VERSION" >> "$GITHUB_OUTPUT"
+          cat > flutter/android/local.properties <<EOF
+          sdk.dir=$ANDROID_HOME
+          flutter.sdk=$FLUTTER_ROOT
+          EOF
+          pushd flutter
+          flutter build apk \
+            --release \
+            --target-platform android-arm64 \
+            --build-name 4.0.13 \
+            --build-number 413 \
+            --dart-define=MINDCORE_ID_SERVER="$ID_SERVER" \
+            --dart-define=MINDCORE_RELAY_SERVER="$ID_SERVER" \
+            --dart-define=MINDCORE_API_URL="$API_URL" \
+            --dart-define=MINDCORE_SERVER_KEY="$SERVER_KEY"
+          popd
+          APK_NAME="MindCore-App-4.0.13-64bit-Recommended.apk"
+          cp flutter/build/app/outputs/flutter-apk/app-release.apk "$APK_NAME"
+          unzip -l "$APK_NAME" | grep "lib/arm64-v8a/librustdesk.so"
           echo "apk_name=$APK_NAME" >> "$GITHUB_OUTPUT"
 
       - name: Upload APK artifact
         uses: actions/upload-artifact@v4
         with:
           name: mindcore-desk-android-agent-apk
-          path: MindCoreApp/${{ steps.build.outputs.apk_name }}
+          path: MindConnect-Client/${{ steps.build.outputs.apk_name }}
           if-no-files-found: error
           retention-days: 30
 
       - name: Publish APK to GitHub release
         env:
           GH_TOKEN: ${{ github.token }}
-          VERSION: ${{ steps.build.outputs.version }}
           APK_NAME: ${{ steps.build.outputs.apk_name }}
         run: |
-          TAG="v$VERSION"
+          TAG="v4.0.13"
           if gh release view "$TAG" --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
             gh release upload "$TAG" "$APK_NAME" --repo "$GITHUB_REPOSITORY" --clobber
           else
             gh release create "$TAG" "$APK_NAME" \
               --repo "$GITHUB_REPOSITORY" \
               --target "$GITHUB_SHA" \
-              --title "MindCore Desk $VERSION" \
-              --notes "MindCore Desk Android installer for version $VERSION."
+              --title "MindCore Desk 4.0.13" \
+              --notes "MindCore Desk Android installer for version 4.0.13."
           fi
