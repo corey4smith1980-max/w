@@ -85,6 +85,8 @@ jobs:
 
       - name: Install Android native dependencies
         run: |
+          sudo apt-get update
+          sudo apt-get install -y nasm
           "$VCPKG_ROOT/vcpkg" install \
             --triplet arm64-android \
             --x-install-root="$VCPKG_ROOT/installed"
