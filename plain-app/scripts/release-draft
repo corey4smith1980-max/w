@@ -1,0 +1,5 @@
+#!/usr/bin/env bash
+# Dispatch the Android draft workflow without publishing to Play or R2.
+set -euo pipefail
+version=${1:?Usage: scripts/release-draft MAJOR.MINOR.PATCH}
+gh workflow run release.yml --repo plainhub/plain-app --ref main -f "version=$version" -f draft_only=true

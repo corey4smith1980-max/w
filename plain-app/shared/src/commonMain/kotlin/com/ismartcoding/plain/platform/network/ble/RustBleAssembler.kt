@@ -1,0 +1,16 @@
+package com.ismartcoding.plain.platform.network.ble
+
+import com.ismartcoding.plain.rust.native.RustBleBridge
+
+import com.ismartcoding.plain.platform.system.PlatformLock
+
+internal class RustBleAssembler : BleAssembler {
+    private val lock = PlatformLock()
+    private var handle = RustBleBridge.create()
+    override val requestId: Int get() = lock.withLock { RustBleBridge.info(handle).toInt() }
+    override fun push(frame: ByteArray): ByteArray? = lock.withLock {
+        check(handle != 0L) { "BLE assembler closed" }
+        RustBleBridge.fragment(3, handle, frame)
+    }
+    override fun close() = lock.withLock { if (handle != 0L) { RustBleBridge.free(handle); handle = 0 } }
+}
