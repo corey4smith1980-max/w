@@ -122,8 +122,8 @@ jobs:
           export CFLAGS_aarch64_linux_android="--sysroot=$SYSROOT"
           export CXXFLAGS_aarch64_linux_android="--sysroot=$SYSROOT"
           export CPPFLAGS_aarch64_linux_android="--sysroot=$SYSROOT"
-          export BINDGEN_EXTRA_CLANG_ARGS_aarch64_linux_android="--sysroot=$SYSROOT"
-          export BINDGEN_EXTRA_CLANG_ARGS="--sysroot=$SYSROOT"
+          export BINDGEN_EXTRA_CLANG_ARGS_aarch64_linux_android="--target=aarch64-linux-android21 --sysroot=$SYSROOT"
+          export BINDGEN_EXTRA_CLANG_ARGS="--target=aarch64-linux-android21 --sysroot=$SYSROOT"
           export VCPKG_ROOT="${VCPKG_ROOT:-${{ github.workspace }}/vcpkg}"
           export VCPKG_INSTALLED_ROOT="$VCPKG_ROOT/installed"
           cargo build \
