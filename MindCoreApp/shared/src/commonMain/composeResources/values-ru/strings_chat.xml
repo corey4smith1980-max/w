@@ -18,7 +18,7 @@
     <string name="make_sure_devices_same_network">Убедитесь, что другие устройства находятся в той же сети и обнаруживаемы</string>
     <string name="show_qr_code">Показать QR-код</string>
     <string name="pair_via_qr_title">Сопряжение по QR-коду</string>
-    <string name="pair_via_qr_desc">Откройте MindCore App на другом устройстве, нажмите кнопку сканирования и отсканируйте этот QR-код для сопряжения.</string>
+    <string name="pair_via_qr_desc">Откройте MindCore Desk на другом устройстве, нажмите кнопку сканирования и отсканируйте этот QR-код для сопряжения.</string>
     <string name="pair_with_device">Сопряжение с %1$s</string>
     <string name="confirm_pair_with_device">Вы хотите выполнить сопряжение с %1$s?</string>
     <string name="qr_pair_request_sent">Запрос на сопряжение отправлен. Подтвердите его на компьютере.</string>
@@ -186,9 +186,9 @@
     <string name="nearby_bluetooth_full_control_title">Полный контроль недоступен по Bluetooth</string>
     <string name="nearby_bluetooth_full_control_message">Подключите оба устройства к одной локальной сети и повторите попытку. Для сопряжения по Bluetooth выберите «%1$s».</string>
     <string name="nearby_full_control_unavailable">Полный контроль недоступен</string>
-    <string name="nearby_full_control_offline">Другое устройство не в сети. Проверьте его подключение к сети, откройте на нём MindCore App и повторите попытку.</string>
-    <string name="nearby_full_control_remote_access_disabled">На другом устройстве отключён удалённый доступ. Включите его в MindCore App на этом устройстве и повторите попытку.</string>
-    <string name="nearby_remote_access_unknown">Не удалось проверить удалённый доступ. Оставьте MindCore App открытым на другом устройстве и повторите попытку.</string>
+    <string name="nearby_full_control_offline">Другое устройство не в сети. Проверьте его подключение к сети, откройте на нём MindCore Desk и повторите попытку.</string>
+    <string name="nearby_full_control_remote_access_disabled">На другом устройстве отключён удалённый доступ. Включите его в MindCore Desk на этом устройстве и повторите попытку.</string>
+    <string name="nearby_remote_access_unknown">Не удалось проверить удалённый доступ. Оставьте MindCore Desk открытым на другом устройстве и повторите попытку.</string>
     <string name="pairing_identity_changed">Открытый ключ устройства изменился, возможно после переустановки. Сравните полный отпечаток, прежде чем доверять устройству.</string>
     <string name="pairing_trust">Доверять</string>
     <string name="nearby_bluetooth_unavailable">Не удаётся обнаружить устройства Bluetooth</string>

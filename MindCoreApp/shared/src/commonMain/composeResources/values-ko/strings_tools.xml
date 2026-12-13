@@ -11,8 +11,8 @@
     <string name="dlna_receiver_waiting_desc">네트워크에서 보이는 기기: %1$s</string>
     <string name="dlna_receiver_step1_title">같은 Wi-Fi에 연결</string>
     <string name="dlna_receiver_step1_desc">두 기기가 같은 Wi-Fi 네트워크에 연결되어 있는지 확인하세요</string>
-    <string name="dlna_receiver_step2_title">MindCore App 열기</string>
-    <string name="dlna_receiver_step2_desc">다른 기기에서 MindCore App을 열고 재생할 동영상이나 음악을 찾으세요</string>
+    <string name="dlna_receiver_step2_title">MindCore Desk 열기</string>
+    <string name="dlna_receiver_step2_desc">다른 기기에서 MindCore Desk을 열고 재생할 동영상이나 음악을 찾으세요</string>
     <string name="dlna_receiver_step3_title">캐스트하려면 탭</string>
     <string name="dlna_receiver_step3_desc">캐스트 아이콘을 탭하고 목록에서 %1$s를 선택하면 재생이 시작됩니다</string>
     <string name="dlna_receiver_protocol_note">DLNA / UPnP 프로토콜 지원, VLC, Kodi 등 주요 캐스트 앱과 호환됩니다</string>

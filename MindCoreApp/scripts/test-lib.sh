@@ -17,7 +17,7 @@ CORE_ROOT="${PLAIN_CORE_ROOT:-$REPO_ROOT/../plain-core}"
 app_gradle="$REPO_ROOT/app/build.gradle.kts"
 app_id="$(sed -n 's/^val plainApplicationId = "\([^"]*\)"$/\1/p' "$app_gradle")"
 debug_suffix="$(sed -n 's/^val plainDebugSuffix = "\([^"]*\)"$/\1/p' "$app_gradle")"
-[ -n "$app_id" ] && [ -n "$debug_suffix" ] || { echo 'Could not read the fixed MindCore App development application ID' >&2; return 1; }
+[ -n "$app_id" ] && [ -n "$debug_suffix" ] || { echo 'Could not read the fixed MindCore Desk development application ID' >&2; return 1; }
 PACKAGE="$app_id$debug_suffix"
 
 OUTPUT_DIR=""

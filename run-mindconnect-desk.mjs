@@ -11,8 +11,8 @@ import path from 'path';
 import { fileURLToPath } from 'url';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
-const DESK_DIR = fs.existsSync(path.join(__dirname, 'MindConnect-Desk', 'web-nodejs', 'server.js'))
-  ? path.join(__dirname, 'MindConnect-Desk')
+const DESK_DIR = fs.existsSync(path.join(__dirname, 'MindCore-Desk', 'web-nodejs', 'server.js'))
+  ? path.join(__dirname, 'MindCore-Desk')
   : path.join(__dirname, 'BetterDesk');
 const WEB_NODEJS_DIR = path.join(DESK_DIR, 'web-nodejs');
 const SERVER_SOURCE_DIR = path.join(DESK_DIR, 'betterdesk-server');
@@ -755,14 +755,14 @@ function handleProxyRequest(req, res) {
 
   const reqPathname = String(req.url || '/').split('?')[0];
   if (
-    reqPathname === '/MindConnect-Desk-Suite-latest.zip' ||
+    reqPathname === '/MindCore-Desk-Suite-latest.zip' ||
     reqPathname === '/MEscrowDesk-Suite-latest.zip' ||
     reqPathname === '/api/download/project-zip' ||
     reqPathname === '/download-zip' ||
     reqPathname === '/download'
   ) {
     const candidates = [
-      path.join(__dirname, 'public', 'MindConnect-Desk-Suite-latest.zip'),
+      path.join(__dirname, 'public', 'MindCore-Desk-Suite-latest.zip'),
       path.join(__dirname, 'public', 'MEscrowDesk-Suite-latest.zip'),
     ];
     const zipPath = candidates.find((p) => fs.existsSync(p));

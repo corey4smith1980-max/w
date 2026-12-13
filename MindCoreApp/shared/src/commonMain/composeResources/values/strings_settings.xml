@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name" translatable="false">MindCore App</string>
+    <string name="app_name" translatable="false">MindCore Desk</string>
     <string name="app_data">App data</string>
     <string name="developer_mode">Developer mode</string>
     <string name="allow_any_host">Allow any host</string>
@@ -44,7 +44,7 @@
     <string name="language_desc">English, Chinese and more</string>
     <string name="backup_restore">Backup &amp; restore</string>
     <string name="backup">Backup</string>
-    <string name="backup_desc">Backup or restore MindCore App data</string>
+    <string name="backup_desc">Backup or restore MindCore Desk data</string>
     <string name="developer_settings">Developer settings</string>
     <string name="features">Features</string>
     <string name="system">System default</string>
@@ -125,12 +125,12 @@
     <string name="sort_by_random">Sort by random</string>
     <string name="welcome_text">Welcome! You can easily send text, images, and videos to this page and view them on your computer.\nIf you encounter any issues, please feel free to send an email to support@plainapp.app for assistance or join our Discord discussion at: https://discord.gg/RQWcS6DEEe.</string>
     <string name="donation">Donate</string>
-    <string name="donation_desc">MindCore App is free, open-source, and built by one developer. If it saves you time, consider buying a coffee.</string>
-    <string name="donation_title">Support MindCore App Development</string>
+    <string name="donation_desc">MindCore Desk is free, open-source, and built by one developer. If it saves you time, consider buying a coffee.</string>
+    <string name="donation_title">Support MindCore Desk Development</string>
     <string name="buy_me_a_coffee">Buy me a coffee</string>
     <string name="official">OFFICIAL</string>
-    <string name="official_website_title">Explore MindCore App Ecosystem</string>
-    <string name="official_website_desc">MindCore App is an open-source project. Visit our official website to explore desktop client, features, and roadmaps.</string>
+    <string name="official_website_title">Explore MindCore Desk Ecosystem</string>
+    <string name="official_website_desc">MindCore Desk is an open-source project. Visit our official website to explore desktop client, features, and roadmaps.</string>
     <string name="logs">Logs</string>
     <string name="primary_color_hint">Like #666666 or 666666</string>
     <string name="dark_theme">Dark theme</string>

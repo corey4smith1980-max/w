@@ -118,7 +118,7 @@ private fun DrawScope.drawBrowser(t: Float, text: TextMeasurer, login: String) {
     if (t >= 4.21f) {
         val shown = ease((t - 4.21f) / 0.32f)
         translate(0f, 5 * (1 - shown)) {
-            label(text, "MindCore App", 360f, 199f, 42f, ink.copy(alpha = shown), centered = true)
+            label(text, "MindCore Desk", 360f, 199f, 42f, ink.copy(alpha = shown), centered = true)
             drawRoundRect(accent.copy(alpha = shown), Offset(289f, 241f), Size(142f, 42f), CornerRadius(21f))
             label(text, login, 360f, 262f, 17f, Color.White, centered = true)
         }

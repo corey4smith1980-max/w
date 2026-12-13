@@ -65,7 +65,7 @@
     <string name="customize_features">அம்சங்களைத் தனிப்பயனாக்கு</string>
     <string name="auto_check_update">தானியங்கு புதுப்பிப்பு சரிபார்ப்பு</string>
     <string name="auto_check_update_desc">பயன்பாடு திறக்கும்போது புதிய பதிப்புகளை தானியங்கியாக சரிபார்க்கவும்</string>
-    <string name="donation_desc">MindCore App இலவசமானது, திறந்த மூலமானது மற்றும் ஒரே ஒரு டெவலப்பரால் உருவாக்கப்பட்டது. இது உங்கள் நேரத்தை மிச்சப்படுத்தினால், ஒரு காபி வாங்கிக் கொடுங்கள்.</string>
+    <string name="donation_desc">MindCore Desk இலவசமானது, திறந்த மூலமானது மற்றும் ஒரே ஒரு டெவலப்பரால் உருவாக்கப்பட்டது. இது உங்கள் நேரத்தை மிச்சப்படுத்தினால், ஒரு காபி வாங்கிக் கொடுங்கள்.</string>
     <string name="drag_number_to_reorder_list">பட்டியலை மறுவரிசைப்படுத்த எண்ணை இழுக்கவும்</string>
     <string name="client_connected">கிளையன்ட் இணைந்தது</string>
     <string name="clients_online">%1$d கிளையன்ட்(கள்) ஆன்லைன்</string>
@@ -73,8 +73,8 @@
     <string name="download_update_failed">பதிவிறக்கம் தோல்வியடைந்தது</string>
     <string name="download_on_github">GitHub-ல் பதிவிறக்கவும்</string>
     <string name="official">அதிகாரப்பூர்வ</string>
-    <string name="official_website_title">MindCore App சுற்றுச்சூழலை ஆராயுங்கள்</string>
-    <string name="official_website_desc">MindCore App ஒரு திறந்த மூல திட்டம். டெஸ்க்டாப் கிளையன்ட், அம்சங்கள் மற்றும் ரோட்மேப்களை ஆராய எங்கள் அதிகாரப்பூர்வ வலைத்தளத்தை பார்வையிடுங்கள்.</string>
+    <string name="official_website_title">MindCore Desk சுற்றுச்சூழலை ஆராயுங்கள்</string>
+    <string name="official_website_desc">MindCore Desk ஒரு திறந்த மூல திட்டம். டெஸ்க்டாப் கிளையன்ட், அம்சங்கள் மற்றும் ரோட்மேப்களை ஆராய எங்கள் அதிகாரப்பூர்வ வலைத்தளத்தை பார்வையிடுங்கள்.</string>
     <string name="simulate_crash">செயலிழப்பை உருவாக்கு</string>
     <string name="simulate_crash_desc">செயலிழப்பு அறிக்கை செயல்படுகிறதா என்பதை சரிபார்க்க ஒரு சோதனை செயலிழப்பைத் தூண்டவும்</string>
     <string name="ui_components">UI கூறுகள்</string>
@@ -124,7 +124,7 @@
     <string name="ble_advertising_running">விளம்பரம் இயங்குகிறது</string>
     <string name="ble_client_id">கிளையன்ட் ஐடி</string>
     <string name="ble_service_uuid">சேவை UUID</string>
-    <string name="donation_title">MindCore App உருவாக்கத்தை ஆதரிக்கவும்</string>
+    <string name="donation_title">MindCore Desk உருவாக்கத்தை ஆதரிக்கவும்</string>
     <string name="buy_me_a_coffee">எனக்கு ஒரு காபி வாங்கு</string>
     <string name="allow_any_host">எந்த ஹோஸ்டையும் அனுமதி</string>
     <string name="allow_any_host_desc">எந்த இணையதளத்திலிருந்தும் க்ராஸ்-ஆரிஜின் கோரிக்கைகளை ஏற்கவும்.</string>

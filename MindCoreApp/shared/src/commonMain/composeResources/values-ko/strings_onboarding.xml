@@ -26,7 +26,7 @@
     <string name="onboarding_4_tools_desc">스캔 그 외</string>
     <string name="onboarding_5_title">세 단계로 시작하기</string>
     <string name="onboarding_step1_title">서비스 시작</string>
-    <string name="onboarding_step1_desc">MindCore App을 열고 홈 화면에서 서비스 시작</string>
+    <string name="onboarding_step1_desc">MindCore Desk을 열고 홈 화면에서 서비스 시작</string>
     <string name="onboarding_step2_title">같은 Wi-Fi에 연결</string>
     <string name="onboarding_step2_desc">휴대폰과 컴퓨터를 같은 라우터에 연결</string>
     <string name="onboarding_step3_title">컴퓨터에서 주소 열기</string>

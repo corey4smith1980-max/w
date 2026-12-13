@@ -57,9 +57,9 @@
     <string name="scan_needs_camera_warning">スキャナーにはカメラの許可が必要です！</string>
     <string name="audio_notification_prompt">通知センターでメディアコントロールを表示するには、アプリからプッシュ通知を受信する許可をお願いします。</string>
     <string name="call_phone_permission_required">アプリから電話をかけるためには、電話へのアクセスを許可してください。</string>
-    <string name="accessibility_service_description">MindCore App は画面ミラーリング中のリモート操作を有効にするために、このユーザー補助サービスを使用します。Web インターフェースから送信されたタッチ操作（タップ、スワイプ、スクロール）およびナビゲーション操作（戻る、ホーム、最近のアプリ）を注入します。</string>
-    <string name="accessibility_service_label">MindCore App リモート操作</string>
-    <string name="location_required_for_aware_chat">一部のAndroidデバイスでは、近くのデバイスとの通信に位置情報権限が必要です。MindCore Appはあなたを追跡するために位置情報を使用しません。</string>
+    <string name="accessibility_service_description">MindCore Desk は画面ミラーリング中のリモート操作を有効にするために、このユーザー補助サービスを使用します。Web インターフェースから送信されたタッチ操作（タップ、スワイプ、スクロール）およびナビゲーション操作（戻る、ホーム、最近のアプリ）を注入します。</string>
+    <string name="accessibility_service_label">MindCore Desk リモート操作</string>
+    <string name="location_required_for_aware_chat">一部のAndroidデバイスでは、近くのデバイスとの通信に位置情報権限が必要です。MindCore Deskはあなたを追跡するために位置情報を使用しません。</string>
     <string name="go_to_settings">設定へ移動</string>
     <string name="permission_denied_message">権限が拒否されました。この機能を使用するには設定で有効にしてください。</string>
     <string name="service_notification_prompt">他のデバイスが引き続きこのスマートフォンに接続できるよう、Android で必要なバックグラウンド通知を許可してください。</string>

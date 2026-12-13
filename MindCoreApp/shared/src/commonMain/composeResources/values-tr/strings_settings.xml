@@ -31,7 +31,7 @@
     <string name="language_desc">İngilizce, Çince ve daha fazlası</string>
     <string name="backup_restore">Yedekleme ve geri yükleme</string>
     <string name="backup">Yedekle</string>
-    <string name="backup_desc">MindCore App verilerini yedekle veya geri yükle</string>
+    <string name="backup_desc">MindCore Desk verilerini yedekle veya geri yükle</string>
     <string name="developer_settings">Geliştirici ayarları</string>
     <string name="features">Özellikler</string>
     <string name="system">Sistem varsayılanı</string>
@@ -65,7 +65,7 @@
     <string name="customize_features">Özellikleri özelleştir</string>
     <string name="auto_check_update">Güncellemeleri otomatik denetle</string>
     <string name="auto_check_update_desc">Uygulama açıldığında otomatik olarak yeni sürümleri denetle</string>
-    <string name="donation_desc">MindCore App ücretsiz, açık kaynaklı ve tek bir geliştirici tarafından geliştirilmiştir. Zaman kazandırıyorsa bir kahve ısmarlayabilirsiniz.</string>
+    <string name="donation_desc">MindCore Desk ücretsiz, açık kaynaklı ve tek bir geliştirici tarafından geliştirilmiştir. Zaman kazandırıyorsa bir kahve ısmarlayabilirsiniz.</string>
     <string name="drag_number_to_reorder_list">Listeyi yeniden sıralamak için numarayı sürükleyin</string>
     <string name="client_connected">İstemci bağlandı</string>
     <string name="clients_online">%1$d istemci çevrimiçi</string>
@@ -73,8 +73,8 @@
     <string name="download_update_failed">İndirme başarısız oldu</string>
     <string name="download_on_github">GitHub dan indir</string>
     <string name="official">RESMİ</string>
-    <string name="official_website_title">MindCore App Ekosistemini Keşfet</string>
-    <string name="official_website_desc">MindCore App açık kaynaklı bir projedir. Masaüstü istemcisini, özellikleri ve yol haritalarını keşfetmek için resmi web sitemizi ziyaret edin.</string>
+    <string name="official_website_title">MindCore Desk Ekosistemini Keşfet</string>
+    <string name="official_website_desc">MindCore Desk açık kaynaklı bir projedir. Masaüstü istemcisini, özellikleri ve yol haritalarını keşfetmek için resmi web sitemizi ziyaret edin.</string>
     <string name="simulate_crash">Çökme simüle et</string>
     <string name="simulate_crash_desc">Çökme raporunun çalıştığını doğrulamak için bir test çökmesi tetikleyin</string>
     <string name="ui_components">UI Bileşenleri</string>
@@ -124,7 +124,7 @@
     <string name="ble_advertising_running">Advertising çalışıyor</string>
     <string name="ble_client_id">İstemci Kimliği</string>
     <string name="ble_service_uuid">Hizmet UUID'si</string>
-    <string name="donation_title">MindCore App geliştirmesini destekleyin</string>
+    <string name="donation_title">MindCore Desk geliştirmesini destekleyin</string>
     <string name="buy_me_a_coffee">Bana bir kahve ısmarla</string>
     <string name="allow_any_host">Herhangi bir ana makineye izin ver</string>
     <string name="allow_any_host_desc">Her web sitesinden çapraz kaynak isteklerini kabul et.</string>

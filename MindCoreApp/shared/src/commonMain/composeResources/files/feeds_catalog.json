@@ -58,7 +58,7 @@
     "id": "tech_en",
     "feeds": [
       {
-        "name": "MindCore App Blog",
+        "name": "MindCore Desk Blog",
         "url": "https://plainapp.app/rss.xml",
         "site": "plainapp.app"
       },

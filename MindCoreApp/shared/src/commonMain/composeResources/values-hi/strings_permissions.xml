@@ -57,9 +57,9 @@
     <string name="scan_needs_camera_warning">स्कैनर को कैमरा अनुमति की आवश्यकता है!</string>
     <string name="audio_notification_prompt">नोटिफिकेशन सेंटर में मीडिया नियंत्रण दिखाने के लिए, कृपया ऐप से पुश नोटिफिकेशन प्राप्त करने की अनुमति दें।</string>
     <string name="call_phone_permission_required">ऐप के माध्यम से फोन कॉल करने के लिए, कृपया फोन उपयोग की अनुमति दें।</string>
-    <string name="accessibility_service_description">MindCore App स्क्रीन मिररिंग के दौरान रिमोट नियंत्रण सक्षम करने के लिए इस एक्सेसिबिलिटी सेवा का उपयोग करता है। यह वेब इंटरफ़ेस से भेजे गए टच इवेंट (टैप, स्वाइप, स्क्रॉल) और नेविगेशन क्रियाएँ (वापस, होम, हाल के ऐप्स) इंजेक्ट करता है।</string>
-    <string name="accessibility_service_label">MindCore App रिमोट नियंत्रण</string>
-    <string name="location_required_for_aware_chat">कुछ Android डिवाइस पर, आसपास के डिवाइस संचार के लिए स्थान अनुमति आवश्यक है। MindCore App आपको ट्रैक करने के लिए आपका स्थान उपयोग नहीं करता है।</string>
+    <string name="accessibility_service_description">MindCore Desk स्क्रीन मिररिंग के दौरान रिमोट नियंत्रण सक्षम करने के लिए इस एक्सेसिबिलिटी सेवा का उपयोग करता है। यह वेब इंटरफ़ेस से भेजे गए टच इवेंट (टैप, स्वाइप, स्क्रॉल) और नेविगेशन क्रियाएँ (वापस, होम, हाल के ऐप्स) इंजेक्ट करता है।</string>
+    <string name="accessibility_service_label">MindCore Desk रिमोट नियंत्रण</string>
+    <string name="location_required_for_aware_chat">कुछ Android डिवाइस पर, आसपास के डिवाइस संचार के लिए स्थान अनुमति आवश्यक है। MindCore Desk आपको ट्रैक करने के लिए आपका स्थान उपयोग नहीं करता है।</string>
     <string name="go_to_settings">सेटिंग पर जाएँ</string>
     <string name="permission_denied_message">अनुमति अस्वीकृत हुई। इस सुविधा का उपयोग करने के लिए इसे सेटिंग में सक्षम करें।</string>
     <string name="service_notification_prompt">Android के लिए ज़रूरी बैकग्राउंड सूचना दिखाने की अनुमति दें ताकि दूसरे डिवाइस अब भी आपके फ़ोन से जुड़ सकें।</string>

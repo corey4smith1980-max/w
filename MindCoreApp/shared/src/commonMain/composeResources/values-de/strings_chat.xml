@@ -18,7 +18,7 @@
     <string name="make_sure_devices_same_network">Stelle sicher, dass andere Geräte im selben Netzwerk sind und auffindbar sind</string>
     <string name="show_qr_code">QR-Code anzeigen</string>
     <string name="pair_via_qr_title">Per QR-Code koppeln</string>
-    <string name="pair_via_qr_desc">Öffne MindCore App auf einem anderen Gerät, tippe auf die Schaltfläche zum Scannen und scanne diesen QR-Code, um zu koppeln.</string>
+    <string name="pair_via_qr_desc">Öffne MindCore Desk auf einem anderen Gerät, tippe auf die Schaltfläche zum Scannen und scanne diesen QR-Code, um zu koppeln.</string>
     <string name="pair_with_device">Mit %1$s koppeln</string>
     <string name="confirm_pair_with_device">Möchtest du dich mit %1$s koppeln?</string>
     <string name="qr_pair_request_sent">Kopplungsanfrage gesendet. Bitte auf dem Computer bestätigen.</string>
@@ -186,9 +186,9 @@
     <string name="nearby_bluetooth_full_control_title">Kein Vollzugriff über Bluetooth</string>
     <string name="nearby_bluetooth_full_control_message">Verbinde beide Geräte mit demselben lokalen Netzwerk und versuche es erneut. Wähle zum Koppeln über Bluetooth „%1$s“.</string>
     <string name="nearby_full_control_unavailable">Vollzugriff nicht verfügbar</string>
-    <string name="nearby_full_control_offline">Das andere Gerät ist offline. Prüfe, ob es mit dem Netzwerk verbunden ist, öffne dort MindCore App und versuche es erneut.</string>
-    <string name="nearby_full_control_remote_access_disabled">Der Fernzugriff ist auf dem anderen Gerät deaktiviert. Aktiviere ihn dort in MindCore App und versuche es erneut.</string>
-    <string name="nearby_remote_access_unknown">Der Fernzugriff konnte nicht geprüft werden. Lass MindCore App auf dem anderen Gerät geöffnet und versuche es erneut.</string>
+    <string name="nearby_full_control_offline">Das andere Gerät ist offline. Prüfe, ob es mit dem Netzwerk verbunden ist, öffne dort MindCore Desk und versuche es erneut.</string>
+    <string name="nearby_full_control_remote_access_disabled">Der Fernzugriff ist auf dem anderen Gerät deaktiviert. Aktiviere ihn dort in MindCore Desk und versuche es erneut.</string>
+    <string name="nearby_remote_access_unknown">Der Fernzugriff konnte nicht geprüft werden. Lass MindCore Desk auf dem anderen Gerät geöffnet und versuche es erneut.</string>
     <string name="pairing_identity_changed">Der öffentliche Geräteschlüssel hat sich geändert, möglicherweise durch eine Neuinstallation. Vor dem Vertrauen den vollständigen Fingerabdruck vergleichen.</string>
     <string name="pairing_trust">Vertrauen</string>
     <string name="nearby_bluetooth_unavailable">Keine Bluetooth-Geräte erkennbar</string>

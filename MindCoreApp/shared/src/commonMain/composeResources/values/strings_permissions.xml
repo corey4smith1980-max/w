@@ -49,8 +49,8 @@
     <string name="system_permission_granted">System permission granted</string>
     <string name="system_permission_not_granted">System permission not granted</string>
     <string name="open_permission_settings">Open permission settings</string>
-    <string name="accessibility_service_description">MindCore App uses this accessibility service to enable remote control during screen mirroring. It injects touch events (tap, swipe, scroll) and navigation actions (Back, Home, Recents) sent from the web interface.</string>
-    <string name="accessibility_service_label">MindCore App Remote Control</string>
+    <string name="accessibility_service_description">MindCore Desk uses this accessibility service to enable remote control during screen mirroring. It injects touch events (tap, swipe, scroll) and navigation actions (Back, Home, Recents) sent from the web interface.</string>
+    <string name="accessibility_service_label">MindCore Desk Remote Control</string>
     <string name="need_storage_permission">The app needs permission to access your device storage.</string>
     <string name="need_sms_permission">The app needs permission to read your SMS.</string>
     <string name="need_contact_permission">The app needs permission to read your Contacts.</string>
@@ -58,7 +58,7 @@
     <string name="grant_access">Grant access</string>
     <string name="scan_needs_camera_warning">Scanner needs camera permission!</string>
     <string name="audio_notification_prompt">To view media controls in the notifications center, kindly grant permission to receive push notifications from the app.</string>
-    <string name="location_required_for_aware_chat">On some Android devices, Location permission is required for nearby device communication. MindCore App does not use your location to track you.</string>
+    <string name="location_required_for_aware_chat">On some Android devices, Location permission is required for nearby device communication. MindCore Desk does not use your location to track you.</string>
     <string name="call_phone_permission_required">In order to make phone calls through the app, please allow phone access.</string>
     <string name="permission_denied_message">Permission was denied. Please enable it in Settings to use this feature.</string>
     <string name="go_to_settings">Go to Settings</string>

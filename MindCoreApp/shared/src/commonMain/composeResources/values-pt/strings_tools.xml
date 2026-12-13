@@ -11,8 +11,8 @@
     <string name="dlna_receiver_waiting_desc">Dispositivo visível na rede: %1$s</string>
     <string name="dlna_receiver_step1_title">Conectar-se ao mesmo Wi-Fi</string>
     <string name="dlna_receiver_step1_desc">Certifique-se de que ambos os dispositivos estão conectados à mesma rede Wi-Fi</string>
-    <string name="dlna_receiver_step2_title">Abrir MindCore App</string>
-    <string name="dlna_receiver_step2_desc">Abra o MindCore App no outro dispositivo e encontre o vídeo ou música que deseja reproduzir</string>
+    <string name="dlna_receiver_step2_title">Abrir MindCore Desk</string>
+    <string name="dlna_receiver_step2_desc">Abra o MindCore Desk no outro dispositivo e encontre o vídeo ou música que deseja reproduzir</string>
     <string name="dlna_receiver_step3_title">Toque para transmitir</string>
     <string name="dlna_receiver_step3_desc">Toque no ícone de transmissão, selecione %1$s na lista e a reprodução começará</string>
     <string name="dlna_receiver_protocol_note">Suporta protocolos DLNA / UPnP, compatível com VLC, Kodi e outros aplicativos de transmissão populares</string>

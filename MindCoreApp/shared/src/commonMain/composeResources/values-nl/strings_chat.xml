@@ -18,7 +18,7 @@
     <string name="make_sure_devices_same_network">Zorg ervoor dat andere apparaten op hetzelfde netwerk zijn en vindbaar zijn</string>
     <string name="show_qr_code">QR-code tonen</string>
     <string name="pair_via_qr_title">Koppelen via QR-code</string>
-    <string name="pair_via_qr_desc">Open MindCore App op een ander apparaat, tik op de scanknop en scan deze QR-code om te koppelen.</string>
+    <string name="pair_via_qr_desc">Open MindCore Desk op een ander apparaat, tik op de scanknop en scan deze QR-code om te koppelen.</string>
     <string name="pair_with_device">Koppelen met %1$s</string>
     <string name="confirm_pair_with_device">Wil je koppelen met %1$s?</string>
     <string name="qr_pair_request_sent">Koppelingsverzoek verzonden. Bevestig het op je computer.</string>
@@ -186,9 +186,9 @@
     <string name="nearby_bluetooth_full_control_title">Volledige controle is niet beschikbaar via Bluetooth</string>
     <string name="nearby_bluetooth_full_control_message">Verbind beide apparaten met hetzelfde lokale netwerk en probeer het opnieuw. Kies ‘%1$s’ om via Bluetooth te koppelen.</string>
     <string name="nearby_full_control_unavailable">Volledige controle niet beschikbaar</string>
-    <string name="nearby_full_control_offline">Het andere apparaat is offline. Controleer of het met het netwerk is verbonden, open MindCore App op dat apparaat en probeer het opnieuw.</string>
-    <string name="nearby_full_control_remote_access_disabled">Externe toegang is uitgeschakeld op het andere apparaat. Schakel die daar in MindCore App in en probeer het opnieuw.</string>
-    <string name="nearby_remote_access_unknown">Externe toegang kon niet worden gecontroleerd. Laat MindCore App op het andere apparaat open en probeer het opnieuw.</string>
+    <string name="nearby_full_control_offline">Het andere apparaat is offline. Controleer of het met het netwerk is verbonden, open MindCore Desk op dat apparaat en probeer het opnieuw.</string>
+    <string name="nearby_full_control_remote_access_disabled">Externe toegang is uitgeschakeld op het andere apparaat. Schakel die daar in MindCore Desk in en probeer het opnieuw.</string>
+    <string name="nearby_remote_access_unknown">Externe toegang kon niet worden gecontroleerd. Laat MindCore Desk op het andere apparaat open en probeer het opnieuw.</string>
     <string name="pairing_identity_changed">De openbare apparaatsleutel is gewijzigd, mogelijk door een herinstallatie. Vergelijk de volledige vingerafdruk voordat je het apparaat vertrouwt.</string>
     <string name="pairing_trust">Vertrouwen</string>
     <string name="nearby_bluetooth_unavailable">Geen Bluetooth-apparaten vindbaar</string>

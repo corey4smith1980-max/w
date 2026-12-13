@@ -6,7 +6,7 @@
     <string name="device_name">சாதன பெயர்</string>
     <string name="open_in_web">வலையில் திறக்க</string>
     <string name="require_password">கடவுச்சொல் தேவை</string>
-    <string name="two_factor_auth_tips">இந்த அமைப்பை இயக்கினால், புதிய உள்நுழைவுகளை MindCore App இல் அங்கீகரிக்க வேண்டும்.</string>
+    <string name="two_factor_auth_tips">இந்த அமைப்பை இயக்கினால், புதிய உள்நுழைவுகளை MindCore Desk இல் அங்கீகரிக்க வேண்டும்.</string>
     <string name="http_server_state_on">சேவை இயங்குகின்றது</string>
     <string name="http_server_state_starting">சேவை தொடங்குகிறது…</string>
     <string name="http_server_state_stopping">சேவை நிறுத்தப்படுகிறது…</string>
@@ -22,7 +22,7 @@
     <string name="fix">பிக்ஸ்</string>
     <string name="security">பாதுகாப்பு</string>
     <string name="http_server_ok">Http சேவையகம் நலமாக பயன்படுகின்றது.</string>
-    <string name="http_server_error">Http சேவையகம் ஆரம்பிக்கப்படவில்லை. MindCore App ஐ மீண்டும் தொடங்கி முயற்சிக்கவும். HTTP அல்லது HTTPS போர்ட்களை பயன்படுகின்ற பிற பயன்பாடுகள் இல்லையெனில் உள்ளிட்ட பிரச்சினைக்கு மேலும் விவரங்களை support@plainapp.app உடைகளுக்கு அனுப்புக.</string>
+    <string name="http_server_error">Http சேவையகம் ஆரம்பிக்கப்படவில்லை. MindCore Desk ஐ மீண்டும் தொடங்கி முயற்சிக்கவும். HTTP அல்லது HTTPS போர்ட்களை பயன்படுகின்ற பிற பயன்பாடுகள் இல்லையெனில் உள்ளிட்ட பிரச்சினைக்கு மேலும் விவரங்களை support@plainapp.app உடைகளுக்கு அனுப்புக.</string>
     <string name="relaunch_app">புதுப்பிக்க APP</string>
     <string name="require_confirmation">உறுதிப்பார்வை தேவை</string>
     <string name="desktop_access">டெஸ்க்டாப் அணுகல்</string>
@@ -90,7 +90,7 @@
     <string name="more_help">மேலும் உதவி</string>
     <string name="developer_options">டெவலப்பர் விருப்பங்கள்</string>
     <string name="adb_automation">ADB தானியக்கம்</string>
-    <string name="adb_token_desc">MindCore App-ஐ நிரலாக்க முறையில் கட்டுப்படுத்த ADB ஒளிபரப்புகளுடன் இந்த டோக்கனைப் பயன்படுத்தவும். இதை --es token &lt;value&gt; என கடந்து செல்லுங்கள்.</string>
+    <string name="adb_token_desc">MindCore Desk-ஐ நிரலாக்க முறையில் கட்டுப்படுத்த ADB ஒளிபரப்புகளுடன் இந்த டோக்கனைப் பயன்படுத்தவும். இதை --es token &lt;value&gt; என கடந்து செல்லுங்கள்.</string>
     <string name="adb_cmd_start">HTTP சேவையகத்தை தொடங்கு</string>
     <string name="adb_cmd_stop">HTTP சேவையகத்தை நிறுத்து</string>
     <string name="enable_adb_token">ADB டோக்கன் இயக்கு</string>
@@ -122,8 +122,8 @@
     <string name="home_remote_access">தொலைநிலை அணுகல்</string>
     <string name="home_try_other_addresses">பிற முகவரிகளை முயற்சிக்கவும்</string>
     <string name="connection_keeps_dropping">இணைப்பு அடிக்கடி துண்டிக்கப்படுகிறதா?</string>
-    <string name="connection_keeps_dropping_help">சில கைப்பேசிகள் பின்னணிச் செயலிகளை இடைநிறுத்துகின்றன. திரையை இருட்டாக்கி MindCore App-ஐத் திறந்தபடியே வைத்திருக்க முயற்சிக்கவும்.</string>
-    <string name="stay_online_foreground_desc">MindCore App முன்புறத்தில் இருக்கும்போது மட்டுமே தொலைநிலை அணுகல் செயல்படும். ஆன்லைனில் இருக்க திரையை அணையாமல் வைத்திருக்கும்; கருப்புத் திரையாக மாற்றவும் முடியும்.</string>
+    <string name="connection_keeps_dropping_help">சில கைப்பேசிகள் பின்னணிச் செயலிகளை இடைநிறுத்துகின்றன. திரையை இருட்டாக்கி MindCore Desk-ஐத் திறந்தபடியே வைத்திருக்க முயற்சிக்கவும்.</string>
+    <string name="stay_online_foreground_desc">MindCore Desk முன்புறத்தில் இருக்கும்போது மட்டுமே தொலைநிலை அணுகல் செயல்படும். ஆன்லைனில் இருக்க திரையை அணையாமல் வைத்திருக்கும்; கருப்புத் திரையாக மாற்றவும் முடியும்.</string>
     <string name="expanded">விரிக்கப்பட்டது</string>
     <string name="collapsed">சுருக்கப்பட்டது</string>
     <string name="keep_online_in_background">பின்னணியில் ஆன்லைனில் இருங்கள்</string>
@@ -134,13 +134,13 @@
     <string name="terminal_title">முனையம்</string>
     <string name="terminal_switch_description">இந்தத் தொலைபேசியில் ஷெல் கட்டளைகளைத் தொலைவிலிருந்து இயக்க அனுமதிக்கவும்.</string>
     <string name="terminal_access_update_failed">தொலைநிலை முனையத்திற்கான அணுகலை மாற்ற முடியவில்லை. மீண்டும் முயலவும்.</string>
-    <string name="root_access_not_granted">Magisk பயன்படுத்தினால், Superuser-ஐத் திறந்து MindCore App-ஐ அனுமதிக்கவும். பிறகு இங்கே வந்து ரூட் அனுமதி வழங்கவும் என்பதைத் தட்டவும்.</string>
+    <string name="root_access_not_granted">Magisk பயன்படுத்தினால், Superuser-ஐத் திறந்து MindCore Desk-ஐ அனுமதிக்கவும். பிறகு இங்கே வந்து ரூட் அனுமதி வழங்கவும் என்பதைத் தட்டவும்.</string>
     <string name="root_terminal_switch_description">இந்த மொபைலில் ரூட் அனுமதியுடன் தொலைவிலிருந்து கட்டளைகளை இயக்க அனுமதிக்கவும்.</string>
     <string name="access_settings_advanced">மேம்பட்ட அமைப்புகள்</string>
     <string name="wireless_debugging">வயர்லெஸ் பிழைத்திருத்தம்</string>
     <string name="shizuku_features_section">திரை கட்டுப்பாடும் SMS நீக்கமும்</string>
     <string name="authorize_shizuku">Shizuku-வை அனுமதிக்கவும்</string>
-    <string name="authorize_shizuku_hint">Shizuku-வில் அனுமதி என்பதைத் தேர்ந்தெடுக்கவும். இது MindCore App-க்கு ரூட் அனுமதி வழங்காது.</string>
+    <string name="authorize_shizuku_hint">Shizuku-வில் அனுமதி என்பதைத் தேர்ந்தெடுக்கவும். இது MindCore Desk-க்கு ரூட் அனுமதி வழங்காது.</string>
     <string name="check_root_access">ரூட் அனுமதி வழங்கவும்</string>
     <string name="root_terminal_access_hint">தொலைநிலை முனையத்திற்கு மட்டும். Shizuku தேவையில்லை.</string>
     <string name="terminal_setup_shizuku_hint">டெர்மினலைப் பயன்படுத்த, வயர்லெஸ் பிழைத்திருத்தத்தில் Shizuku-வை அமைக்கவும்.</string>

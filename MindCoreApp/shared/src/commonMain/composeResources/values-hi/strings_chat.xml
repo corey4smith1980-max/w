@@ -18,7 +18,7 @@
     <string name="make_sure_devices_same_network">सुनिश्चित करें कि अन्य डिवाइस समान नेटवर्क पर हैं और खोजे जा सकते हैं</string>
     <string name="show_qr_code">QR कोड दिखाएँ</string>
     <string name="pair_via_qr_title">QR कोड से पेयर करें</string>
-    <string name="pair_via_qr_desc">दूसरे डिवाइस पर MindCore App खोलें, स्कैन बटन पर टैप करें और पेयर करने के लिए इस QR कोड को स्कैन करें।</string>
+    <string name="pair_via_qr_desc">दूसरे डिवाइस पर MindCore Desk खोलें, स्कैन बटन पर टैप करें और पेयर करने के लिए इस QR कोड को स्कैन करें।</string>
     <string name="pair_with_device">%1$s के साथ पेयर करें</string>
     <string name="confirm_pair_with_device">क्या आप %1$s के साथ पेयर करना चाहते हैं?</string>
     <string name="qr_pair_request_sent">पेयरिंग अनुरोध भेजा गया। कृपया अपने कंप्यूटर पर पुष्टि करें।</string>
@@ -186,9 +186,9 @@
     <string name="nearby_bluetooth_full_control_title">ब्लूटूथ पर पूर्ण नियंत्रण उपलब्ध नहीं है</string>
     <string name="nearby_bluetooth_full_control_message">दोनों डिवाइस एक ही स्थानीय नेटवर्क से कनेक्ट करके फिर कोशिश करें। ब्लूटूथ से पेयर करने के लिए “%1$s” चुनें।</string>
     <string name="nearby_full_control_unavailable">पूर्ण नियंत्रण उपलब्ध नहीं है</string>
-    <string name="nearby_full_control_offline">दूसरा डिवाइस ऑफ़लाइन है। देखें कि वह नेटवर्क से जुड़ा है, फिर उस पर MindCore App खोलकर दोबारा कोशिश करें।</string>
-    <string name="nearby_full_control_remote_access_disabled">दूसरे डिवाइस पर रिमोट एक्सेस बंद है। उस डिवाइस पर MindCore App में इसे चालू करें, फिर दोबारा कोशिश करें।</string>
-    <string name="nearby_remote_access_unknown">रिमोट एक्सेस की जाँच नहीं हो सकी। दूसरे डिवाइस पर MindCore App खुला रखें और फिर से कोशिश करें।</string>
+    <string name="nearby_full_control_offline">दूसरा डिवाइस ऑफ़लाइन है। देखें कि वह नेटवर्क से जुड़ा है, फिर उस पर MindCore Desk खोलकर दोबारा कोशिश करें।</string>
+    <string name="nearby_full_control_remote_access_disabled">दूसरे डिवाइस पर रिमोट एक्सेस बंद है। उस डिवाइस पर MindCore Desk में इसे चालू करें, फिर दोबारा कोशिश करें।</string>
+    <string name="nearby_remote_access_unknown">रिमोट एक्सेस की जाँच नहीं हो सकी। दूसरे डिवाइस पर MindCore Desk खुला रखें और फिर से कोशिश करें।</string>
     <string name="pairing_identity_changed">डिवाइस की सार्वजनिक कुंजी बदल गई है। ऐप फिर से इंस्टॉल किया गया हो सकता है। भरोसा करने से पहले पूरे फ़िंगरप्रिंट का मिलान करें।</string>
     <string name="pairing_trust">भरोसा करें</string>
     <string name="nearby_bluetooth_unavailable">ब्लूटूथ डिवाइस नहीं खोजे जा सकते</string>

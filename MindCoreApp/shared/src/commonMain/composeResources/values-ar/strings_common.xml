@@ -25,7 +25,7 @@
     <string name="docs">المستندات</string>
     <string name="no_results_found">لم يُعثر على نتائج</string>
     <string name="search">بحث</string>
-    <string name="unknown_file_description">لا يدعم MindCore App فتح هذا النوع من الملفات حاليًا. يمكنك استخدام تطبيق آخر لفتحه.</string>
+    <string name="unknown_file_description">لا يدعم MindCore Desk فتح هذا النوع من الملفات حاليًا. يمكنك استخدام تطبيق آخر لفتحه.</string>
     <string name="grant_permission">منح الإذن</string>
     <string name="load_no_more">لا توجد بيانات إضافية</string>
     <string name="list_empty">القائمة فارغة</string>
@@ -161,12 +161,12 @@
     <string name="delete_channel_warning">سيؤدي حذف هذه القناة إلى حذف جميع الرسائل المرتبطة بها أيضًا. لا يمكن التراجع عن هذا الإجراء.</string>
     <string name="stay_online">البقاء متصلًا</string>
     <string name="stay_online_screen_black_countdown">ستصبح الشاشة سوداء بعد %1$d ث.</string>
-    <string name="stay_online_keep_running">قد ينقطع الاتصال على بعض الأجهزة عند إطفاء الشاشة أو انتقال التطبيق إلى الخلفية. أبقِ هذه الصفحة مفتوحة ليستمر MindCore App في العمل ويظل الوصول من الكمبيوتر متاحًا.</string>
+    <string name="stay_online_keep_running">قد ينقطع الاتصال على بعض الأجهزة عند إطفاء الشاشة أو انتقال التطبيق إلى الخلفية. أبقِ هذه الصفحة مفتوحة ليستمر MindCore Desk في العمل ويظل الوصول من الكمبيوتر متاحًا.</string>
     <string name="stay_online_tap_to_exit">اضغط في أي مكان للخروج</string>
     <string name="stay_online_go_dark_now">عرض شاشة سوداء الآن</string>
     <string name="help">المساعدة</string>
     <string name="markdown_guide">دليل Markdown</string>
-    <string name="bluetooth_permission_denied">رُفض إذن Bluetooth. امنح MindCore App إذن استخدام Bluetooth من الإعدادات.</string>
+    <string name="bluetooth_permission_denied">رُفض إذن Bluetooth. امنح MindCore Desk إذن استخدام Bluetooth من الإعدادات.</string>
     <string name="bluetooth_off">Bluetooth متوقف. شغّله من مركز التحكم أو من الإعدادات.</string>
     <string name="open_settings">فتح الإعدادات</string>
     <string name="modified">معدَّل</string>

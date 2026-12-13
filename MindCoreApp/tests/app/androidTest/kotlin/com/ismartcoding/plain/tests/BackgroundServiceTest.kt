@@ -59,9 +59,9 @@ class BackgroundServiceTest {
             ) {
                 SystemClock.sleep(50)
             }
-            assertTrue("Opening MindCore App should start its service", serviceRunning())
+            assertTrue("Opening MindCore Desk should start its service", serviceRunning())
             if (notifications.areNotificationsEnabled()) {
-                assertTrue("Opening MindCore App should post its service notification", notificationPosted())
+                assertTrue("Opening MindCore Desk should post its service notification", notificationPosted())
             }
 
             scenario.onActivity { it.finishAndRemoveTask() }
@@ -87,7 +87,7 @@ class BackgroundServiceTest {
             while (!isInForeground() && SystemClock.elapsedRealtime() < deadline) {
                 SystemClock.sleep(50)
             }
-            assertTrue("Opening MindCore App should start its foreground service", isInForeground())
+            assertTrue("Opening MindCore Desk should start its foreground service", isInForeground())
             scenario.onActivity { assertTrue(it.moveTaskToBack(true)) }
             val stopDeadline = SystemClock.elapsedRealtime() + 5_000
             while (scenario.state != Lifecycle.State.CREATED && SystemClock.elapsedRealtime() < stopDeadline) {
@@ -116,11 +116,11 @@ class BackgroundServiceTest {
             val deadline = SystemClock.elapsedRealtime() + 5_000
             do {
                 val window = instrumentation.uiAutomation.rootInActiveWindow
-                assertTrue("Opening MindCore App must not launch the system permission prompt",
+                assertTrue("Opening MindCore Desk must not launch the system permission prompt",
                     window?.findAccessibilityNodeInfosByViewId("com.android.permissioncontroller:id/permission_allow_button").isNullOrEmpty())
                 SystemClock.sleep(100)
             } while (SystemClock.elapsedRealtime() < deadline)
-            scenario.onActivity { assertTrue("MindCore App should retain focus", it.hasWindowFocus()) }
+            scenario.onActivity { assertTrue("MindCore Desk should retain focus", it.hasWindowFocus()) }
             assertTrue(!notifications.areNotificationsEnabled())
         }
     }

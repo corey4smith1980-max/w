@@ -11,8 +11,8 @@
     <string name="dlna_receiver_waiting_desc">Apparaat zichtbaar op netwerk: %1$s</string>
     <string name="dlna_receiver_step1_title">Verbinden met hetzelfde Wi-Fi</string>
     <string name="dlna_receiver_step1_desc">Zorg ervoor dat beide apparaten verbonden zijn met hetzelfde Wi-Fi-netwerk</string>
-    <string name="dlna_receiver_step2_title">Open MindCore App</string>
-    <string name="dlna_receiver_step2_desc">Open MindCore App op het andere apparaat en zoek de video of muziek die u wilt afspelen</string>
+    <string name="dlna_receiver_step2_title">Open MindCore Desk</string>
+    <string name="dlna_receiver_step2_desc">Open MindCore Desk op het andere apparaat en zoek de video of muziek die u wilt afspelen</string>
     <string name="dlna_receiver_step3_title">Tik om te casten</string>
     <string name="dlna_receiver_step3_desc">Tik op het cast-pictogram, selecteer %1$s uit de lijst en het afspelen begint</string>
     <string name="dlna_receiver_protocol_note">Ondersteunt DLNA / UPnP-protocollen, compatibel met VLC, Kodi en andere populaire cast-apps</string>

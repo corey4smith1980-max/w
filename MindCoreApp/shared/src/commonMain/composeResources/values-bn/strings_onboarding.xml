@@ -26,7 +26,7 @@
     <string name="onboarding_4_tools_desc">স্ক্যান ও আরও</string>
     <string name="onboarding_5_title">শুরু করার তিন ধাপ</string>
     <string name="onboarding_step1_title">সার্ভিস চালু করুন</string>
-    <string name="onboarding_step1_desc">MindCore App খুলে হোম স্ক্রিন থেকে সার্ভিস চালু করুন</string>
+    <string name="onboarding_step1_desc">MindCore Desk খুলে হোম স্ক্রিন থেকে সার্ভিস চালু করুন</string>
     <string name="onboarding_step2_title">একই Wi-Fi-তে সংযোগ</string>
     <string name="onboarding_step2_desc">ফোন ও কম্পিউটার একই রাউটারে সংযোগ করুন</string>
     <string name="onboarding_step3_title">কম্পিউটারে ঠিকানা খুলুন</string>

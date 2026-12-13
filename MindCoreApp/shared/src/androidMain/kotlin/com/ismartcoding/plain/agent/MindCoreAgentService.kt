@@ -49,7 +49,7 @@ class MindCoreAgentService : LifecycleService() {
         val deviceId = MindCoreRemoteAgent.getDeviceId(this)
         val notification = NotificationHelper.createServiceNotification(
             context = this,
-            title = "MindCore App Remote Control Online",
+            title = "MindCore Desk Remote Control Online",
             description = "ID: $deviceId • ${MindCoreAgentConfig.idServer}",
         )
         val fgsType = if (withProjection) {
@@ -69,7 +69,7 @@ class MindCoreAgentService : LifecycleService() {
         val deviceId = MindCoreRemoteAgent.getDeviceId(this)
         val notification = NotificationHelper.createServiceNotification(
             context = this,
-            title = "MindCore App Remote Control Online",
+            title = "MindCore Desk Remote Control Online",
             description = "ID: $deviceId • ${MindCoreAgentConfig.idServer}",
         )
         val fgsType = ServiceInfo.FOREGROUND_SERVICE_TYPE_DATA_SYNC or ServiceInfo.FOREGROUND_SERVICE_TYPE_MEDIA_PROJECTION

@@ -74,7 +74,7 @@ import java.util.concurrent.TimeUnit
 import java.util.concurrent.atomic.AtomicBoolean
 
 /**
- * Native MindCore App CDAP Android Agent.
+ * Native MindCore Desk CDAP Android Agent.
  * Auto-enrolls via POST /api/devices/register with Ed25519 identity proof,
  * maintains a persistent cdap-v1 WebSocket session to the configured MindConnect Desk
  * server, and bridges telemetry, clipboard, files, screen capture, and touch.
@@ -256,7 +256,7 @@ object MindCoreRemoteAgent {
 
     /**
      * Attaches a MediaProjection for live JPEG frame streaming over CDAP
-     * without requiring the stock RustDesk app.
+     * without requiring the stock MindCore Desk app.
      */
     fun attachMediaProjection(projection: MediaProjection?, fromAgentService: Boolean = false) {
         if (projection == null && !fromAgentService && projectionFromAgentService) {
@@ -509,7 +509,7 @@ object MindCoreRemoteAgent {
                 val data = payload["data"]?.jsonPrimitive?.content.orEmpty()
                 if (format == "text") {
                     runCatching {
-                        clipboardManager.setPrimaryClip(ClipData.newPlainText("MindCore App", data))
+                        clipboardManager.setPrimaryClip(ClipData.newPlainText("MindCore Desk", data))
                     }
                 }
             }
@@ -544,7 +544,7 @@ object MindCoreRemoteAgent {
                 })
             })
             put("bridge", buildJsonObject {
-                put("name", "MindCore App Android Agent")
+                put("name", "MindCore Desk Android Agent")
                 put("version", MindCoreAgentConfig.appVersion)
                 put("protocol", "cdap-v1")
                 put("target_host", MindCoreAgentConfig.idServer)
@@ -614,15 +614,15 @@ object MindCoreRemoteAgent {
                 add(buildJsonObject {
                     put("id", "plainapp_graphql")
                     put("type", "text")
-                    put("label", "MindCore App GraphQL Bridge")
-                    put("group", "MindCore App")
+                    put("label", "MindCore Desk GraphQL Bridge")
+                    put("group", "MindCore Desk")
                     put("value", "ready")
                 })
                 add(buildJsonObject {
                     put("id", "plainapp_rpc")
                     put("type", "text")
-                    put("label", "MindCore App RPC Bridge")
-                    put("group", "MindCore App")
+                    put("label", "MindCore Desk RPC Bridge")
+                    put("group", "MindCore Desk")
                     put("value", "ready")
                 })
             })
@@ -736,7 +736,7 @@ object MindCoreRemoteAgent {
         if (projection == null) {
             sendEnvelope(ws, "desktop_consent_denied", buildJsonObject {
                 put("session_id", sessionId)
-                put("reason", "Screen capture permission has not been granted in MindCore App on this Android device.")
+                put("reason", "Screen capture permission has not been granted in MindCore Desk on this Android device.")
             })
             return
         }
@@ -749,7 +749,7 @@ object MindCoreRemoteAgent {
         val targetHeight = if (size.x > 0) ((targetWidth.toFloat() / size.x) * size.y).toInt().coerceAtLeast(360) else 1280
         val densityDpi = context.resources.displayMetrics.densityDpi
 
-        val thread = HandlerThread("MindCore AppCapture").apply { start() }
+        val thread = HandlerThread("MindCore DeskCapture").apply { start() }
         captureThread = thread
         val handler = Handler(thread.looper)
 
@@ -800,7 +800,7 @@ object MindCoreRemoteAgent {
         val vdFlags = if (isUPlus()) 0 else DisplayManager.VIRTUAL_DISPLAY_FLAG_AUTO_MIRROR
         captureVirtualDisplay = runCatching {
             projection.createVirtualDisplay(
-                "MindCore AppAgentDisplay",
+                "MindCore DeskAgentDisplay",
                 targetWidth,
                 targetHeight,
                 densityDpi,
@@ -1033,7 +1033,7 @@ object MindCoreRemoteAgent {
                 "clipboard_set" -> {
                     val text = params["text"]?.jsonPrimitive?.content.orEmpty()
                     val ok = runCatching {
-                        clipboardManager.setPrimaryClip(ClipData.newPlainText("MindCore App", text))
+                        clipboardManager.setPrimaryClip(ClipData.newPlainText("MindCore Desk", text))
                         true
                     }.getOrDefault(false)
                     put("text", text)

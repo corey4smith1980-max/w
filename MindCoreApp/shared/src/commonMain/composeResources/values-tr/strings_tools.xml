@@ -11,8 +11,8 @@
     <string name="dlna_receiver_waiting_desc">Ağda görünen cihaz: %1$s</string>
     <string name="dlna_receiver_step1_title">Aynı Wi-Fi'ya bağlanın</string>
     <string name="dlna_receiver_step1_desc">Her iki cihazın da aynı Wi-Fi ağına bağlı olduğundan emin olun</string>
-    <string name="dlna_receiver_step2_title">MindCore App'i açın</string>
-    <string name="dlna_receiver_step2_desc">Diğer cihazda MindCore App'i açın ve oynamak istediğiniz videoyu veya müziği bulun</string>
+    <string name="dlna_receiver_step2_title">MindCore Desk'i açın</string>
+    <string name="dlna_receiver_step2_desc">Diğer cihazda MindCore Desk'i açın ve oynamak istediğiniz videoyu veya müziği bulun</string>
     <string name="dlna_receiver_step3_title">Yayınlamak için dokunun</string>
     <string name="dlna_receiver_step3_desc">Yayın simgesine dokunun, listeden %1$s seçin ve oynatma başlayacak</string>
     <string name="dlna_receiver_protocol_note">DLNA / UPnP protokollerini destekler, VLC, Kodi ve diğer popüler yayın uygulamalarıyla uyumludur</string>

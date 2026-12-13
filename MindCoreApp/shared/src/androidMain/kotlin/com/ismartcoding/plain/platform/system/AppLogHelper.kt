@@ -21,7 +21,7 @@ object AppLogHelper {
         val intent = Intent(Intent.ACTION_SEND)
         intent.type = "*/*"
         val appVersion = getAppVersion()
-        intent.putExtra(Intent.EXTRA_SUBJECT, LocaleHelper.getString(Res.string.share_logs) + " - MindCore App $appVersion")
+        intent.putExtra(Intent.EXTRA_SUBJECT, LocaleHelper.getString(Res.string.share_logs) + " - MindCore Desk $appVersion")
         intent.putExtra(Intent.EXTRA_EMAIL, arrayOf(Constants.SUPPORT_EMAIL))
         intent.putExtra(Intent.EXTRA_TEXT, buildDeviceInfoText())
         intent.putExtra(Intent.EXTRA_STREAM, FileProvider.getUriForFile(context, AppIntents.AUTHORITY, file))
@@ -36,7 +36,7 @@ object AppLogHelper {
         val appVersion = getAppVersion()
         return buildString {
             appendLine("--- Device Info ---")
-            appendLine("App: MindCore App $appVersion")
+            appendLine("App: MindCore Desk $appVersion")
             appendLine("Device: ${Build.MANUFACTURER} ${Build.MODEL}")
             appendLine("Android: ${Build.VERSION.RELEASE} (API ${Build.VERSION.SDK_INT})")
             appendLine("Brand: ${Build.BRAND}")

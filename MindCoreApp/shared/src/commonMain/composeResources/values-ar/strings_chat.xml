@@ -19,7 +19,7 @@
     <string name="make_sure_devices_same_network">تأكد من أن الأجهزة الأخرى على الشبكة نفسها وقابلة للاكتشاف</string>
     <string name="show_qr_code">إظهار رمز QR</string>
     <string name="pair_via_qr_title">الإقران عبر رمز QR</string>
-    <string name="pair_via_qr_desc">افتح MindCore App على جهاز آخر، واضغط زر المسح، ثم امسح رمز QR هذا للإقران.</string>
+    <string name="pair_via_qr_desc">افتح MindCore Desk على جهاز آخر، واضغط زر المسح، ثم امسح رمز QR هذا للإقران.</string>
     <string name="pair_with_device">إقران مع %1$s</string>
     <string name="confirm_pair_with_device">هل تريد الإقران مع %1$s؟</string>
     <string name="qr_pair_request_sent">تم إرسال طلب الإقران. أكده على الكمبيوتر.</string>
@@ -203,9 +203,9 @@
     <string name="nearby_bluetooth_full_control_title">التحكم الكامل غير متاح عبر البلوتوث</string>
     <string name="nearby_bluetooth_full_control_message">وصّل الجهازين بالشبكة المحلية نفسها ثم حاول مرة أخرى. للاقتران عبر البلوتوث، اختر «%1$s».</string>
     <string name="nearby_full_control_unavailable">التحكم الكامل غير متاح</string>
-    <string name="nearby_full_control_offline">الجهاز الآخر غير متصل. تأكد من اتصاله، ثم افتح MindCore App عليه وأعد المحاولة.</string>
-    <string name="nearby_full_control_remote_access_disabled">الوصول عن بُعد معطّل على الجهاز الآخر. فعّله من MindCore App على ذلك الجهاز، ثم أعد المحاولة.</string>
-    <string name="nearby_remote_access_unknown">تعذّر التحقق من الوصول عن بُعد. أبقِ MindCore App مفتوحًا على الجهاز الآخر وأعد المحاولة.</string>
+    <string name="nearby_full_control_offline">الجهاز الآخر غير متصل. تأكد من اتصاله، ثم افتح MindCore Desk عليه وأعد المحاولة.</string>
+    <string name="nearby_full_control_remote_access_disabled">الوصول عن بُعد معطّل على الجهاز الآخر. فعّله من MindCore Desk على ذلك الجهاز، ثم أعد المحاولة.</string>
+    <string name="nearby_remote_access_unknown">تعذّر التحقق من الوصول عن بُعد. أبقِ MindCore Desk مفتوحًا على الجهاز الآخر وأعد المحاولة.</string>
     <string name="pairing_identity_changed">تغيّر المفتاح العام للجهاز. ربما أعيد تثبيت التطبيق عليه. قارن البصمة الكاملة قبل الوثوق به.</string>
     <string name="pairing_trust">الوثوق</string>
     <string name="pairing_scan_qrcode">امسح بهاتف آخر لإقران هذا الهاتف.</string>
@@ -221,7 +221,7 @@
     <string name="pair_continue">متابعة</string>
     <string name="pairing_rejected">تم رفض طلب الإقران.</string>
     <string name="pairing_too_many_attempts">محاولات إقران كثيرة. أعد المحاولة بعد دقيقة واحدة.</string>
-    <string name="pairing_waiting_for_confirmation">اسمح بهذا الطلب من MindCore App على الجهاز الآخر.</string>
+    <string name="pairing_waiting_for_confirmation">اسمح بهذا الطلب من MindCore Desk على الجهاز الآخر.</string>
     <string name="choose_storage_location">اختيار موقع التخزين</string>
     <string name="folder_picker_root">المجلد الجذر</string>
     <string name="folder_picker_no_subfolders_selectable">لا توجد مجلدات فرعية. يمكنك اختيار هذا المجلد.</string>

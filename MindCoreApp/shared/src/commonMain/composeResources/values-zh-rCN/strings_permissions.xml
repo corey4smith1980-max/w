@@ -57,10 +57,10 @@
     <string name="scan_needs_camera_warning">扫描需要摄像头权限！</string>
     <string name="audio_notification_prompt">为了在通知中心查看媒体控制，请允许该应用接收推送通知。</string>
     <string name="call_phone_permission_required">为了通过应用程序进行电话通话，请允许访问电话。</string>
-    <string name="accessibility_service_description">MindCore App使用此无障碍服务以在屏幕镜像时启用远程控制。它会注入来自网页端的触摸事件（点击、滑动、滚动）以及导航操作（返回、主页、最近任务）。</string>
-    <string name="accessibility_service_label">MindCore App远程控制</string>
-    <string name="location_required_for_aware_chat">在某些 Android 设备上，附近设备通信需要位置权限。MindCore App 不会使用您的位置来跟踪您。</string>
+    <string name="accessibility_service_description">MindCore Desk使用此无障碍服务以在屏幕镜像时启用远程控制。它会注入来自网页端的触摸事件（点击、滑动、滚动）以及导航操作（返回、主页、最近任务）。</string>
+    <string name="accessibility_service_label">MindCore Desk远程控制</string>
+    <string name="location_required_for_aware_chat">在某些 Android 设备上，附近设备通信需要位置权限。MindCore Desk 不会使用您的位置来跟踪您。</string>
     <string name="go_to_settings">前往设置</string>
     <string name="permission_denied_message">权限被拒绝。请在设置中开启以使用此功能。</string>
-    <string name="service_notification_prompt">请允许显示 Android 要求的后台通知，以便其他设备在 MindCore App 切到后台后仍能连接你的手机。</string>
+    <string name="service_notification_prompt">请允许显示 Android 要求的后台通知，以便其他设备在 MindCore Desk 切到后台后仍能连接你的手机。</string>
 </resources>

@@ -31,7 +31,7 @@
     <string name="language_desc">Inglese, cinese e altro</string>
     <string name="backup_restore">Backup e ripristino</string>
     <string name="backup">Backup</string>
-    <string name="backup_desc">Effettua il backup o ripristina i dati di MindCore App</string>
+    <string name="backup_desc">Effettua il backup o ripristina i dati di MindCore Desk</string>
     <string name="developer_settings">Impostazioni sviluppatore</string>
     <string name="features">Caratteristiche</string>
     <string name="system">Predefinito del sistema</string>
@@ -65,7 +65,7 @@
     <string name="customize_features">Personalizza funzionalità</string>
     <string name="auto_check_update">Controlla aggiornamenti automaticamente</string>
     <string name="auto_check_update_desc">Controlla automaticamente le nuove versioni all'avvio dell'app</string>
-    <string name="donation_desc">MindCore App è gratuita, open source e sviluppata da un solo sviluppatore. Se ti fa risparmiare tempo, considera di offrirmi un caffè.</string>
+    <string name="donation_desc">MindCore Desk è gratuita, open source e sviluppata da un solo sviluppatore. Se ti fa risparmiare tempo, considera di offrirmi un caffè.</string>
     <string name="drag_number_to_reorder_list">Trascina il numero per riordinare l'elenco</string>
     <string name="client_connected">Client connesso</string>
     <string name="clients_online">%1$d client online</string>
@@ -73,8 +73,8 @@
     <string name="download_update_failed">Download non riuscito</string>
     <string name="download_on_github">Scarica su GitHub</string>
     <string name="official">UFFICIALE</string>
-    <string name="official_website_title">Esplora l&apos;Ecosistema di MindCore App</string>
-    <string name="official_website_desc">MindCore App è un progetto open source. Visita il nostro sito ufficiale per esplorare il client desktop, le funzionalità e le roadmap.</string>
+    <string name="official_website_title">Esplora l&apos;Ecosistema di MindCore Desk</string>
+    <string name="official_website_desc">MindCore Desk è un progetto open source. Visita il nostro sito ufficiale per esplorare il client desktop, le funzionalità e le roadmap.</string>
     <string name="simulate_crash">Simula crash</string>
     <string name="simulate_crash_desc">Attiva un crash di prova per verificare che il rapporto di crash funzioni</string>
     <string name="ui_components">Componenti UI</string>
@@ -124,7 +124,7 @@
     <string name="ble_advertising_running">Advertising in esecuzione</string>
     <string name="ble_client_id">ID client</string>
     <string name="ble_service_uuid">UUID del servizio</string>
-    <string name="donation_title">Sostieni lo sviluppo di MindCore App</string>
+    <string name="donation_title">Sostieni lo sviluppo di MindCore Desk</string>
     <string name="buy_me_a_coffee">Offrimi un caffè</string>
     <string name="allow_any_host">Consenti qualsiasi host</string>
     <string name="allow_any_host_desc">Accetta richieste cross-origin da qualsiasi sito web.</string>

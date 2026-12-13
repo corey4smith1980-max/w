@@ -18,7 +18,7 @@
     <string name="make_sure_devices_same_network">他のデバイスが同じネットワーク上にあり、発見可能であることを確認してください</string>
     <string name="show_qr_code">QRコードを表示</string>
     <string name="pair_via_qr_title">QRコードでペア設定</string>
-    <string name="pair_via_qr_desc">別のデバイスで MindCore App を開き、スキャンボタンをタップして、このQRコードをスキャンしてペア設定してください。</string>
+    <string name="pair_via_qr_desc">別のデバイスで MindCore Desk を開き、スキャンボタンをタップして、このQRコードをスキャンしてペア設定してください。</string>
     <string name="pair_with_device">%1$s とペア設定</string>
     <string name="confirm_pair_with_device">%1$s とペア設定しますか？</string>
     <string name="qr_pair_request_sent">ペアリングリクエストを送信しました。PCで確認してください。</string>
@@ -186,9 +186,9 @@
     <string name="nearby_bluetooth_full_control_title">Bluetooth では完全なコントロールを利用できません</string>
     <string name="nearby_bluetooth_full_control_message">両方の端末を同じローカルネットワークに接続して、もう一度お試しください。Bluetooth でペアリングする場合は「%1$s」を選択してください。</string>
     <string name="nearby_full_control_unavailable">完全なコントロールを利用できません</string>
-    <string name="nearby_full_control_offline">相手の端末はオフラインです。ネットワークに接続されていることを確認し、その端末で MindCore App を開いてから、もう一度お試しください。</string>
-    <string name="nearby_full_control_remote_access_disabled">相手の端末でリモートアクセスがオフになっています。その端末の MindCore App でオンにしてから、もう一度お試しください。</string>
-    <string name="nearby_remote_access_unknown">リモートアクセスの状態を確認できませんでした。相手の端末で MindCore App を開いたまま、もう一度お試しください。</string>
+    <string name="nearby_full_control_offline">相手の端末はオフラインです。ネットワークに接続されていることを確認し、その端末で MindCore Desk を開いてから、もう一度お試しください。</string>
+    <string name="nearby_full_control_remote_access_disabled">相手の端末でリモートアクセスがオフになっています。その端末の MindCore Desk でオンにしてから、もう一度お試しください。</string>
+    <string name="nearby_remote_access_unknown">リモートアクセスの状態を確認できませんでした。相手の端末で MindCore Desk を開いたまま、もう一度お試しください。</string>
     <string name="pairing_identity_changed">相手の公開鍵が変わりました。アプリを再インストールした可能性があります。完全なフィンガープリントを照合してから信頼してください。</string>
     <string name="pairing_trust">信頼する</string>
     <string name="nearby_bluetooth_unavailable">Bluetooth デバイスを検出できません</string>

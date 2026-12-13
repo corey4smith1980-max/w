@@ -31,7 +31,7 @@
     <string name="language_desc">Engels, Chinees en meer</string>
     <string name="backup_restore">Back-up &amp; herstellen</string>
     <string name="backup">Back-up</string>
-    <string name="backup_desc">Back-up maken of MindCore App-gegevens herstellen</string>
+    <string name="backup_desc">Back-up maken of MindCore Desk-gegevens herstellen</string>
     <string name="developer_settings">Ontwikkelaarsopties</string>
     <string name="features">Functies</string>
     <string name="system">Systeemstandaard</string>
@@ -65,7 +65,7 @@
     <string name="customize_features">Functies aanpassen</string>
     <string name="auto_check_update">Automatisch controleren op updates</string>
     <string name="auto_check_update_desc">Automatisch controleren op nieuwe versies bij het openen van de app</string>
-    <string name="donation_desc">MindCore App is gratis, open source en gebouwd door één ontwikkelaar. Als het je tijd bespaart, overweeg dan een koffie te kopen.</string>
+    <string name="donation_desc">MindCore Desk is gratis, open source en gebouwd door één ontwikkelaar. Als het je tijd bespaart, overweeg dan een koffie te kopen.</string>
     <string name="drag_number_to_reorder_list">Sleep het nummer om de lijst te herordenen</string>
     <string name="client_connected">Client verbonden</string>
     <string name="clients_online">%1$d client(s) online</string>
@@ -73,8 +73,8 @@
     <string name="download_update_failed">Download mislukt</string>
     <string name="download_on_github">Downloaden via GitHub</string>
     <string name="official">OFFICIEEL</string>
-    <string name="official_website_title">Verken het MindCore App-ecosysteem</string>
-    <string name="official_website_desc">MindCore App is een open-sourceproject. Bezoek onze officiële website om de desktopclient, functies en routekaarten te verkennen.</string>
+    <string name="official_website_title">Verken het MindCore Desk-ecosysteem</string>
+    <string name="official_website_desc">MindCore Desk is een open-sourceproject. Bezoek onze officiële website om de desktopclient, functies en routekaarten te verkennen.</string>
     <string name="simulate_crash">Crash simuleren</string>
     <string name="simulate_crash_desc">Een testcrash activeren om te controleren of het crashrapport werkt</string>
     <string name="ui_components">UI-componenten</string>
@@ -124,7 +124,7 @@
     <string name="ble_advertising_running">Adverteren actief</string>
     <string name="ble_client_id">Client-ID</string>
     <string name="ble_service_uuid">Service-UUID</string>
-    <string name="donation_title">Steun de ontwikkeling van MindCore App</string>
+    <string name="donation_title">Steun de ontwikkeling van MindCore Desk</string>
     <string name="buy_me_a_coffee">Trakteer me op een koffie</string>
     <string name="allow_any_host">Elke host toestaan</string>
     <string name="allow_any_host_desc">Cross-originverzoeken van elke website accepteren.</string>

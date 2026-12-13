@@ -19,7 +19,7 @@
     <string name="make_sure_devices_same_network">Make sure other devices are on the same network and discoverable</string>
     <string name="show_qr_code">Show QR code</string>
     <string name="pair_via_qr_title">Pair via QR code</string>
-    <string name="pair_via_qr_desc">Open MindCore App on another device, tap the scan button, and scan this QR code to pair.</string>
+    <string name="pair_via_qr_desc">Open MindCore Desk on another device, tap the scan button, and scan this QR code to pair.</string>
     <string name="pair_with_device">Pair with %1$s</string>
     <string name="confirm_pair_with_device">Do you want to pair with %1$s?</string>
     <string name="qr_pair_request_sent">Pairing request sent. Confirm it on your computer.</string>
@@ -203,9 +203,9 @@
     <string name="nearby_bluetooth_full_control_title">Full control isn’t available over Bluetooth</string>
     <string name="nearby_bluetooth_full_control_message">Connect both devices to the same local network and try again. To pair over Bluetooth, select “%1$s”.</string>
     <string name="nearby_full_control_unavailable">Full control unavailable</string>
-    <string name="nearby_full_control_offline">The other device is offline. Make sure it’s connected, then open MindCore App on it and try again.</string>
-    <string name="nearby_full_control_remote_access_disabled">Remote access is turned off on the other device. Turn it on in MindCore App on that device, then try again.</string>
-    <string name="nearby_remote_access_unknown">Couldn’t check remote access. Keep MindCore App open on the other device and try again.</string>
+    <string name="nearby_full_control_offline">The other device is offline. Make sure it’s connected, then open MindCore Desk on it and try again.</string>
+    <string name="nearby_full_control_remote_access_disabled">Remote access is turned off on the other device. Turn it on in MindCore Desk on that device, then try again.</string>
+    <string name="nearby_remote_access_unknown">Couldn’t check remote access. Keep MindCore Desk open on the other device and try again.</string>
     <string name="pairing_identity_changed">The device public key has changed. It may have been reinstalled. Compare the full fingerprint before trusting it.</string>
     <string name="pairing_trust">Trust</string>
     <string name="pairing_scan_qrcode">Scan with another phone to pair with this phone.</string>
@@ -221,7 +221,7 @@
     <string name="pair_continue">Continue</string>
     <string name="pairing_rejected">Pairing request rejected.</string>
     <string name="pairing_too_many_attempts">Too many pairing attempts. Try again in 1 minute.</string>
-    <string name="pairing_waiting_for_confirmation">Allow this request in MindCore App on the other device.</string>
+    <string name="pairing_waiting_for_confirmation">Allow this request in MindCore Desk on the other device.</string>
     <string name="choose_storage_location">Choose storage location</string>
     <string name="folder_picker_root">Root folder</string>
     <string name="folder_picker_no_subfolders_selectable">No subfolders. You can still choose this folder.</string>

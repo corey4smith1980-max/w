@@ -6,7 +6,7 @@
     <string name="device_name">Apparaatnaam</string>
     <string name="open_in_web">Openen in webbrowser</string>
     <string name="require_password">Wachtwoord vereist</string>
-    <string name="two_factor_auth_tips">Als deze optie aanstaat, moet je nieuwe aanmeldingen in MindCore App bevestigen.</string>
+    <string name="two_factor_auth_tips">Als deze optie aanstaat, moet je nieuwe aanmeldingen in MindCore Desk bevestigen.</string>
     <string name="http_server_state_on">Service draait</string>
     <string name="http_server_state_starting">Service wordt gestart…</string>
     <string name="http_server_state_stopping">Service wordt gestopt…</string>
@@ -22,7 +22,7 @@
     <string name="fix">Herstellen</string>
     <string name="security">Beveiliging</string>
     <string name="http_server_ok">HTTP-server is gestart</string>
-    <string name="http_server_error">De HTTP-server is niet gestart. Start MindCore App opnieuw en probeer het opnieuw. Zorg ervoor dat er geen andere apps zijn die de HTTP- of HTTPS-poorten bezetten. Als het probleem aanhoudt, geef dan meer details over het probleem door contact op te nemen met support@plainapp.app.</string>
+    <string name="http_server_error">De HTTP-server is niet gestart. Start MindCore Desk opnieuw en probeer het opnieuw. Zorg ervoor dat er geen andere apps zijn die de HTTP- of HTTPS-poorten bezetten. Als het probleem aanhoudt, geef dan meer details over het probleem door contact op te nemen met support@plainapp.app.</string>
     <string name="relaunch_app">App opnieuw starten</string>
     <string name="require_confirmation">Bevestiging vereisen</string>
     <string name="desktop_access">Desktoptoegang</string>
@@ -90,7 +90,7 @@
     <string name="more_help">Meer hulp</string>
     <string name="developer_options">Ontwikkelaarsopties</string>
     <string name="adb_automation">ADB Automatisering</string>
-    <string name="adb_token_desc">Gebruik dit token met ADB-broadcasts om MindCore App programmatisch te besturen. Geef het door als --es token &lt;value&gt;.</string>
+    <string name="adb_token_desc">Gebruik dit token met ADB-broadcasts om MindCore Desk programmatisch te besturen. Geef het door als --es token &lt;value&gt;.</string>
     <string name="adb_cmd_start">HTTP-server starten</string>
     <string name="adb_cmd_stop">HTTP-server stoppen</string>
     <string name="enable_adb_token">ADB-token inschakelen</string>
@@ -122,8 +122,8 @@
     <string name="home_remote_access">Toegang op afstand</string>
     <string name="home_try_other_addresses">Andere adressen proberen</string>
     <string name="connection_keeps_dropping">Valt de verbinding steeds weg?</string>
-    <string name="connection_keeps_dropping_help">Sommige telefoons pauzeren apps op de achtergrond. Probeer MindCore App open te houden met een donker scherm.</string>
-    <string name="stay_online_foreground_desc">Toegang op afstand werkt alleen als MindCore App op de voorgrond staat. Online blijven houdt het scherm aan en kan een zwart scherm tonen.</string>
+    <string name="connection_keeps_dropping_help">Sommige telefoons pauzeren apps op de achtergrond. Probeer MindCore Desk open te houden met een donker scherm.</string>
+    <string name="stay_online_foreground_desc">Toegang op afstand werkt alleen als MindCore Desk op de voorgrond staat. Online blijven houdt het scherm aan en kan een zwart scherm tonen.</string>
     <string name="expanded">Uitgevouwen</string>
     <string name="collapsed">Ingevouwen</string>
     <string name="keep_online_in_background">Online blijven op de achtergrond</string>
@@ -134,13 +134,13 @@
     <string name="terminal_title">Terminal</string>
     <string name="terminal_switch_description">Sta toe dat shellopdrachten op afstand op deze telefoon worden uitgevoerd.</string>
     <string name="terminal_access_update_failed">De toegang tot de externe terminal kon niet worden gewijzigd. Probeer het opnieuw.</string>
-    <string name="root_access_not_granted">Gebruik je Magisk? Open Superuser en geef MindCore App toegang. Ga terug en tik op Roottoegang toestaan.</string>
+    <string name="root_access_not_granted">Gebruik je Magisk? Open Superuser en geef MindCore Desk toegang. Ga terug en tik op Roottoegang toestaan.</string>
     <string name="root_terminal_switch_description">Toestaan dat opdrachten op afstand als root worden uitgevoerd op deze telefoon.</string>
     <string name="access_settings_advanced">Geavanceerd</string>
     <string name="wireless_debugging">Draadloze foutopsporing</string>
     <string name="shizuku_features_section">Scherm bedienen en sms wissen</string>
     <string name="authorize_shizuku">Shizuku toestaan</string>
-    <string name="authorize_shizuku_hint">Kies Toestaan in Shizuku. MindCore App krijgt hierdoor geen rootrechten.</string>
+    <string name="authorize_shizuku_hint">Kies Toestaan in Shizuku. MindCore Desk krijgt hierdoor geen rootrechten.</string>
     <string name="check_root_access">Roottoegang toestaan</string>
     <string name="root_terminal_access_hint">Alleen voor de terminal op afstand. Shizuku is niet nodig.</string>
     <string name="terminal_setup_shizuku_hint">Stel Shizuku in bij Draadloze foutopsporing om de terminal te gebruiken.</string>

@@ -25,7 +25,7 @@
     <string name="docs">Docs</string>
     <string name="no_results_found">No results found</string>
     <string name="search">Search</string>
-    <string name="unknown_file_description">MindCore App does not currently support opening this type of file. You can use other app to open it.</string>
+    <string name="unknown_file_description">MindCore Desk does not currently support opening this type of file. You can use other app to open it.</string>
     <string name="grant_permission">Grant permission</string>
     <string name="load_no_more">No more data</string>
     <string name="list_empty">List is empty</string>
@@ -161,12 +161,12 @@
     <string name="delete_channel_warning">Deleting this channel will also delete all related messages. This action cannot be undone.</string>
     <string name="stay_online">Stay Online</string>
     <string name="stay_online_screen_black_countdown">The screen will turn black after %1$d seconds.</string>
-    <string name="stay_online_keep_running">Some devices may disconnect when the screen is off or when the app is in the background. Keep this page open to keep MindCore App running and maintain desktop access.</string>
+    <string name="stay_online_keep_running">Some devices may disconnect when the screen is off or when the app is in the background. Keep this page open to keep MindCore Desk running and maintain desktop access.</string>
     <string name="stay_online_tap_to_exit">Tap anywhere to exit</string>
     <string name="stay_online_go_dark_now">Go dark now</string>
     <string name="help">Help</string>
     <string name="markdown_guide">Markdown guide</string>
-    <string name="bluetooth_permission_denied">Bluetooth permission was denied. Enable Bluetooth for MindCore App in Settings.</string>
+    <string name="bluetooth_permission_denied">Bluetooth permission was denied. Enable Bluetooth for MindCore Desk in Settings.</string>
     <string name="bluetooth_off">Bluetooth is turned off. Turn it on in Control Center or Settings.</string>
     <string name="open_settings">Open Settings</string>
     <string name="modified">Modified</string>

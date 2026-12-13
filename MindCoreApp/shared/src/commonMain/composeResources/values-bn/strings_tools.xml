@@ -11,8 +11,8 @@
     <string name="dlna_receiver_waiting_desc">নেটওয়ার্কে দৃশ্যমান ডিভাইস: %1$s</string>
     <string name="dlna_receiver_step1_title">একই Wi-Fi-এ সংযুক্ত হন</string>
     <string name="dlna_receiver_step1_desc">নিশ্চিত করুন যে উভয় ডিভাইস একই Wi-Fi নেটওয়ার্কে সংযুক্ত</string>
-    <string name="dlna_receiver_step2_title">MindCore App খুলুন</string>
-    <string name="dlna_receiver_step2_desc">অন্য ডিভাইসে MindCore App খুলুন এবং যে ভিডিও বা সঙ্গীত চালাতে চান তা খুঁজুন</string>
+    <string name="dlna_receiver_step2_title">MindCore Desk খুলুন</string>
+    <string name="dlna_receiver_step2_desc">অন্য ডিভাইসে MindCore Desk খুলুন এবং যে ভিডিও বা সঙ্গীত চালাতে চান তা খুঁজুন</string>
     <string name="dlna_receiver_step3_title">কাস্ট করতে ট্যাপ করুন</string>
     <string name="dlna_receiver_step3_desc">কাস্ট আইকনে ট্যাপ করুন, তালিকা থেকে %1$s নির্বাচন করুন এবং প্লে শুরু হবে</string>
     <string name="dlna_receiver_protocol_note">DLNA / UPnP প্রোটোকল সমর্থন করে, VLC, Kodi এবং অন্যান্য জনপ্রিয় কাস্টিং অ্যাপের সাথে সামঞ্জস্যপূর্ণ</string>

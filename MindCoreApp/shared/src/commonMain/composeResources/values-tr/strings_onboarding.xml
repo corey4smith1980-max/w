@@ -26,7 +26,7 @@
     <string name="onboarding_4_tools_desc">Tarama ve dahası</string>
     <string name="onboarding_5_title">Başlamak için üç adım</string>
     <string name="onboarding_step1_title">Servisi başlat</string>
-    <string name="onboarding_step1_desc">MindCore App'i aç ve ana ekranda servisi başlat</string>
+    <string name="onboarding_step1_desc">MindCore Desk'i aç ve ana ekranda servisi başlat</string>
     <string name="onboarding_step2_title">Aynı Wi-Fi'ye bağlan</string>
     <string name="onboarding_step2_desc">Telefon ve bilgisayarı aynı yönlendiriciye bağla</string>
     <string name="onboarding_step3_title">Adresi bilgisayarda aç</string>

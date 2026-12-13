@@ -24,7 +24,7 @@
     <string name="no_results_found">Geen resultaten gevonden</string>
     <string name="search">Zoeken</string>
     <string name="change">Wijzigen</string>
-    <string name="unknown_file_description">MindCore App ondersteunt op dit moment het openen van dit type bestand niet. U kunt een andere app gebruiken om het te openen.</string>
+    <string name="unknown_file_description">MindCore Desk ondersteunt op dit moment het openen van dit type bestand niet. U kunt een andere app gebruiken om het te openen.</string>
     <string name="grant_permission">Toestemming verlenen</string>
     <string name="load_no_more">Geen verdere gegevens</string>
     <string name="list_empty">Lijst is leeg</string>
@@ -155,7 +155,7 @@
     <string name="crash_report_message">De app is onverwacht gecrasht. Bekijk het crashrapport met app-logboeken en deel het om ons te helpen het probleem op te lossen.</string>
     <string name="stay_online">Online blijven</string>
     <string name="stay_online_screen_black_countdown">Het scherm wordt zwart na %1$d seconden.</string>
-    <string name="stay_online_keep_running">Sommige apparaten kunnen de verbinding verliezen wanneer het scherm uit staat of wanneer de app op de achtergrond draait. Houd deze pagina open om MindCore App actief te houden en toegang tot het bureaublad te behouden.</string>
+    <string name="stay_online_keep_running">Sommige apparaten kunnen de verbinding verliezen wanneer het scherm uit staat of wanneer de app op de achtergrond draait. Houd deze pagina open om MindCore Desk actief te houden en toegang tot het bureaublad te behouden.</string>
     <string name="stay_online_tap_to_exit">Tik om af te sluiten</string>
     <string name="stay_online_go_dark_now">Nu verduisteren</string>
     <string name="add_to_home">Toevoegen aan startscherm</string>
@@ -165,7 +165,7 @@
     <string name="home_screen_help_title">Wat is het startscherm?</string>
     <string name="home_screen_help_text">Het startscherm is het hoofdscherm van je telefoon, met de app-pictogrammen. Hiermee wordt daar een snelkoppeling naar het bestand toegevoegd, die je altijd als een app kunt openen.</string>
     <string name="help">Help</string>
-    <string name="bluetooth_permission_denied">Bluetooth-toestemming geweigerd. Schakel Bluetooth voor MindCore App in bij Instellingen.</string>
+    <string name="bluetooth_permission_denied">Bluetooth-toestemming geweigerd. Schakel Bluetooth voor MindCore Desk in bij Instellingen.</string>
     <string name="bluetooth_off">Bluetooth is uitgeschakeld. Zet het aan in het Bedieningscentrum of in Instellingen.</string>
     <string name="open_settings">Instellingen openen</string>
     <string name="modified">Gewijzigd</string>

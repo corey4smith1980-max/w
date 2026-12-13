@@ -1,8 +1,8 @@
-<b>MindCore App</b> is een gratis open-source Android-app die je telefoon omtovert tot een zelfgehost beheerhub, bereikbaar vanuit elke browser op hetzelfde netwerk — zonder accounts, zonder cloud, zonder abonnementen.
+<b>MindCore Desk</b> is een gratis open-source Android-app die je telefoon omtovert tot een zelfgehost beheerhub, bereikbaar vanuit elke browser op hetzelfde netwerk — zonder accounts, zonder cloud, zonder abonnementen.
 
-<b>Waarom MindCore App?</b>
+<b>Waarom MindCore Desk?</b>
 
-De meeste telefoonbeheertools sturen je gegevens via hun eigen servers, zetten functies achter een abonnement of tonen advertenties. MindCore App is anders:
+De meeste telefoonbeheertools sturen je gegevens via hun eigen servers, zetten functies achter een abonnement of tonen advertenties. MindCore Desk is anders:
 
 <ul>
 <li><b>100% lokaal</b> — je gegevens verlaten je netwerk nooit</li>
@@ -28,7 +28,7 @@ Open op elk apparaat in hetzelfde Wi-Fi-netwerk een browser om je Android-telefo
 </ul>
 
 <b>Ingebouwde Android-hulpmiddelen</b>
-MindCore App is ook op zichzelf een krachtige app:
+MindCore Desk is ook op zichzelf een krachtige app:
 
 <ul>
 <li><b>Markdown-notities</b> — schrijf en orden notities met een overzichtelijke editor</li>

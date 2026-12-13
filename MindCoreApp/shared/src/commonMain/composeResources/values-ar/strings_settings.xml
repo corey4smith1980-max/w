@@ -43,7 +43,7 @@
     <string name="language_desc">الإنجليزية والصينية وغيرهما</string>
     <string name="backup_restore">النسخ الاحتياطي والاستعادة</string>
     <string name="backup">نسخ احتياطي</string>
-    <string name="backup_desc">نسخ بيانات MindCore App احتياطيًا أو استعادتها</string>
+    <string name="backup_desc">نسخ بيانات MindCore Desk احتياطيًا أو استعادتها</string>
     <string name="developer_settings">إعدادات المطوّر</string>
     <string name="features">الميزات</string>
     <string name="system">الافتراضي للنظام</string>
@@ -109,12 +109,12 @@
     <string name="sort_by_random">فرز عشوائي</string>
     <string name="welcome_text">مرحبًا! يمكنك بسهولة إرسال النصوص والصور ومقاطع الفيديو إلى هذه الصفحة وعرضها على الكمبيوتر.\nإذا واجهتك أي مشكلات، فلا تتردد في إرسال بريد إلكتروني إلى support@plainapp.app للحصول على المساعدة، أو الانضمام إلى نقاش Discord على: https://discord.gg/RQWcS6DEEe.</string>
     <string name="donation">التبرع</string>
-    <string name="donation_desc">MindCore App مجاني ومفتوح المصدر، ويطوّره مطوّر واحد. إذا وفّر عليك وقتًا، فكّر في شراء فنجان قهوة.</string>
-    <string name="donation_title">دعم تطوير MindCore App</string>
+    <string name="donation_desc">MindCore Desk مجاني ومفتوح المصدر، ويطوّره مطوّر واحد. إذا وفّر عليك وقتًا، فكّر في شراء فنجان قهوة.</string>
+    <string name="donation_title">دعم تطوير MindCore Desk</string>
     <string name="buy_me_a_coffee">اشترِ لي قهوة</string>
     <string name="official">رسمي</string>
-    <string name="official_website_title">استكشف منظومة MindCore App</string>
-    <string name="official_website_desc">MindCore App مشروع مفتوح المصدر. زُر موقعه الرسمي لاستكشاف تطبيق سطح المكتب والميزات وخارطة الطريق.</string>
+    <string name="official_website_title">استكشف منظومة MindCore Desk</string>
+    <string name="official_website_desc">MindCore Desk مشروع مفتوح المصدر. زُر موقعه الرسمي لاستكشاف تطبيق سطح المكتب والميزات وخارطة الطريق.</string>
     <string name="logs">السجلات</string>
     <string name="primary_color_hint">مثل #666666 أو 666666</string>
     <string name="dark_theme">السمة الداكنة</string>

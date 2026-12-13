@@ -18,7 +18,7 @@
     <string name="make_sure_devices_same_network">மற்ற சாதனங்கள் அதே நெட்வொர்க்கில் உள்ளன மற்றும் கண்டுபிடிக்கக்கூடியவை என்பதை உறுதிசெய்யவும்</string>
     <string name="show_qr_code">QR குறியீட்டை காட்டு</string>
     <string name="pair_via_qr_title">QR குறியீடு மூலம் இணை</string>
-    <string name="pair_via_qr_desc">மற்றொரு சாதனத்தில் MindCore App-ஐ திறந்து, ஸ்கேன் பொத்தானைத் தட்டி, இணைக்க இந்த QR குறியீட்டை ஸ்கேன் செய்யவும்.</string>
+    <string name="pair_via_qr_desc">மற்றொரு சாதனத்தில் MindCore Desk-ஐ திறந்து, ஸ்கேன் பொத்தானைத் தட்டி, இணைக்க இந்த QR குறியீட்டை ஸ்கேன் செய்யவும்.</string>
     <string name="pair_with_device">%1$s உடன் இணை</string>
     <string name="confirm_pair_with_device">%1$s உடன் இணைக்க விரும்புகிறீர்களா?</string>
     <string name="qr_pair_request_sent">பேரிங் கோரிக்கை அனுப்பப்பட்டது. உங்கள் கணினியில் உறுதிப்படுத்தவும்.</string>
@@ -186,9 +186,9 @@
     <string name="nearby_bluetooth_full_control_title">புளூடூத் வழியாக முழுக் கட்டுப்பாட்டைப் பயன்படுத்த முடியாது</string>
     <string name="nearby_bluetooth_full_control_message">இரு சாதனங்களையும் ஒரே உள்ளூர் நெட்வொர்க்குடன் இணைத்து மீண்டும் முயலவும். புளூடூத் வழியாக இணைக்க “%1$s” என்பதைத் தேர்ந்தெடுக்கவும்.</string>
     <string name="nearby_full_control_unavailable">முழுக் கட்டுப்பாடு கிடைக்கவில்லை</string>
-    <string name="nearby_full_control_offline">மற்ற சாதனம் ஆஃப்லைனில் உள்ளது. அது பிணையத்துடன் இணைந்துள்ளதா எனச் சரிபார்த்து, அதில் MindCore App-ஐத் திறந்து மீண்டும் முயற்சிக்கவும்.</string>
-    <string name="nearby_full_control_remote_access_disabled">மற்ற சாதனத்தில் தொலைநிலை அணுகல் முடக்கப்பட்டுள்ளது. அந்தச் சாதனத்தில் MindCore App-இல் அதை இயக்கி மீண்டும் முயற்சிக்கவும்.</string>
-    <string name="nearby_remote_access_unknown">தொலைநிலை அணுகலைச் சரிபார்க்க முடியவில்லை. மற்ற சாதனத்தில் MindCore App-ஐத் திறந்து வைத்துவிட்டு மீண்டும் முயற்சிக்கவும்.</string>
+    <string name="nearby_full_control_offline">மற்ற சாதனம் ஆஃப்லைனில் உள்ளது. அது பிணையத்துடன் இணைந்துள்ளதா எனச் சரிபார்த்து, அதில் MindCore Desk-ஐத் திறந்து மீண்டும் முயற்சிக்கவும்.</string>
+    <string name="nearby_full_control_remote_access_disabled">மற்ற சாதனத்தில் தொலைநிலை அணுகல் முடக்கப்பட்டுள்ளது. அந்தச் சாதனத்தில் MindCore Desk-இல் அதை இயக்கி மீண்டும் முயற்சிக்கவும்.</string>
+    <string name="nearby_remote_access_unknown">தொலைநிலை அணுகலைச் சரிபார்க்க முடியவில்லை. மற்ற சாதனத்தில் MindCore Desk-ஐத் திறந்து வைத்துவிட்டு மீண்டும் முயற்சிக்கவும்.</string>
     <string name="pairing_identity_changed">சாதனத்தின் பொதுச் சாவி மாறியுள்ளது. செயலி மீண்டும் நிறுவப்பட்டிருக்கலாம். நம்புவதற்கு முன் முழு கைரேகையையும் ஒப்பிடவும்.</string>
     <string name="pairing_trust">நம்பு</string>
     <string name="nearby_bluetooth_unavailable">புளூடூத் சாதனங்களைக் கண்டறிய முடியவில்லை</string>

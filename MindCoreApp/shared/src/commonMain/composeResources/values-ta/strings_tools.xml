@@ -11,8 +11,8 @@
     <string name="dlna_receiver_waiting_desc">நெட்வொர்க்கில் காட்சியளிக்கும் சாதனம்: %1$s</string>
     <string name="dlna_receiver_step1_title">அதே Wi-Fi-ல் இணைக்கவும்</string>
     <string name="dlna_receiver_step1_desc">இரண்டு சாதனங்களும் ஒரே Wi-Fi நெட்வொர்க்கில் இணைக்கப்பட்டுள்ளதை உறுதிப்படுத்தவும்</string>
-    <string name="dlna_receiver_step2_title">MindCore App திறக்கவும்</string>
-    <string name="dlna_receiver_step2_desc">மற்ற சாதனத்தில் MindCore App திறந்து, இயக்க விரும்பும் வீடியோ அல்லது இசையை கண்டறியவும்</string>
+    <string name="dlna_receiver_step2_title">MindCore Desk திறக்கவும்</string>
+    <string name="dlna_receiver_step2_desc">மற்ற சாதனத்தில் MindCore Desk திறந்து, இயக்க விரும்பும் வீடியோ அல்லது இசையை கண்டறியவும்</string>
     <string name="dlna_receiver_step3_title">காஸ்ட் செய்ய தட்டவும்</string>
     <string name="dlna_receiver_step3_desc">காஸ்ட் ஐகானை தட்டி, பட்டியலில் இருந்து %1$s தேர்வு செய்யவும், இயக்கம் தொடங்கும்</string>
     <string name="dlna_receiver_protocol_note">DLNA / UPnP நெறிமுறைகளை ஆதரிக்கிறது, VLC, Kodi மற்றும் பிற பிரபலமான காஸ்டிங் பயன்பாடுகளுடன் இணக்கமானது</string>

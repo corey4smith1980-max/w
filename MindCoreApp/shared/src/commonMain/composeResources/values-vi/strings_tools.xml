@@ -11,8 +11,8 @@
     <string name="dlna_receiver_waiting_desc">Thiết bị hiển thị trên mạng: %1$s</string>
     <string name="dlna_receiver_step1_title">Kết nối cùng Wi-Fi</string>
     <string name="dlna_receiver_step1_desc">Đảm bảo cả hai thiết bị đều kết nối cùng mạng Wi-Fi</string>
-    <string name="dlna_receiver_step2_title">Mở MindCore App</string>
-    <string name="dlna_receiver_step2_desc">Mở MindCore App trên thiết bị kia và tìm video hoặc nhạc muốn phát</string>
+    <string name="dlna_receiver_step2_title">Mở MindCore Desk</string>
+    <string name="dlna_receiver_step2_desc">Mở MindCore Desk trên thiết bị kia và tìm video hoặc nhạc muốn phát</string>
     <string name="dlna_receiver_step3_title">Nhấn để chiếu</string>
     <string name="dlna_receiver_step3_desc">Nhấn biểu tượng chiếu, chọn %1$s từ danh sách và phát sẽ bắt đầu</string>
     <string name="dlna_receiver_protocol_note">Hỗ trợ giao thức DLNA / UPnP, tương thích với VLC, Kodi và các ứng dụng chiếu phổ biến khác</string>

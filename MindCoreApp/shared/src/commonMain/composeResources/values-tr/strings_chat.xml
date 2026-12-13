@@ -18,7 +18,7 @@
     <string name="make_sure_devices_same_network">Diğer cihazların aynı ağda ve keşfedilebilir olduğundan emin olun</string>
     <string name="show_qr_code">QR kodunu göster</string>
     <string name="pair_via_qr_title">QR koduyla eşleştir</string>
-    <string name="pair_via_qr_desc">Başka bir cihazda MindCore App'i açın, tarama düğmesine dokunun ve eşleştirmek için bu QR kodunu tarayın.</string>
+    <string name="pair_via_qr_desc">Başka bir cihazda MindCore Desk'i açın, tarama düğmesine dokunun ve eşleştirmek için bu QR kodunu tarayın.</string>
     <string name="pair_with_device">%1$s ile eşleştir</string>
     <string name="confirm_pair_with_device">%1$s ile eşleştirmek istiyor musunuz?</string>
     <string name="qr_pair_request_sent">Eşleştirme isteği gönderildi. Bilgisayarınızda onaylayın.</string>
@@ -186,9 +186,9 @@
     <string name="nearby_bluetooth_full_control_title">Bluetooth üzerinden tam kontrol kullanılamaz</string>
     <string name="nearby_bluetooth_full_control_message">İki cihazı da aynı yerel ağa bağlayıp tekrar deneyin. Bluetooth üzerinden eşleştirmek için “%1$s” seçeneğini seçin.</string>
     <string name="nearby_full_control_unavailable">Tam kontrol kullanılamıyor</string>
-    <string name="nearby_full_control_offline">Diğer cihaz çevrimdışı. Ağa bağlı olduğundan emin olun, ardından o cihazda MindCore App’i açıp tekrar deneyin.</string>
-    <string name="nearby_full_control_remote_access_disabled">Diğer cihazda uzaktan erişim kapalı. O cihazda MindCore App üzerinden uzaktan erişimi açıp tekrar deneyin.</string>
-    <string name="nearby_remote_access_unknown">Uzaktan erişim kontrol edilemedi. Diğer cihazda MindCore App’i açık tutup tekrar deneyin.</string>
+    <string name="nearby_full_control_offline">Diğer cihaz çevrimdışı. Ağa bağlı olduğundan emin olun, ardından o cihazda MindCore Desk’i açıp tekrar deneyin.</string>
+    <string name="nearby_full_control_remote_access_disabled">Diğer cihazda uzaktan erişim kapalı. O cihazda MindCore Desk üzerinden uzaktan erişimi açıp tekrar deneyin.</string>
+    <string name="nearby_remote_access_unknown">Uzaktan erişim kontrol edilemedi. Diğer cihazda MindCore Desk’i açık tutup tekrar deneyin.</string>
     <string name="pairing_identity_changed">Cihazın açık anahtarı değişti. Uygulama yeniden yüklenmiş olabilir. Güvenmeden önce parmak izinin tamamını karşılaştırın.</string>
     <string name="pairing_trust">Güven</string>
     <string name="nearby_bluetooth_unavailable">Bluetooth cihazları bulunamıyor</string>

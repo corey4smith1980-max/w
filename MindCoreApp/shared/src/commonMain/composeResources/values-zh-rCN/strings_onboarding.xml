@@ -26,7 +26,7 @@
     <string name="onboarding_4_tools_desc">扫码 · 更多</string>
     <string name="onboarding_5_title">三步，开始使用</string>
     <string name="onboarding_step1_title">启动服务</string>
-    <string name="onboarding_step1_desc">打开 MindCore App，在首页启动「服务」</string>
+    <string name="onboarding_step1_desc">打开 MindCore Desk，在首页启动「服务」</string>
     <string name="onboarding_step2_title">连接同一 Wi-Fi</string>
     <string name="onboarding_step2_desc">手机与电脑连接到同一路由器</string>
     <string name="onboarding_step3_title">电脑打开地址</string>

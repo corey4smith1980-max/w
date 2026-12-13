@@ -50,6 +50,24 @@ android {
         versionCode = vCode - singleAbiNum
         versionName = "4.0.7"
 
+        val remoteControlEnabled = providers.gradleProperty("MINDCORE_REMOTE_CONTROL_ENABLED").orElse("false").get().toBoolean()
+        val remoteControlIdServer = providers.gradleProperty("MINDCORE_ID_SERVER").orElse("").get()
+        val remoteControlIdPort = providers.gradleProperty("MINDCORE_ID_PORT").orElse("0").get().toInt()
+        val remoteControlRelayServer = providers.gradleProperty("MINDCORE_RELAY_SERVER").orElse("").get()
+        val remoteControlRelayPort = providers.gradleProperty("MINDCORE_RELAY_PORT").orElse("0").get().toInt()
+        val remoteControlApiUrl = providers.gradleProperty("MINDCORE_API_URL").orElse("").get()
+        val remoteControlCdapWsUrl = providers.gradleProperty("MINDCORE_CDAP_WS_URL").orElse("").get()
+        val remoteControlServerKey = providers.gradleProperty("MINDCORE_SERVER_KEY").orElse("").get()
+
+        buildConfigField("boolean", "MINDCORE_REMOTE_CONTROL_ENABLED", remoteControlEnabled.toString())
+        buildConfigField("String", "MINDCORE_ID_SERVER", "\"$remoteControlIdServer\"")
+        buildConfigField("int", "MINDCORE_ID_PORT", remoteControlIdPort.toString())
+        buildConfigField("String", "MINDCORE_RELAY_SERVER", "\"$remoteControlRelayServer\"")
+        buildConfigField("int", "MINDCORE_RELAY_PORT", remoteControlRelayPort.toString())
+        buildConfigField("String", "MINDCORE_API_URL", "\"$remoteControlApiUrl\"")
+        buildConfigField("String", "MINDCORE_CDAP_WS_URL", "\"$remoteControlCdapWsUrl\"")
+        buildConfigField("String", "MINDCORE_SERVER_KEY", "\"$remoteControlServerKey\"")
+
         ndk {
             //noinspection ChromeOsAbiSupport
             abiFilters += abiFilterList.ifEmpty {
@@ -287,7 +305,7 @@ val rustPackages = listOf("debug" to "dev", "release" to "release").associate { 
 androidComponents.onVariants { variant ->
     val expectedId = if (variant.buildType == "debug") plainApplicationId + plainDebugSuffix else plainApplicationId
     check(variant.applicationId.get() == expectedId) {
-        "${variant.name} must use the MindCore App application ID: $expectedId"
+        "${variant.name} must use the MindCore Desk application ID: $expectedId"
     }
     val nativePackage = rustPackages.getValue(requireNotNull(variant.buildType))
     variant.sources.jniLibs?.addGeneratedSourceDirectory(nativePackage, PackageNativeFiles::outputDirectory)

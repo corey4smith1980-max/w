@@ -18,7 +18,7 @@
     <string name="make_sure_devices_same_network">Certifique-se de que outros dispositivos estão na mesma rede e são detectáveis</string>
     <string name="show_qr_code">Mostrar código QR</string>
     <string name="pair_via_qr_title">Emparelhar via código QR</string>
-    <string name="pair_via_qr_desc">Abra o MindCore App em outro dispositivo, toque no botão de digitalizar e escaneie este código QR para emparelhar.</string>
+    <string name="pair_via_qr_desc">Abra o MindCore Desk em outro dispositivo, toque no botão de digitalizar e escaneie este código QR para emparelhar.</string>
     <string name="pair_with_device">Emparelhar com %1$s</string>
     <string name="confirm_pair_with_device">Deseja emparelhar com %1$s?</string>
     <string name="qr_pair_request_sent">Solicitação de pareamento enviada. Confirme no computador.</string>
@@ -186,9 +186,9 @@
     <string name="nearby_bluetooth_full_control_title">O controle total não está disponível via Bluetooth</string>
     <string name="nearby_bluetooth_full_control_message">Conecte os dois dispositivos à mesma rede local e tente novamente. Para parear via Bluetooth, selecione “%1$s”.</string>
     <string name="nearby_full_control_unavailable">Controle total indisponível</string>
-    <string name="nearby_full_control_offline">O outro dispositivo está off-line. Verifique se ele está conectado à rede, abra o MindCore App nele e tente novamente.</string>
-    <string name="nearby_full_control_remote_access_disabled">O acesso remoto está desativado no outro dispositivo. Ative-o no MindCore App desse dispositivo e tente novamente.</string>
-    <string name="nearby_remote_access_unknown">Não foi possível verificar o acesso remoto. Mantenha o MindCore App aberto no outro dispositivo e tente novamente.</string>
+    <string name="nearby_full_control_offline">O outro dispositivo está off-line. Verifique se ele está conectado à rede, abra o MindCore Desk nele e tente novamente.</string>
+    <string name="nearby_full_control_remote_access_disabled">O acesso remoto está desativado no outro dispositivo. Ative-o no MindCore Desk desse dispositivo e tente novamente.</string>
+    <string name="nearby_remote_access_unknown">Não foi possível verificar o acesso remoto. Mantenha o MindCore Desk aberto no outro dispositivo e tente novamente.</string>
     <string name="pairing_identity_changed">A chave pública do dispositivo mudou, possivelmente após uma reinstalação. Compare a impressão digital completa antes de confiar.</string>
     <string name="pairing_trust">Confiar</string>
     <string name="nearby_bluetooth_unavailable">Não é possível detectar dispositivos Bluetooth</string>

@@ -24,7 +24,7 @@
     <string name="no_results_found">Không tìm thấy kết quả</string>
     <string name="search">Tìm kiếm</string>
     <string name="change">Thay đổi</string>
-    <string name="unknown_file_description">MindCore App hiện không hỗ trợ mở loại tập tin này. Bạn có thể sử dụng ứng dụng khác để mở nó.</string>
+    <string name="unknown_file_description">MindCore Desk hiện không hỗ trợ mở loại tập tin này. Bạn có thể sử dụng ứng dụng khác để mở nó.</string>
     <string name="grant_permission">Cấp quyền</string>
     <string name="load_no_more">Không có dữ liệu nào nữa</string>
     <string name="list_empty">Danh sách trống</string>
@@ -155,7 +155,7 @@
     <string name="crash_report_message">Ứng dụng bị lỗi bất ngờ. Xem báo cáo lỗi kèm nhật ký ứng dụng và chia sẻ để giúp chúng tôi khắc phục sự cố.</string>
     <string name="stay_online">Giữ trực tuyến</string>
     <string name="stay_online_screen_black_countdown">Màn hình sẽ chuyển sang đen sau %1$d giây.</string>
-    <string name="stay_online_keep_running">Một số thiết bị có thể ngắt kết nối khi màn hình tắt hoặc khi ứng dụng ở chế độ nền. Giữ trang này mở để giữ MindCore App chạy và duy trì quyền truy cập desktop.</string>
+    <string name="stay_online_keep_running">Một số thiết bị có thể ngắt kết nối khi màn hình tắt hoặc khi ứng dụng ở chế độ nền. Giữ trang này mở để giữ MindCore Desk chạy và duy trì quyền truy cập desktop.</string>
     <string name="stay_online_tap_to_exit">Nhấn bất cứ đâu để thoát</string>
     <string name="stay_online_go_dark_now">Tối ngay bây giờ</string>
     <string name="add_to_home">Thêm vào màn hình chính</string>
@@ -165,7 +165,7 @@
     <string name="home_screen_help_title">Màn hình chính là gì?</string>
     <string name="home_screen_help_text">Màn hình chính là màn hình chính của điện thoại, nơi có các biểu tượng ứng dụng. Thao tác này sẽ thêm phím tắt của tệp vào đó để bạn có thể mở bất cứ lúc nào như một ứng dụng.</string>
     <string name="help">Trợ giúp</string>
-    <string name="bluetooth_permission_denied">Quyền Bluetooth bị từ chối. Hãy bật Bluetooth cho MindCore App trong Cài đặt.</string>
+    <string name="bluetooth_permission_denied">Quyền Bluetooth bị từ chối. Hãy bật Bluetooth cho MindCore Desk trong Cài đặt.</string>
     <string name="bluetooth_off">Bluetooth đang tắt. Hãy bật trong Trung tâm điều khiển hoặc Cài đặt.</string>
     <string name="open_settings">Mở Cài đặt</string>
     <string name="modified">Đã sửa</string>

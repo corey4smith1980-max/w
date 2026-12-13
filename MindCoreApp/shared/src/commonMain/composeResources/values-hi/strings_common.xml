@@ -24,7 +24,7 @@
     <string name="no_results_found">कोई परिणाम नहीं मिला</string>
     <string name="search">खोजें</string>
     <string name="change">बदलें</string>
-    <string name="unknown_file_description">MindCore App वर्तमान में इस प्रकार के फ़ाइल खोलने का समर्थन नहीं करता है। आप इसे खोलने के लिए एक अन्य ऐप का उपयोग कर सकते हैं।</string>
+    <string name="unknown_file_description">MindCore Desk वर्तमान में इस प्रकार के फ़ाइल खोलने का समर्थन नहीं करता है। आप इसे खोलने के लिए एक अन्य ऐप का उपयोग कर सकते हैं।</string>
     <string name="grant_permission">अनुमति प्रदान करें</string>
     <string name="load_no_more">कोई और डेटा नहीं</string>
     <string name="list_empty">सूची खाली है</string>
@@ -155,7 +155,7 @@
     <string name="crash_report_message">ऐप अप्रत्याशित रूप से क्रैश हो गया। क्रैश रिपोर्ट और ऐप लॉग देखें और समस्या हल करने में मदद के लिए साझा करें।</string>
     <string name="stay_online">ऑनलाइन रहें</string>
     <string name="stay_online_screen_black_countdown">स्क्रीन %1$d सेकंड में काली हो जाएगी।</string>
-    <string name="stay_online_keep_running">कुछ डिवाइस स्क्रीन ऑफ होने या ऐप के बैकग्राउंड में होने पर डिस्कनेक्ट हो सकते हैं। MindCore App को चालू रखने और डेस्कटॉप पहुंच बनाए रखने के लिए इस पेज को खुला रखें।</string>
+    <string name="stay_online_keep_running">कुछ डिवाइस स्क्रीन ऑफ होने या ऐप के बैकग्राउंड में होने पर डिस्कनेक्ट हो सकते हैं। MindCore Desk को चालू रखने और डेस्कटॉप पहुंच बनाए रखने के लिए इस पेज को खुला रखें।</string>
     <string name="stay_online_tap_to_exit">बाहर निकलने के लिए कहीं भी टैप करें</string>
     <string name="stay_online_go_dark_now">अभी काला करें</string>
     <string name="add_to_home">होम स्क्रीन पर जोड़ें</string>
@@ -165,7 +165,7 @@
     <string name="home_screen_help_title">होम स्क्रीन क्या है?</string>
     <string name="home_screen_help_text">होम स्क्रीन आपके फ़ोन की मुख्य स्क्रीन है, जहाँ ऐप्लिकेशन आइकन होते हैं। यह वहाँ फ़ाइल का शॉर्टकट जोड़ता है, जिससे आप उसे कभी भी ऐप की तरह खोल सकते हैं।</string>
     <string name="help">सहायता</string>
-    <string name="bluetooth_permission_denied">ब्लूटूथ अनुमति अस्वीकार कर दी गई थी। सेटिंग में MindCore App के लिए ब्लूटूथ चालू करें।</string>
+    <string name="bluetooth_permission_denied">ब्लूटूथ अनुमति अस्वीकार कर दी गई थी। सेटिंग में MindCore Desk के लिए ब्लूटूथ चालू करें।</string>
     <string name="bluetooth_off">ब्लूटूथ बंद है। इसे कंट्रोल सेंटर या सेटिंग में चालू करें।</string>
     <string name="open_settings">सेटिंग खोलें</string>
     <string name="modified">संशोधित</string>

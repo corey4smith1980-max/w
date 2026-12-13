@@ -156,7 +156,7 @@
     <string name="crash_report_message">應用程式意外崩潰了。您可以查看包含應用程式日誌的崩潰報告，並分享給我們以便修復。</string>
     <string name="stay_online">保持在線</string>
     <string name="stay_online_screen_black_countdown">螢幕將在 %1$d 秒後變黑。</string>
-    <string name="stay_online_keep_running">部分手機會在螢幕關閉或離開應用後斷開連接。保持此頁面開啟，MindCore App 將繼續在背景運行，避免桌面存取中斷。</string>
+    <string name="stay_online_keep_running">部分手機會在螢幕關閉或離開應用後斷開連接。保持此頁面開啟，MindCore Desk 將繼續在背景運行，避免桌面存取中斷。</string>
     <string name="stay_online_tap_to_exit">點擊任意位置退出</string>
     <string name="stay_online_go_dark_now">立即變黑</string>
     <string name="add_to_home">添加到主螢幕</string>
@@ -166,7 +166,7 @@
     <string name="home_screen_help_title">什麼是主螢幕？</string>
     <string name="home_screen_help_text">主螢幕是手機的主畫面，就是顯示應用圖示和桌布的那一屏。此操作會在主螢幕建立該檔案的捷徑，隨時可像應用一樣點開。</string>
     <string name="help">說明</string>
-    <string name="bluetooth_permission_denied">藍牙權限已被拒絕，請在系統設定中允許 MindCore App 使用藍牙。</string>
+    <string name="bluetooth_permission_denied">藍牙權限已被拒絕，請在系統設定中允許 MindCore Desk 使用藍牙。</string>
     <string name="bluetooth_off">藍牙已關閉，請在控制中心或系統設定中開啟藍牙。</string>
     <string name="open_settings">開啟設定</string>
     <string name="modified">已修改</string>

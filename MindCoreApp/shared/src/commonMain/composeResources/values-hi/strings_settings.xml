@@ -31,7 +31,7 @@
     <string name="language_desc">अंग्रेजी, चीनी और अधिक</string>
     <string name="backup_restore">बैकअप और पुनर्स्थापित करें</string>
     <string name="backup">बैकअप</string>
-    <string name="backup_desc">MindCore App डेटा का बैकअप और पुनर्स्थापित करें</string>
+    <string name="backup_desc">MindCore Desk डेटा का बैकअप और पुनर्स्थापित करें</string>
     <string name="developer_settings">डेवलपर सेटिंग्स</string>
     <string name="features">विशेषताएँ</string>
     <string name="system">सिस्टम डिफ़ॉल्ट</string>
@@ -65,7 +65,7 @@
     <string name="customize_features">सुविधाएँ कस्टमाइज़ करें</string>
     <string name="auto_check_update">अपडेट स्वचालित रूप से जांचें</string>
     <string name="auto_check_update_desc">ऐप खुलने पर स्वचालित रूप से नए संस्करण की जांच करें</string>
-    <string name="donation_desc">MindCore App मुफ़्त, ओपन-सोर्स है और एक ही डेवलपर द्वारा बनाया गया है। अगर इसने आपका समय बचाया है, तो एक कप कॉफ़ी खिलाने पर विचार करें।</string>
+    <string name="donation_desc">MindCore Desk मुफ़्त, ओपन-सोर्स है और एक ही डेवलपर द्वारा बनाया गया है। अगर इसने आपका समय बचाया है, तो एक कप कॉफ़ी खिलाने पर विचार करें।</string>
     <string name="drag_number_to_reorder_list">सूची को पुनर्व्यवस्थित करने के लिए नंबर खींचें</string>
 
     <string name="client_connected">क्लाइंट कनेक्ट हुआ</string>
@@ -74,8 +74,8 @@
     <string name="download_update_failed">डाउनलोड विफल हुआ</string>
     <string name="download_on_github">GitHub पर डाउनलोड करें</string>
     <string name="official">आधिकारिक</string>
-    <string name="official_website_title">MindCore App इकोसिस्टम एक्सप्लोर करें</string>
-    <string name="official_website_desc">MindCore App एक ओपन-सोर्स प्रोजेक्ट है। डेस्कटॉप क्लाइंट, सुविधाओं और रोडमैप को जानने के लिए हमारी आधिकारिक वेबसाइट पर जाएं।</string>
+    <string name="official_website_title">MindCore Desk इकोसिस्टम एक्सप्लोर करें</string>
+    <string name="official_website_desc">MindCore Desk एक ओपन-सोर्स प्रोजेक्ट है। डेस्कटॉप क्लाइंट, सुविधाओं और रोडमैप को जानने के लिए हमारी आधिकारिक वेबसाइट पर जाएं।</string>
     <string name="simulate_crash">क्रैश का अनुकरण करें</string>
     <string name="simulate_crash_desc">क्रैश रिपोर्ट काम करता है या सत्यापित करने के लिए एक परीक्षण क्रैश ट्रिगर करें</string>
     <string name="ui_components">UI घटक</string>
@@ -125,7 +125,7 @@
     <string name="ble_advertising_running">एडवर्टाइज़िंग चल रहा है</string>
     <string name="ble_client_id">क्लाइंट आईडी</string>
     <string name="ble_service_uuid">सेवा UUID</string>
-    <string name="donation_title">MindCore App विकास का समर्थन करें</string>
+    <string name="donation_title">MindCore Desk विकास का समर्थन करें</string>
     <string name="buy_me_a_coffee">मुझे एक कॉफी खरीदें</string>
     <string name="allow_any_host">कोई भी होस्ट की अनुमति दें</string>
     <string name="allow_any_host_desc">किसी भी वेबसाइट से क्रॉस-ओरिजिन अनुरोध स्वीकारें।</string>

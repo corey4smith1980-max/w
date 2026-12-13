@@ -19,7 +19,7 @@
     <string name="make_sure_devices_same_network">確保其他裝置在同一網路中且可被發現</string>
     <string name="show_qr_code">顯示 QR 碼</string>
     <string name="pair_via_qr_title">透過 QR 碼配對</string>
-    <string name="pair_via_qr_desc">在另一台裝置上開啟 MindCore App，點擊掃描按鈕，然後掃描此 QR 碼進行配對。</string>
+    <string name="pair_via_qr_desc">在另一台裝置上開啟 MindCore Desk，點擊掃描按鈕，然後掃描此 QR 碼進行配對。</string>
     <string name="pair_with_device">與 %1$s 配對</string>
     <string name="confirm_pair_with_device">你要與 %1$s 配對嗎？</string>
     <string name="qr_pair_request_sent">配對請求已傳送，請在電腦上確認。</string>
@@ -202,9 +202,9 @@
     <string name="nearby_bluetooth_full_control_title">藍牙不支援完全控制</string>
     <string name="nearby_bluetooth_full_control_message">請將兩台裝置連上同一個區域網路後再試一次。透過藍牙配對時，請選擇「%1$s」。</string>
     <string name="nearby_full_control_unavailable">無法使用完整控制</string>
-    <string name="nearby_full_control_offline">對方裝置目前離線。請確認它已連上網路，並在對方裝置上開啟 MindCore App，再試一次。</string>
-    <string name="nearby_full_control_remote_access_disabled">對方裝置未開啟遠端存取。請在對方裝置的 MindCore App 中開啟後再試。</string>
-    <string name="nearby_remote_access_unknown">暫時無法確認對方的遠端存取狀態。請在對方裝置上開啟 MindCore App 後再試一次。</string>
+    <string name="nearby_full_control_offline">對方裝置目前離線。請確認它已連上網路，並在對方裝置上開啟 MindCore Desk，再試一次。</string>
+    <string name="nearby_full_control_remote_access_disabled">對方裝置未開啟遠端存取。請在對方裝置的 MindCore Desk 中開啟後再試。</string>
+    <string name="nearby_remote_access_unknown">暫時無法確認對方的遠端存取狀態。請在對方裝置上開啟 MindCore Desk 後再試一次。</string>
     <string name="pairing_identity_changed">對方公鑰已改變，可能重新安裝了應用程式。請核對完整指紋後再信任。</string>
     <string name="pairing_trust">信任</string>
     <string name="pairing_scan_qrcode">使用另一台手機掃碼，即可與這台手機配對。</string>

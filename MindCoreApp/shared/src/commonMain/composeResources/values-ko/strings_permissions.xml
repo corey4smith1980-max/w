@@ -57,9 +57,9 @@
     <string name="scan_needs_camera_warning">스캐너는 카메라 권한이 필요합니다!</string>
     <string name="audio_notification_prompt">앱에서 미디어 컨트롤을 확인하려면 푸시 알림 수신에 대한 권한을 허용해주세요.</string>
     <string name="call_phone_permission_required">앱을 통해 전화를 걸려면 전화 액세스를 허용하세요.</string>
-    <string name="accessibility_service_description">MindCore App은 화면 미러링 중 원격 제어를 활성화하기 위해 이 접근성 서비스를 사용합니다. 웹 인터페이스에서 전송된 터치 이벤트(탭, 스와이프, 스크롤)와 내비게이션 동작(뒤로, 홈, 최근 앱)을 주입합니다.</string>
-    <string name="accessibility_service_label">MindCore App 원격 제어</string>
-    <string name="location_required_for_aware_chat">일부 Android 기기에서는 근처 기기 통신을 위해 위치 권한이 필요합니다. MindCore App은 사용자를 추적하기 위해 위치를 사용하지 않습니다.</string>
+    <string name="accessibility_service_description">MindCore Desk은 화면 미러링 중 원격 제어를 활성화하기 위해 이 접근성 서비스를 사용합니다. 웹 인터페이스에서 전송된 터치 이벤트(탭, 스와이프, 스크롤)와 내비게이션 동작(뒤로, 홈, 최근 앱)을 주입합니다.</string>
+    <string name="accessibility_service_label">MindCore Desk 원격 제어</string>
+    <string name="location_required_for_aware_chat">일부 Android 기기에서는 근처 기기 통신을 위해 위치 권한이 필요합니다. MindCore Desk은 사용자를 추적하기 위해 위치를 사용하지 않습니다.</string>
     <string name="go_to_settings">설정으로 이동</string>
     <string name="permission_denied_message">권한이 거부되었습니다. 이 기능을 사용하려면 설정에서 활성화하세요.</string>
     <string name="service_notification_prompt">다른 기기가 계속 휴대전화에 연결할 수 있도록 Android에서 요구하는 백그라운드 알림을 허용해 주세요.</string>

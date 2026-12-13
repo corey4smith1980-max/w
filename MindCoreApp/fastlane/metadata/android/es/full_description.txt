@@ -1,8 +1,8 @@
-<b>MindCore App</b> es una app de Android gratuita y de código abierto que convierte tu teléfono en un centro de gestión autoalojado, accesible desde cualquier navegador de la misma red: sin cuentas, sin nube y sin suscripciones.
+<b>MindCore Desk</b> es una app de Android gratuita y de código abierto que convierte tu teléfono en un centro de gestión autoalojado, accesible desde cualquier navegador de la misma red: sin cuentas, sin nube y sin suscripciones.
 
-<b>¿Por qué MindCore App?</b>
+<b>¿Por qué MindCore Desk?</b>
 
-La mayoría de las herramientas de gestión móvil enrutan tus datos por sus propios servidores, bloquean funciones tras una suscripción o muestran anuncios. MindCore App es diferente:
+La mayoría de las herramientas de gestión móvil enrutan tus datos por sus propios servidores, bloquean funciones tras una suscripción o muestran anuncios. MindCore Desk es diferente:
 
 <ul>
 <li><b>100 % local</b>: tus datos nunca salen de tu red</li>
@@ -28,7 +28,7 @@ Abre un navegador en cualquier dispositivo conectado a la misma red Wi-Fi para g
 </ul>
 
 <b>Herramientas Android integradas</b>
-MindCore App también es una potente app independiente:
+MindCore Desk también es una potente app independiente:
 
 <ul>
 <li><b>Notas Markdown</b>: escribe y organiza notas con un editor limpio</li>

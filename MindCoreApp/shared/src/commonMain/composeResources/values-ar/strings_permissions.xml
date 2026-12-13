@@ -49,8 +49,8 @@
     <string name="system_permission_granted">تم منح إذن النظام</string>
     <string name="system_permission_not_granted">لم يتم منح إذن النظام</string>
     <string name="open_permission_settings">فتح إعدادات الأذونات</string>
-    <string name="accessibility_service_description">يستخدم MindCore App خدمة إمكانية الوصول هذه لتمكين التحكم عن بُعد أثناء مشاركة الشاشة. وتنفّذ الخدمة أحداث اللمس (النقر والسحب والتمرير) وإجراءات التنقل (الرجوع والشاشة الرئيسية والتطبيقات الأخيرة) المرسلة من واجهة الويب.</string>
-    <string name="accessibility_service_label">التحكم عن بُعد في MindCore App</string>
+    <string name="accessibility_service_description">يستخدم MindCore Desk خدمة إمكانية الوصول هذه لتمكين التحكم عن بُعد أثناء مشاركة الشاشة. وتنفّذ الخدمة أحداث اللمس (النقر والسحب والتمرير) وإجراءات التنقل (الرجوع والشاشة الرئيسية والتطبيقات الأخيرة) المرسلة من واجهة الويب.</string>
+    <string name="accessibility_service_label">التحكم عن بُعد في MindCore Desk</string>
     <string name="need_storage_permission">يحتاج التطبيق إلى إذن للوصول إلى مساحة تخزين جهازك.</string>
     <string name="need_sms_permission">يحتاج التطبيق إلى إذن لقراءة رسائل SMS الخاصة بك.</string>
     <string name="need_contact_permission">يحتاج التطبيق إلى إذن لقراءة جهات الاتصال الخاصة بك.</string>
@@ -58,7 +58,7 @@
     <string name="grant_access">منح الوصول</string>
     <string name="scan_needs_camera_warning">يحتاج الماسح الضوئي إلى إذن الكاميرا!</string>
     <string name="audio_notification_prompt">لعرض عناصر التحكم في الوسائط في مركز الإشعارات، يرجى منح إذن استقبال الإشعارات الفورية من التطبيق.</string>
-    <string name="location_required_for_aware_chat">في بعض أجهزة Android، يلزم إذن الموقع للتواصل مع الأجهزة القريبة. لا يستخدم MindCore App موقعك لتتبعك.</string>
+    <string name="location_required_for_aware_chat">في بعض أجهزة Android، يلزم إذن الموقع للتواصل مع الأجهزة القريبة. لا يستخدم MindCore Desk موقعك لتتبعك.</string>
     <string name="call_phone_permission_required">لإجراء المكالمات الهاتفية من خلال التطبيق، يرجى السماح بالوصول إلى الهاتف.</string>
     <string name="permission_denied_message">تم رفض الإذن. يرجى تفعيله من الإعدادات لاستخدام هذه الميزة.</string>
     <string name="go_to_settings">الانتقال إلى الإعدادات</string>

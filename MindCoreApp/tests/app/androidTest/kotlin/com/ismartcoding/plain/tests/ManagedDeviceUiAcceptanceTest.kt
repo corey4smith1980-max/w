@@ -2456,7 +2456,7 @@ class ManagedDeviceUiAcceptanceTest {
             }
             assertEquals("Android", session.osName)
             assertTrue(session.osVersion.isNotBlank())
-            assertEquals("MindCore App", session.appName)
+            assertEquals("MindCore Desk", session.appName)
             assertTrue(session.appVersion.isNotBlank())
             report("management_session_os", "controller_os_and_app_metadata_present")
         }

@@ -88,7 +88,7 @@ publishing {
     publications.withType<MavenPublication>().configureEach {
         pom {
             name = "plain-common"
-            description = "Reusable Kotlin Multiplatform utilities and Compose UI components from MindCore App"
+            description = "Reusable Kotlin Multiplatform utilities and Compose UI components from MindCore Desk"
             url = "https://github.com/plainhub/plain-app"
             licenses {
                 license {

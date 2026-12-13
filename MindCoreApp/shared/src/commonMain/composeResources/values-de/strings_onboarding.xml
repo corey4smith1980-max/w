@@ -26,7 +26,7 @@
     <string name="onboarding_4_tools_desc">Scannen und mehr</string>
     <string name="onboarding_5_title">In drei Schritten starten</string>
     <string name="onboarding_step1_title">Dienst starten</string>
-    <string name="onboarding_step1_desc">Öffne MindCore App und starte den Dienst auf dem Startbildschirm</string>
+    <string name="onboarding_step1_desc">Öffne MindCore Desk und starte den Dienst auf dem Startbildschirm</string>
     <string name="onboarding_step2_title">Mit demselben WLAN verbinden</string>
     <string name="onboarding_step2_desc">Verbinde Handy und Computer mit demselben Router</string>
     <string name="onboarding_step3_title">Adresse am Computer öffnen</string>

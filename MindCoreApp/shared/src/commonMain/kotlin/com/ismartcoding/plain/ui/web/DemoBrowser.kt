@@ -149,7 +149,7 @@ internal fun DemoLoginPage() {
         verticalArrangement = Arrangement.Center,
     ) {
         Text(
-            text = "MindCore App",
+            text = "MindCore Desk",
             style = MaterialTheme.typography.titleLarge,
             fontWeight = FontWeight.Bold,
             color = DemoLoginOnSurface,

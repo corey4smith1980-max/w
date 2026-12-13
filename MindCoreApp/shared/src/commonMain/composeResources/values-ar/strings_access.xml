@@ -4,12 +4,12 @@
     <string name="access_go_to_settings">فتح إعدادات النظام</string>
     <string name="access_choose_folder">اختيار المجلد مرة أخرى</string>
     <string name="access_photos_request_help">اسمح بالوصول لعرض صور الجهاز ومقاطع الفيديو هنا.</string>
-    <string name="access_photos_settings_help">اسمح لـ MindCore App بالوصول إلى الصور ومقاطع الفيديو من إعدادات النظام.</string>
+    <string name="access_photos_settings_help">اسمح لـ MindCore Desk بالوصول إلى الصور ومقاطع الفيديو من إعدادات النظام.</string>
     <string name="access_photos_restricted_help">يقيّد وقت الشاشة أو إدارة الجهاز الوصول إلى الصور. اطلب من مسؤول الجهاز السماح بذلك.</string>
-    <string name="access_photos_limited_help">لا يمكن لـ MindCore App عرض سوى بعض صورك ومقاطع الفيديو. لعرض المزيد، اسمح بالوصول من الإعدادات.</string>
+    <string name="access_photos_limited_help">لا يمكن لـ MindCore Desk عرض سوى بعض صورك ومقاطع الفيديو. لعرض المزيد، اسمح بالوصول من الإعدادات.</string>
     <string name="access_add_folder_help">اختر المجلد لعرض موسيقاه ومقاطع الفيديو والمستندات الموجودة فيه دون نسخ الملفات.</string>
     <string name="access_folder_unavailable_help">ربما تم نقل المجلد أو انتهت صلاحية الوصول إليه. اختره مرة أخرى من الملفات.</string>
-    <string name="access_files_help">اسمح لـ MindCore App بإدارة الملفات من إعدادات النظام لعرض الصور ومقاطع الفيديو والموسيقى والمستندات.</string>
+    <string name="access_files_help">اسمح لـ MindCore Desk بإدارة الملفات من إعدادات النظام لعرض الصور ومقاطع الفيديو والموسيقى والمستندات.</string>
     <string name="access_feature_help">يلزم إذن النظام. فعّل مفتاح التبديل لمنحه.</string>
     <string name="access_settings_title">إعدادات الوصول عن بُعد</string>
     <string name="access_settings_description">اختر بيانات الهاتف والميزات التي يمكن للعملاء عن بُعد الوصول إليها.</string>

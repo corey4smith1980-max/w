@@ -5,7 +5,7 @@
     <key>CFBundleDevelopmentRegion</key>
     <string>$(DEVELOPMENT_LANGUAGE)</string>
     <key>CFBundleDisplayName</key>
-    <string>MindCore App</string>
+    <string>MindCore Desk</string>
     <key>CFBundleExecutable</key>
     <string>$(EXECUTABLE_NAME)</string>
     <key>CFBundleIdentifier</key>
@@ -49,17 +49,17 @@
         <string>_plainapp._tcp</string>
     </array>
     <key>NSLocalNetworkUsageDescription</key>
-    <string>MindCore App needs local network access to discover and communicate with peer devices.</string>
+    <string>MindCore Desk needs local network access to discover and communicate with peer devices.</string>
     <key>NSPhotoLibraryUsageDescription</key>
-    <string>MindCore App needs photo library access to browse and manage your photos.</string>
+    <string>MindCore Desk needs photo library access to browse and manage your photos.</string>
     <key>NSBluetoothAlwaysUsageDescription</key>
-    <string>MindCore App needs Bluetooth to connect with nearby devices for peer-to-peer features.</string>
+    <string>MindCore Desk needs Bluetooth to connect with nearby devices for peer-to-peer features.</string>
     <key>NSCameraUsageDescription</key>
-    <string>MindCore App needs camera access for QR code scanning and document scanning.</string>
+    <string>MindCore Desk needs camera access for QR code scanning and document scanning.</string>
     <key>NSMicrophoneUsageDescription</key>
-    <string>MindCore App needs microphone access for sound meter and audio recording features.</string>
+    <string>MindCore Desk needs microphone access for sound meter and audio recording features.</string>
     <key>NSContactsUsageDescription</key>
-    <string>MindCore App needs contacts access to display and manage your contacts.</string>
+    <string>MindCore Desk needs contacts access to display and manage your contacts.</string>
     <key>NSAppTransportSecurity</key>
     <dict>
         <key>NSAllowsArbitraryLoads</key>

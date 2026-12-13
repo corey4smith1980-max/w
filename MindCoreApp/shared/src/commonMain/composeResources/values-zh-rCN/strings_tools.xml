@@ -9,8 +9,8 @@
     <string name="dlna_receiver_waiting_desc">设备在网络中可见：%1$s</string>
     <string name="dlna_receiver_step1_title">连接到同一 Wi-Fi</string>
     <string name="dlna_receiver_step1_desc">确保两台设备连接到同一个 Wi-Fi 网络</string>
-    <string name="dlna_receiver_step2_title">打开 MindCore App</string>
-    <string name="dlna_receiver_step2_desc">在另一台设备上打开 MindCore App，找到要播放的视频或音乐</string>
+    <string name="dlna_receiver_step2_title">打开 MindCore Desk</string>
+    <string name="dlna_receiver_step2_desc">在另一台设备上打开 MindCore Desk，找到要播放的视频或音乐</string>
     <string name="dlna_receiver_step3_title">点击投屏</string>
     <string name="dlna_receiver_step3_desc">点击投屏图标，从列表中选择%1$s，即可开始播放</string>
     <string name="dlna_receiver_protocol_note">支持 DLNA / UPnP 协议，兼容 VLC、Kodi 等主流投屏应用</string>

@@ -9,8 +9,8 @@
     <string name="dlna_receiver_waiting_desc">الجهاز الظاهر على الشبكة: %1$s</string>
     <string name="dlna_receiver_step1_title">اتصل بشبكة Wi-Fi نفسها</string>
     <string name="dlna_receiver_step1_desc">تأكد من اتصال الجهازين بشبكة Wi-Fi نفسها</string>
-    <string name="dlna_receiver_step2_title">افتح MindCore App</string>
-    <string name="dlna_receiver_step2_desc">افتح MindCore App على الجهاز الآخر، وابحث عن الفيديو أو الموسيقى التي تريد تشغيلها</string>
+    <string name="dlna_receiver_step2_title">افتح MindCore Desk</string>
+    <string name="dlna_receiver_step2_desc">افتح MindCore Desk على الجهاز الآخر، وابحث عن الفيديو أو الموسيقى التي تريد تشغيلها</string>
     <string name="dlna_receiver_step3_title">اضغط للبث</string>
     <string name="dlna_receiver_step3_desc">اضغط على أيقونة البث، واختر %1$s من القائمة، وسيبدأ التشغيل</string>
     <string name="dlna_receiver_protocol_note">يدعم بروتوكولات DLNA و UPnP، ويتوافق مع VLC و Kodi وغيرها من تطبيقات البث الشائعة</string>

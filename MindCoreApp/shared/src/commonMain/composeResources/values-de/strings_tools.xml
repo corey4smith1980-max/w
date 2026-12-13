@@ -9,8 +9,8 @@
     <string name="dlna_receiver_waiting_desc">Gerät im Netzwerk sichtbar: %1$s</string>
     <string name="dlna_receiver_step1_title">Mit demselben WLAN verbinden</string>
     <string name="dlna_receiver_step1_desc">Stellen Sie sicher, dass beide Geräte mit demselben WLAN-Netzwerk verbunden sind</string>
-    <string name="dlna_receiver_step2_title">MindCore App öffnen</string>
-    <string name="dlna_receiver_step2_desc">Öffnen Sie MindCore App auf dem anderen Gerät und finden Sie das Video oder die Musik, die Sie abspielen möchten</string>
+    <string name="dlna_receiver_step2_title">MindCore Desk öffnen</string>
+    <string name="dlna_receiver_step2_desc">Öffnen Sie MindCore Desk auf dem anderen Gerät und finden Sie das Video oder die Musik, die Sie abspielen möchten</string>
     <string name="dlna_receiver_step3_title">Zum Caster tippen</string>
     <string name="dlna_receiver_step3_desc">Tippen Sie auf das Cast-Symbol, wählen Sie %1$s aus der Liste und die Wiedergabe beginnt</string>
     <string name="dlna_receiver_protocol_note">Unterstützt DLNA / UPnP-Protokolle, kompatibel mit VLC, Kodi und anderen beliebten Casting-Apps</string>

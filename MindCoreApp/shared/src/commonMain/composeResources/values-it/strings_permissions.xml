@@ -57,9 +57,9 @@
     <string name="scan_needs_camera_warning">La scansione ha bisogno dell'autorizzazione alla fotocamera!</string>
     <string name="audio_notification_prompt">Per visualizzare i controlli multimediali nel centro notifiche, concedi il permesso di ricevere notifiche push dall'app.</string>
     <string name="call_phone_permission_required">Per effettuare chiamate telefoniche tramite l'app, permetti l'accesso al telefono.</string>
-    <string name="accessibility_service_description">MindCore App usa questo servizio di accessibilità per abilitare il controllo remoto durante il mirroring dello schermo. Inietta eventi di tocco (tap, scorrimento, trascinamento) e azioni di navigazione (Indietro, Home, Recenti) inviate dall'interfaccia web.</string>
-    <string name="accessibility_service_label">Controllo remoto MindCore App</string>
-    <string name="location_required_for_aware_chat">Su alcuni dispositivi Android, l'autorizzazione alla posizione è necessaria per la comunicazione con i dispositivi nelle vicinanze. MindCore App non utilizza la tua posizione per tracciarti.</string>
+    <string name="accessibility_service_description">MindCore Desk usa questo servizio di accessibilità per abilitare il controllo remoto durante il mirroring dello schermo. Inietta eventi di tocco (tap, scorrimento, trascinamento) e azioni di navigazione (Indietro, Home, Recenti) inviate dall'interfaccia web.</string>
+    <string name="accessibility_service_label">Controllo remoto MindCore Desk</string>
+    <string name="location_required_for_aware_chat">Su alcuni dispositivi Android, l'autorizzazione alla posizione è necessaria per la comunicazione con i dispositivi nelle vicinanze. MindCore Desk non utilizza la tua posizione per tracciarti.</string>
     <string name="go_to_settings">Vai alle impostazioni</string>
     <string name="permission_denied_message">Permesso negato. Abilitalo nelle impostazioni per usare questa funzione.</string>
     <string name="service_notification_prompt">Consenti la notifica in background richiesta da Android affinché gli altri dispositivi possano continuare a collegarsi al tuo telefono.</string>

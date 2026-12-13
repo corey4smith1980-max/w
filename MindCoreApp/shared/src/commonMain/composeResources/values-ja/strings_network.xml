@@ -6,7 +6,7 @@
     <string name="device_name">デバイス名</string>
     <string name="open_in_web">ウェブブラウザで開く</string>
     <string name="require_password">パスワードが必要です</string>
-    <string name="two_factor_auth_tips">この設定をオンにすると、新しいログインを MindCore App で承認する必要があります。</string>
+    <string name="two_factor_auth_tips">この設定をオンにすると、新しいログインを MindCore Desk で承認する必要があります。</string>
     <string name="http_server_state_on">サービスが実行されています</string>
     <string name="http_server_state_starting">サービスを開始しています...</string>
     <string name="http_server_state_stopping">サービスを停止しています...</string>
@@ -22,7 +22,7 @@
     <string name="fix">修正</string>
     <string name="security">セキュリティ</string>
     <string name="http_server_ok">HTTPサーバーが起動しました</string>
-    <string name="http_server_error">HTTPサーバーが起動していません。MindCore Appを再起動して、もう一度試してみてください。HTTPまたはHTTPSポートを占有している他のアプリケーションがないことを確認してください。問題が解決しない場合は、support@plainapp.app に連絡して問題の詳細を提供してください。</string>
+    <string name="http_server_error">HTTPサーバーが起動していません。MindCore Deskを再起動して、もう一度試してみてください。HTTPまたはHTTPSポートを占有している他のアプリケーションがないことを確認してください。問題が解決しない場合は、support@plainapp.app に連絡して問題の詳細を提供してください。</string>
     <string name="relaunch_app">アプリを再起動</string>
     <string name="require_confirmation">確認が必要</string>
     <string name="desktop_access">デスクトップアクセス</string>
@@ -90,7 +90,7 @@
     <string name="more_help">その他のヘルプ</string>
     <string name="developer_options">開発者オプション</string>
     <string name="adb_automation">ADB 自動化</string>
-    <string name="adb_token_desc">このトークンを ADB ブロードキャストと組み合わせて、MindCore App をプログラムで制御します。--es token &lt;value&gt; の形式で渡してください。</string>
+    <string name="adb_token_desc">このトークンを ADB ブロードキャストと組み合わせて、MindCore Desk をプログラムで制御します。--es token &lt;value&gt; の形式で渡してください。</string>
     <string name="adb_cmd_start">HTTP サーバーを開始</string>
     <string name="adb_cmd_stop">HTTP サーバーを停止</string>
     <string name="enable_adb_token">ADB トークンを有効化</string>
@@ -122,8 +122,8 @@
     <string name="home_remote_access">リモートアクセス</string>
     <string name="home_try_other_addresses">ほかのアドレスを試す</string>
     <string name="connection_keeps_dropping">接続が頻繁に切れますか？</string>
-    <string name="connection_keeps_dropping_help">端末によってはバックグラウンドのアプリが一時停止されます。画面を暗くして MindCore App を開いたままにしてみてください。</string>
-    <string name="stay_online_foreground_desc">リモートアクセスは MindCore App が前面にある間のみ利用できます。「オンライン状態を維持」で画面の自動ロックを防ぎ、黒い画面に切り替えられます。</string>
+    <string name="connection_keeps_dropping_help">端末によってはバックグラウンドのアプリが一時停止されます。画面を暗くして MindCore Desk を開いたままにしてみてください。</string>
+    <string name="stay_online_foreground_desc">リモートアクセスは MindCore Desk が前面にある間のみ利用できます。「オンライン状態を維持」で画面の自動ロックを防ぎ、黒い画面に切り替えられます。</string>
     <string name="expanded">展開済み</string>
     <string name="collapsed">折りたたみ済み</string>
     <string name="keep_online_in_background">バックグラウンドで接続を維持</string>
@@ -134,13 +134,13 @@
     <string name="terminal_title">ターミナル</string>
     <string name="terminal_switch_description">このスマートフォンでシェルコマンドをリモート実行できるようにします。</string>
     <string name="terminal_access_update_failed">リモートターミナルのアクセス権限を変更できませんでした。もう一度お試しください。</string>
-    <string name="root_access_not_granted">Magisk を使っている場合は、「スーパーユーザー」で MindCore App を許可してください。その後、ここに戻って「root 権限を許可」をタップします。</string>
+    <string name="root_access_not_granted">Magisk を使っている場合は、「スーパーユーザー」で MindCore Desk を許可してください。その後、ここに戻って「root 権限を許可」をタップします。</string>
     <string name="root_terminal_switch_description">このスマートフォンで root 権限によるリモートコマンドの実行を許可します。</string>
     <string name="access_settings_advanced">詳細設定</string>
     <string name="wireless_debugging">ワイヤレス デバッグ</string>
     <string name="shizuku_features_section">画面操作と SMS の削除</string>
     <string name="authorize_shizuku">Shizuku を許可</string>
-    <string name="authorize_shizuku_hint">Shizuku の画面で「許可」を選びます。MindCore App に root 権限は付与されません。</string>
+    <string name="authorize_shizuku_hint">Shizuku の画面で「許可」を選びます。MindCore Desk に root 権限は付与されません。</string>
     <string name="check_root_access">root 権限を許可</string>
     <string name="root_terminal_access_hint">リモートターミナル専用です。Shizuku は不要です。</string>
     <string name="terminal_setup_shizuku_hint">ターミナルを使うには、「ワイヤレス デバッグ」で Shizuku を設定してください。</string>

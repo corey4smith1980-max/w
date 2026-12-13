@@ -4,14 +4,14 @@
     <string name="access_go_to_settings">Open system settings</string>
     <string name="access_choose_folder">Choose folder again</string>
     <string name="access_photos_request_help">Allow access to show your system photos and videos here.</string>
-    <string name="access_photos_settings_help">Allow MindCore App to access photos and videos in system settings.</string>
+    <string name="access_photos_settings_help">Allow MindCore Desk to access photos and videos in system settings.</string>
     <string name="access_photos_restricted_help">Screen Time or device management restricts photo access. Ask the device administrator to allow it.</string>
-    <string name="access_photos_limited_help">MindCore App can only show some of your photos and videos. To show more, allow access in Settings.</string>
+    <string name="access_photos_limited_help">MindCore Desk can only show some of your photos and videos. To show more, allow access in Settings.</string>
     <string name="photo_access_settings">Photo Access Settings</string>
     <string name="photo_full_access_hint">To see all photos and videos, choose Full Access in Settings.</string>
     <string name="access_add_folder_help">Choose a folder to show its music, videos and documents without copying the files.</string>
     <string name="access_folder_unavailable_help">The folder may have moved or its access may have expired. Choose it again in Files.</string>
-    <string name="access_files_help">Allow MindCore App to manage files in system settings to show images, videos, music and documents.</string>
+    <string name="access_files_help">Allow MindCore Desk to manage files in system settings to show images, videos, music and documents.</string>
     <string name="access_feature_help">System permission is required. Turn on the switch to grant it.</string>
     <string name="access_settings_title">Remote Access Settings</string>
     <string name="access_settings_description">Choose which phone data and features remote clients can access.</string>

@@ -125,7 +125,7 @@ internal fun RowScope.TextFilePageActions(
             when (type) {
                 TextFileType.APP_LOG.name -> exportLogsAsync()
                 TextFileType.CHAT.name -> shareFile(path)
-                TextFileType.CRASH_REPORT.name -> shareFile(path, email = Constants.SUPPORT_EMAIL, subject = "Crash Report - MindCore App")
+                TextFileType.CRASH_REPORT.name -> shareFile(path, email = Constants.SUPPORT_EMAIL, subject = "Crash Report - MindCore Desk")
             }
         }
     } else {

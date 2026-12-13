@@ -23,7 +23,7 @@
     <string name="docs">Documents</string>
     <string name="no_results_found">Aucun résultat trouvé</string>
     <string name="search">Rechercher</string>
-    <string name="unknown_file_description">MindCore App ne prend pas en charge l'ouverture de ce type de fichier pour le moment. Vous pouvez utiliser une autre application pour l'ouvrir.</string>
+    <string name="unknown_file_description">MindCore Desk ne prend pas en charge l'ouverture de ce type de fichier pour le moment. Vous pouvez utiliser une autre application pour l'ouvrir.</string>
     <string name="grant_permission">Accorder l'autorisation</string>
     <string name="load_no_more">Pas plus de données</string>
     <string name="list_empty">La liste est vide</string>
@@ -155,7 +155,7 @@
     <string name="crash_report_message">L'application a planté de façon inattendue. Consultez le rapport de plantage avec les journaux de l'application et partagez-le pour nous aider à corriger le problème.</string>
     <string name="stay_online">Rester en ligne</string>
     <string name="stay_online_screen_black_countdown">L'écran deviendra noir dans %1$d secondes.</string>
-    <string name="stay_online_keep_running">Certains appareils peuvent se déconnecter lorsque l'écran est éteint ou lorsque l'application est en arrière-plan. Gardez cette page ouverte pour que MindCore App continue de fonctionner et maintenez l'accès au bureau.</string>
+    <string name="stay_online_keep_running">Certains appareils peuvent se déconnecter lorsque l'écran est éteint ou lorsque l'application est en arrière-plan. Gardez cette page ouverte pour que MindCore Desk continue de fonctionner et maintenez l'accès au bureau.</string>
     <string name="stay_online_tap_to_exit">Touchez n'importe où pour quitter</string>
     <string name="stay_online_go_dark_now">Assombrir maintenant</string>
     <string name="add_to_home">Ajouter à l'écran d'accueil</string>
@@ -165,7 +165,7 @@
     <string name="home_screen_help_title">Qu'est-ce que l'écran d'accueil ?</string>
     <string name="home_screen_help_text">L'écran d'accueil est l'écran principal de votre téléphone, celui où se trouvent les icônes des applications. Cette action y ajoute un raccourci vers le fichier, à ouvrir à tout moment comme une application.</string>
     <string name="help">Aide</string>
-    <string name="bluetooth_permission_denied">L\'autorisation Bluetooth a été refusée. Activez le Bluetooth pour MindCore App dans les réglages.</string>
+    <string name="bluetooth_permission_denied">L\'autorisation Bluetooth a été refusée. Activez le Bluetooth pour MindCore Desk dans les réglages.</string>
     <string name="bluetooth_off">Le Bluetooth est désactivé. Activez-le dans le centre de contrôle ou dans les réglages.</string>
     <string name="open_settings">Ouvrir les réglages</string>
     <string name="modified">Modifié</string>

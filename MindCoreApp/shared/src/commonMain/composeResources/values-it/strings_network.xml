@@ -6,7 +6,7 @@
     <string name="device_name">Nome dispositivo</string>
     <string name="open_in_web">Apri nel browser web</string>
     <string name="require_password">Richiedi password</string>
-    <string name="two_factor_auth_tips">Se attivi questa opzione, dovrai approvare i nuovi accessi in MindCore App.</string>
+    <string name="two_factor_auth_tips">Se attivi questa opzione, dovrai approvare i nuovi accessi in MindCore Desk.</string>
     <string name="http_server_state_on">Servizio in esecuzione</string>
     <string name="http_server_state_starting">Avvio del servizio...</string>
     <string name="http_server_state_stopping">Arresto del servizio...</string>
@@ -22,7 +22,7 @@
     <string name="fix">Correggi</string>
     <string name="security">Sicurezza</string>
     <string name="http_server_ok">Server HTTP avviato</string>
-    <string name="http_server_error">Il server HTTP non è stato avviato. Riavvia MindCore App e riprova. Assicurati che non ci siano altre applicazioni che occupano le porte HTTP o HTTPS. Se il problema persiste, fornisci ulteriori dettagli sul problema contattando support@plainapp.app.</string>
+    <string name="http_server_error">Il server HTTP non è stato avviato. Riavvia MindCore Desk e riprova. Assicurati che non ci siano altre applicazioni che occupano le porte HTTP o HTTPS. Se il problema persiste, fornisci ulteriori dettagli sul problema contattando support@plainapp.app.</string>
     <string name="relaunch_app">Rilancia l'app</string>
     <string name="require_confirmation">Richiedi conferma</string>
     <string name="desktop_access">Accesso desktop</string>
@@ -90,7 +90,7 @@
     <string name="more_help">Maggiori informazioni</string>
     <string name="developer_options">Opzioni sviluppatore</string>
     <string name="adb_automation">Automazione ADB</string>
-    <string name="adb_token_desc">Usa questo token con i broadcast ADB per controllare MindCore App a livello programmativo. Passalo come --es token &lt;value&gt;.</string>
+    <string name="adb_token_desc">Usa questo token con i broadcast ADB per controllare MindCore Desk a livello programmativo. Passalo come --es token &lt;value&gt;.</string>
     <string name="adb_cmd_start">Avvia server HTTP</string>
     <string name="adb_cmd_stop">Ferma server HTTP</string>
     <string name="enable_adb_token">Abilita token ADB</string>
@@ -122,8 +122,8 @@
     <string name="home_remote_access">Accesso remoto</string>
     <string name="home_try_other_addresses">Prova altri indirizzi</string>
     <string name="connection_keeps_dropping">La connessione continua a interrompersi?</string>
-    <string name="connection_keeps_dropping_help">Alcuni telefoni sospendono le app in background. Prova a tenere MindCore App aperta con lo schermo scuro.</string>
-    <string name="stay_online_foreground_desc">L’accesso remoto funziona solo quando MindCore App è in primo piano. Resta online mantiene lo schermo acceso e consente di renderlo nero.</string>
+    <string name="connection_keeps_dropping_help">Alcuni telefoni sospendono le app in background. Prova a tenere MindCore Desk aperta con lo schermo scuro.</string>
+    <string name="stay_online_foreground_desc">L’accesso remoto funziona solo quando MindCore Desk è in primo piano. Resta online mantiene lo schermo acceso e consente di renderlo nero.</string>
     <string name="expanded">Espanso</string>
     <string name="collapsed">Compresso</string>
     <string name="keep_online_in_background">Resta online in background</string>
@@ -134,13 +134,13 @@
     <string name="terminal_title">Terminale</string>
     <string name="terminal_switch_description">Consenti l’esecuzione da remoto di comandi shell su questo telefono.</string>
     <string name="terminal_access_update_failed">Impossibile modificare l’accesso al terminale remoto. Riprova.</string>
-    <string name="root_access_not_granted">Se usi Magisk, apri Superuser e autorizza MindCore App. Poi torna qui e tocca Autorizza accesso root.</string>
+    <string name="root_access_not_granted">Se usi Magisk, apri Superuser e autorizza MindCore Desk. Poi torna qui e tocca Autorizza accesso root.</string>
     <string name="root_terminal_switch_description">Consenti di eseguire comandi da remoto come root su questo telefono.</string>
     <string name="access_settings_advanced">Impostazioni avanzate</string>
     <string name="wireless_debugging">Debug wireless</string>
     <string name="shizuku_features_section">Controllo schermo ed eliminazione SMS</string>
     <string name="authorize_shizuku">Autorizza Shizuku</string>
-    <string name="authorize_shizuku_hint">Seleziona Consenti in Shizuku. Questo non concede a MindCore App i permessi di root.</string>
+    <string name="authorize_shizuku_hint">Seleziona Consenti in Shizuku. Questo non concede a MindCore Desk i permessi di root.</string>
     <string name="check_root_access">Autorizza accesso root</string>
     <string name="root_terminal_access_hint">Solo per il terminale remoto. Shizuku non è necessario.</string>
     <string name="terminal_setup_shizuku_hint">Per usare il terminale, configura Shizuku in Debug wireless.</string>

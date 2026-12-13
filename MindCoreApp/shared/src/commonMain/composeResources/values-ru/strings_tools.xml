@@ -9,8 +9,8 @@
     <string name="dlna_receiver_waiting_desc">Устройство видно в сети: %1$s</string>
     <string name="dlna_receiver_step1_title">Подключитесь к той же сети Wi-Fi</string>
     <string name="dlna_receiver_step1_desc">Убедитесь, что оба устройства подключены к одной сети Wi-Fi</string>
-    <string name="dlna_receiver_step2_title">Откройте MindCore App</string>
-    <string name="dlna_receiver_step2_desc">Откройте MindCore App на другом устройстве и найдите видео или музыку для воспроизведения</string>
+    <string name="dlna_receiver_step2_title">Откройте MindCore Desk</string>
+    <string name="dlna_receiver_step2_desc">Откройте MindCore Desk на другом устройстве и найдите видео или музыку для воспроизведения</string>
     <string name="dlna_receiver_step3_title">Нажмите для трансляции</string>
     <string name="dlna_receiver_step3_desc">Нажмите на значок трансляции, выберите %1$s из списка, и воспроизведение начнётся</string>
     <string name="dlna_receiver_protocol_note">Поддерживает протоколы DLNA / UPnP, совместим с VLC, Kodi и другими популярными приложениями для трансляции</string>

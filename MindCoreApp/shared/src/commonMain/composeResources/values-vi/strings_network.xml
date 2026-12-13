@@ -6,7 +6,7 @@
     <string name="device_name">Tên thiết bị</string>
     <string name="open_in_web">Mở trong trình duyệt web</string>
     <string name="require_password">Yêu cầu mật khẩu</string>
-    <string name="two_factor_auth_tips">Khi bật tùy chọn này, bạn cần xác nhận các lượt đăng nhập mới trong MindCore App.</string>
+    <string name="two_factor_auth_tips">Khi bật tùy chọn này, bạn cần xác nhận các lượt đăng nhập mới trong MindCore Desk.</string>
     <string name="http_server_state_on">Dịch vụ đang chạy</string>
     <string name="http_server_state_starting">Đang khởi động dịch vụ…</string>
     <string name="http_server_state_stopping">Đang dừng dịch vụ…</string>
@@ -22,7 +22,7 @@
     <string name="fix">Sửa</string>
     <string name="security">Bảo mật</string>
     <string name="http_server_ok">Máy chủ HTTP hoạt động tốt.</string>
-    <string name="http_server_error">Máy chủ HTTP không được khởi động. Vui lòng khởi động lại MindCore App và thử lại.</string>
+    <string name="http_server_error">Máy chủ HTTP không được khởi động. Vui lòng khởi động lại MindCore Desk và thử lại.</string>
     <string name="relaunch_app">Khởi chạy lại ứng dụng</string>
     <string name="require_confirmation">Yêu cầu xác nhận</string>
     <string name="desktop_access">Truy cập máy tính</string>
@@ -90,7 +90,7 @@
     <string name="more_help">Trợ giúp thêm</string>
     <string name="developer_options">Tùy chọn dành cho nhà phát triển</string>
     <string name="adb_automation">Tự động hóa ADB</string>
-    <string name="adb_token_desc">Sử dụng mã thông báo này với các lệnh ADB để điều khiển MindCore App theo chương trình. Truyền vào dưới dạng --es token &lt;value&gt;.</string>
+    <string name="adb_token_desc">Sử dụng mã thông báo này với các lệnh ADB để điều khiển MindCore Desk theo chương trình. Truyền vào dưới dạng --es token &lt;value&gt;.</string>
     <string name="adb_cmd_start">Khởi động máy chủ HTTP</string>
     <string name="adb_cmd_stop">Dừng máy chủ HTTP</string>
     <string name="enable_adb_token">Bật mã thông báo ADB</string>
@@ -122,8 +122,8 @@
     <string name="home_remote_access">Truy cập từ xa</string>
     <string name="home_try_other_addresses">Thử địa chỉ khác</string>
     <string name="connection_keeps_dropping">Kết nối liên tục bị ngắt?</string>
-    <string name="connection_keeps_dropping_help">Một số điện thoại tạm dừng ứng dụng chạy nền. Hãy thử giữ MindCore App mở với màn hình tối.</string>
-    <string name="stay_online_foreground_desc">Truy cập từ xa chỉ hoạt động khi MindCore App ở phía trước. Giữ trực tuyến giữ màn hình sáng và cho phép chuyển sang màn hình đen.</string>
+    <string name="connection_keeps_dropping_help">Một số điện thoại tạm dừng ứng dụng chạy nền. Hãy thử giữ MindCore Desk mở với màn hình tối.</string>
+    <string name="stay_online_foreground_desc">Truy cập từ xa chỉ hoạt động khi MindCore Desk ở phía trước. Giữ trực tuyến giữ màn hình sáng và cho phép chuyển sang màn hình đen.</string>
     <string name="expanded">Đã mở rộng</string>
     <string name="collapsed">Đã thu gọn</string>
     <string name="keep_online_in_background">Duy trì trực tuyến trong nền</string>
@@ -134,13 +134,13 @@
     <string name="terminal_title">Terminal</string>
     <string name="terminal_switch_description">Cho phép chạy lệnh shell từ xa trên điện thoại này.</string>
     <string name="terminal_access_update_failed">Không thể thay đổi quyền truy cập Terminal từ xa. Hãy thử lại.</string>
-    <string name="root_access_not_granted">Nếu dùng Magisk, hãy mở mục Siêu người dùng và cho phép MindCore App. Sau đó quay lại và nhấn Cấp quyền root.</string>
+    <string name="root_access_not_granted">Nếu dùng Magisk, hãy mở mục Siêu người dùng và cho phép MindCore Desk. Sau đó quay lại và nhấn Cấp quyền root.</string>
     <string name="root_terminal_switch_description">Cho phép chạy lệnh từ xa với quyền root trên điện thoại này.</string>
     <string name="access_settings_advanced">Nâng cao</string>
     <string name="wireless_debugging">Gỡ lỗi không dây</string>
     <string name="shizuku_features_section">Điều khiển màn hình và xóa SMS</string>
     <string name="authorize_shizuku">Cấp quyền Shizuku</string>
-    <string name="authorize_shizuku_hint">Chọn Cho phép trong Shizuku. Thao tác này không cấp quyền root cho MindCore App.</string>
+    <string name="authorize_shizuku_hint">Chọn Cho phép trong Shizuku. Thao tác này không cấp quyền root cho MindCore Desk.</string>
     <string name="check_root_access">Cấp quyền root</string>
     <string name="root_terminal_access_hint">Chỉ dùng cho Terminal từ xa. Không cần Shizuku.</string>
     <string name="terminal_setup_shizuku_hint">Để dùng Terminal, hãy thiết lập Shizuku trong mục Gỡ lỗi không dây.</string>

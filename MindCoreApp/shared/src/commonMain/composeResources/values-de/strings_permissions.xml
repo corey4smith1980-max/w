@@ -57,9 +57,9 @@
     <string name="scan_needs_camera_warning">Der Scanner benötigt die Kameraberechtigung!</string>
     <string name="audio_notification_prompt">Um die Mediasteuerungen im Benachrichtigungscenter anzuzeigen, gewähren Sie bitte die Berechtigung zum Empfang von Push-Benachrichtigungen von der App.</string>
     <string name="call_phone_permission_required">Um Telefonanrufe über die App zu tätigen, gewähren Sie bitte den Zugriff auf das Telefon.</string>
-    <string name="accessibility_service_description">MindCore App verwendet diesen Bedienungshilfen-/Accessibility-Dienst, um während der Bildschirmspiegelung die Fernsteuerung zu ermöglichen. Er injiziert Touch-Ereignisse (Tippen, Wischen, Scrollen) und Navigationsaktionen (Zurück, Home, Zuletzt verwendet), die von der Weboberfläche gesendet werden.</string>
-    <string name="accessibility_service_label">MindCore App Fernsteuerung</string>
-    <string name="location_required_for_aware_chat">Auf einigen Android-Geräten ist die Standortberechtigung für die Kommunikation mit Geräten in der Nähe erforderlich. MindCore App verwendet Ihren Standort nicht, um Sie zu verfolgen.</string>
+    <string name="accessibility_service_description">MindCore Desk verwendet diesen Bedienungshilfen-/Accessibility-Dienst, um während der Bildschirmspiegelung die Fernsteuerung zu ermöglichen. Er injiziert Touch-Ereignisse (Tippen, Wischen, Scrollen) und Navigationsaktionen (Zurück, Home, Zuletzt verwendet), die von der Weboberfläche gesendet werden.</string>
+    <string name="accessibility_service_label">MindCore Desk Fernsteuerung</string>
+    <string name="location_required_for_aware_chat">Auf einigen Android-Geräten ist die Standortberechtigung für die Kommunikation mit Geräten in der Nähe erforderlich. MindCore Desk verwendet Ihren Standort nicht, um Sie zu verfolgen.</string>
     <string name="go_to_settings">Zu den Einstellungen</string>
     <string name="permission_denied_message">Berechtigung wurde verweigert. Bitte aktivieren Sie sie in den Einstellungen, um diese Funktion zu nutzen.</string>
     <string name="service_notification_prompt">Bitte erlaube die von Android vorgeschriebene Hintergrundbenachrichtigung, damit sich andere Geräte weiterhin mit deinem Smartphone verbinden können.</string>

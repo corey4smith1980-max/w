@@ -31,7 +31,7 @@
     <string name="language_desc">Tiếng Anh, Tiếng Trung và nhiều hơn nữa</string>
     <string name="backup_restore">Sao lưu &amp; khôi phục</string>
     <string name="backup">Sao lưu</string>
-    <string name="backup_desc">Sao lưu hoặc khôi phục dữ liệu MindCore App</string>
+    <string name="backup_desc">Sao lưu hoặc khôi phục dữ liệu MindCore Desk</string>
     <string name="developer_settings">Cài đặt nhà phát triển</string>
     <string name="features">Tính năng</string>
     <string name="system">Mặc định hệ thống</string>
@@ -65,7 +65,7 @@
     <string name="customize_features">Tùy chỉnh tính năng</string>
     <string name="auto_check_update">Tự động kiểm tra cập nhật</string>
     <string name="auto_check_update_desc">Tự động kiểm tra phiên bản mới khi khởi động ứng dụng</string>
-    <string name="donation_desc">MindCore App miễn phí, mã nguồn mở và được xây dựng bởi một nhà phát triển. Nếu nó giúp bạn tiết kiệm thời gian, hãy mua cho tôi một ly cà phê.</string>
+    <string name="donation_desc">MindCore Desk miễn phí, mã nguồn mở và được xây dựng bởi một nhà phát triển. Nếu nó giúp bạn tiết kiệm thời gian, hãy mua cho tôi một ly cà phê.</string>
     <string name="drag_number_to_reorder_list">Kéo số để sắp xếp lại danh sách</string>
     <string name="client_connected">Máy khách đã kết nối</string>
     <string name="clients_online">%1$d máy khách trực tuyến</string>
@@ -73,8 +73,8 @@
     <string name="download_update_failed">Tải xuống thất bại</string>
     <string name="download_on_github">Tải xuống trên GitHub</string>
     <string name="official">CHÍNH THỨC</string>
-    <string name="official_website_title">Khám phá hệ sinh thái MindCore App</string>
-    <string name="official_website_desc">MindCore App là một dự án mã nguồn mở. Truy cập trang web chính thức của chúng tôi để khám phá ứng dụng máy tính, tính năng và lộ trình phát triển.</string>
+    <string name="official_website_title">Khám phá hệ sinh thái MindCore Desk</string>
+    <string name="official_website_desc">MindCore Desk là một dự án mã nguồn mở. Truy cập trang web chính thức của chúng tôi để khám phá ứng dụng máy tính, tính năng và lộ trình phát triển.</string>
     <string name="simulate_crash">Giả lập sự cố</string>
     <string name="simulate_crash_desc">Kích hoạt sự cố thử nghiệm để xác minh báo cáo sự cố hoạt động</string>
     <string name="ui_components">Thành phần UI</string>
@@ -124,7 +124,7 @@
     <string name="ble_advertising_running">Quảng cáo đang chạy</string>
     <string name="ble_client_id">ID ứng dụng</string>
     <string name="ble_service_uuid">UUID dịch vụ</string>
-    <string name="donation_title">Ủng hộ phát triển MindCore App</string>
+    <string name="donation_title">Ủng hộ phát triển MindCore Desk</string>
     <string name="buy_me_a_coffee">Mời tôi ly cà phê</string>
     <string name="allow_any_host">Cho phép mọi máy chủ</string>
     <string name="allow_any_host_desc">Chấp nhận yêu cầu từ bất kỳ trang web nào.</string>

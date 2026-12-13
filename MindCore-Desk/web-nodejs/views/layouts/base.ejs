@@ -1,0 +1,64 @@
+<%# Audit M11 (2026-11-13): data embedded in inline script blocks must not be
+    able to close the block. Uses the server helper when present, with an
+    equivalent fallback for standalone template rendering (tests/previews). %>
+<% var bdJson = (typeof safeJsonScript === 'function') ? safeJsonScript : function (v) {
+    return JSON.stringify(v === undefined ? null : v)
+        .replace(/</g, '\\u003c').replace(/>/g, '\\u003e').replace(/&/g, '\\u0026');
+}; %>
+<!DOCTYPE html>
+<html lang="<%= lang || 'en' %>">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="<%= appName %> - <%= appDescription %>">
+    <meta name="robots" content="noindex, nofollow">
+    <title><%= typeof title !== 'undefined' ? title + ' - ' : '' %><%= appName %></title>
+    
+    <!-- Favicon -->
+    <link rel="icon" type="image/svg+xml" href="/branding/favicon.svg">
+    
+    <!-- Stylesheets -->
+    <link rel="stylesheet" href="/css/main.css?v=<%= cacheVersion %>">
+    <link rel="stylesheet" href="/css/theme.css?v=<%= cacheVersion %>">
+    <link rel="stylesheet" href="/css/branding.css?v=<%= typeof brandingRevision !== 'undefined' ? brandingRevision : cacheVersion %>">
+    <link rel="stylesheet" href="/css/ui-polish.css?v=<%= cacheVersion %>">
+    <% if (typeof pageStyles !== 'undefined' && pageStyles.length) { %>
+        <% pageStyles.forEach(style => { %>
+    <link rel="stylesheet" href="/css/<%= style %>.css?v=<%= cacheVersion %>">
+        <% }); %>
+    <% } %>
+    
+    <!-- Preload critical resources -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <%- include('../partials/mindcore-head') %>
+</head>
+<body class="<%= typeof bodyClass !== 'undefined' ? bodyClass : '' %>">
+    <%- body %>
+    
+    <!-- Toast container -->
+    <div id="toast-container" class="toast-container"></div>
+    
+    <!-- Scripts -->
+    <script nonce="<%= cspNonce %>">
+        // Global config
+        window.MindCore Desk = {
+            lang: '<%= lang || "en" %>',
+            translations: <%- bdJson(translations || {}) %>,
+            cacheVersion: '<%= cacheVersion %>',
+            csrfToken: '<%= typeof csrfToken !== 'undefined' ? csrfToken : '' %>',
+            branding: <%- bdJson(branding || {}) %>
+        };
+    </script>
+    <script src="/js/utils.js?v=<%= cacheVersion %>"></script>
+    <script src="/js/i18n-client.js?v=<%= cacheVersion %>"></script>
+    <script src="/js/toast.js?v=<%= cacheVersion %>"></script>
+    <script src="/js/notifications.js?v=<%= cacheVersion %>"></script>
+    <script src="/js/app.js?v=<%= cacheVersion %>"></script>
+    <% if (typeof pageScripts !== 'undefined' && pageScripts.length) { %>
+        <% pageScripts.forEach(script => { %>
+    <script src="/js/<%= script %>.js?v=<%= cacheVersion %>"></script>
+        <% }); %>
+    <% } %>
+</body>
+</html>

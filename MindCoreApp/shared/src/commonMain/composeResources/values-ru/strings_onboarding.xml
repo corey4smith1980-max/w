@@ -26,7 +26,7 @@
     <string name="onboarding_4_tools_desc">Сканер и другое</string>
     <string name="onboarding_5_title">Три шага для начала</string>
     <string name="onboarding_step1_title">Запустите службу</string>
-    <string name="onboarding_step1_desc">Откройте MindCore App и включите службу на главном экране</string>
+    <string name="onboarding_step1_desc">Откройте MindCore Desk и включите службу на главном экране</string>
     <string name="onboarding_step2_title">Подключитесь к одному Wi-Fi</string>
     <string name="onboarding_step2_desc">Подключите телефон и компьютер к одному роутеру</string>
     <string name="onboarding_step3_title">Откройте адрес на компьютере</string>

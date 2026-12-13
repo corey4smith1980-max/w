@@ -19,6 +19,7 @@ actual object RemoteControlBridge {
 
     actual val supported: Boolean = true
 
+    private var buildDefaults = RemoteControlConfig()
     private val _config = MutableStateFlow(loadConfig())
     actual val config: StateFlow<RemoteControlConfig> = _config.asStateFlow()
 
@@ -64,16 +65,21 @@ actual object RemoteControlBridge {
     fun loadConfig(): RemoteControlConfig {
         val context = appContextOrNull ?: return RemoteControlConfig()
         val prefs = context.getSharedPreferences(PREFS_NAME, Context.MODE_PRIVATE)
+        val hasSavedEnabled = prefs.contains(KEY_ENABLED)
         return RemoteControlConfig(
-            enabled = prefs.getBoolean(KEY_ENABLED, false),
-            idServer = prefs.getString(KEY_ID_SERVER, "").orEmpty(),
-            idPort = prefs.getInt(KEY_ID_PORT, 0),
-            relayServer = prefs.getString(KEY_RELAY_SERVER, "").orEmpty(),
-            relayPort = prefs.getInt(KEY_RELAY_PORT, 0),
-            apiUrl = prefs.getString(KEY_API_URL, "").orEmpty(),
-            cdapWsUrl = prefs.getString(KEY_CDAP_WS_URL, "").orEmpty(),
-            serverPublicKey = prefs.getString(KEY_SERVER_PUBLIC_KEY, "").orEmpty(),
+            enabled = if (hasSavedEnabled) prefs.getBoolean(KEY_ENABLED, false) else buildDefaults.enabled,
+            idServer = prefs.getString(KEY_ID_SERVER, buildDefaults.idServer).orEmpty(),
+            idPort = prefs.getInt(KEY_ID_PORT, buildDefaults.idPort),
+            relayServer = prefs.getString(KEY_RELAY_SERVER, buildDefaults.relayServer).orEmpty(),
+            relayPort = prefs.getInt(KEY_RELAY_PORT, buildDefaults.relayPort),
+            apiUrl = prefs.getString(KEY_API_URL, buildDefaults.apiUrl).orEmpty(),
+            cdapWsUrl = prefs.getString(KEY_CDAP_WS_URL, buildDefaults.cdapWsUrl).orEmpty(),
+            serverPublicKey = prefs.getString(KEY_SERVER_PUBLIC_KEY, buildDefaults.serverPublicKey).orEmpty(),
         )
+    }
+
+    fun configureBuildDefaults(config: RemoteControlConfig) {
+        buildDefaults = config
     }
 
     fun applyStoredConfig() {

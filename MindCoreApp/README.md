@@ -1,4 +1,4 @@
-# MindCore App
+# MindCore Desk
 
 Manage your Android phone from your computer’s browser. Browse photos, move files, play music, or mirror your screen over your local network. No account or desktop app required.
 
@@ -8,16 +8,16 @@ Manage your Android phone from your computer’s browser. Browse photos, move fi
 [<img src="https://fdroid.gitlab.io/artwork/badge/get-it-on.png" alt='Get it on F-Droid' height="80">](https://f-droid.org/packages/com.novain.mindcore/)
 [<img src="https://raw.githubusercontent.com/plainhub/plain-app/main/assets/get-it-on-github.png" alt='Get it on GitHub' height="80">](https://github.com/plainhub/plain-app/releases/latest)
 
-MindCore App runs on **Android 9 or later**. The Google Play version does not include SMS or call-log access. For those features, use the F-Droid or GitHub version and grant the requested permissions.
+MindCore Desk runs on **Android 9 or later**. The Google Play version does not include SMS or call-log access. For those features, use the F-Droid or GitHub version and grant the requested permissions.
 
-[![MindCore App photo gallery with the Weekend sample album](https://plainapp.app/screenshots/home-hero/en/web-2-768.webp)](https://demo.plain.icu/)
+[![MindCore Desk photo gallery with the Weekend sample album](https://plainapp.app/screenshots/home-hero/en/web-2-768.webp)](https://demo.plain.icu/)
 
 [Watch the 9-second file download demo](https://plainapp.app/guides/android-to-pc/en/files.mp4)
 
-## Open MindCore App in your browser
+## Open MindCore Desk in your browser
 
 1. Connect your phone and computer to the same Wi-Fi network.
-2. Open MindCore App on your phone and turn on browser access.
+2. Open MindCore Desk on your phone and turn on browser access.
 3. Enter the full address shown on your phone in your computer’s browser. Follow the sign-in prompt. If your phone asks you to approve the connection, confirm it there.
 
 [Connection help and common questions](https://plainapp.app/docs/faq)
@@ -40,7 +40,7 @@ Remote control is disabled by default. On Android, open **Settings > Remote cont
 | **Notifications** | See phone alerts in the browser; share clipboard text |
 | **Apps and device info** | Export APKs; see storage, battery and network details |
 | **Notes and RSS** | Markdown notes and a built-in feed reader |
-| **TV** | Cast to a DLNA player or use MindCore App as a receiver |
+| **TV** | Cast to a DLNA player or use MindCore Desk as a receiver |
 | **Tools** | Pomodoro timer, bookmarks and sound meter |
 | **USB** | Browse Android files through desktop Chrome |
 | **Automation** | GraphQL API and optional remote terminal |
@@ -71,9 +71,9 @@ ML-KEM-768 uses a 1,184-byte temporary public key and a 1,088-byte ciphertext. C
 
 [Authentication](https://plainapp.app/api-docs/auth) · [Pairing](https://plainapp.app/docs/pairing-flow) · [Peer protocol](https://plainapp.app/api-docs/peer-graphql) · [Core source](https://github.com/plainhub/plain-core)
 
-## How MindCore App compares
+## How MindCore Desk compares
 
-| Feature | **MindCore App** | AirDroid | KDE Connect | AnExplorer | Pushbullet |
+| Feature | **MindCore Desk** | AirDroid | KDE Connect | AnExplorer | Pushbullet |
 |---|---|---|---|---|---|
 | Open source | AGPL-3.0 | ✗ | GPL | Public source | ✗ |
 | No cloud relay | Local web | Lite mode | Local pairing | Local web | Account-based |
@@ -93,7 +93,7 @@ ML-KEM-768 uses a 1,184-byte temporary public key and a 1,088-byte ciphertext. C
 | Installable web app (PWA) | Supported browsers | ✗ | ✗ | ✗ | ✗ |
 | No account required | Yes | Lite mode | Yes | Local access | ✗ |
 
-**¹** MindCore App: see encrypted mode above. **²** AirDroid Lite uses HTTP; E2EE applies to its desktop client. **³** Pushbullet E2EE covers SMS, notifications and clipboard.
+**¹** MindCore Desk: see encrypted mode above. **²** AirDroid Lite uses HTTP; E2EE applies to its desktop client. **³** Pushbullet E2EE covers SMS, notifications and clipboard.
 
 ## Help and community
 
@@ -104,7 +104,7 @@ QQ Group: 812409393
 
 ## Donate
 
-[Support MindCore App on Ko-fi](https://ko-fi.com/ismartcoding) or scan the code with WeChat.
+[Support MindCore Desk on Ko-fi](https://ko-fi.com/ismartcoding) or scan the code with WeChat.
 
 <img src="assets/donate-wechat.jpeg" alt="Donate with WeChat" width="160" />
 
@@ -159,4 +159,4 @@ See [release signing](https://plainapp.app/docs/release-signing) for how officia
 
 ## License
 
-MindCore App is licensed under the [GNU AGPL v3](LICENSE).
+MindCore Desk is licensed under the [GNU AGPL v3](LICENSE).

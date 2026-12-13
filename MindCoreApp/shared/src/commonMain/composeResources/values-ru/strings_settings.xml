@@ -31,7 +31,7 @@
     <string name="language_desc">Английский, китайский и другие</string>
     <string name="backup_restore">Резервное копирование и восстановление</string>
     <string name="backup">Резервное копирование</string>
-    <string name="backup_desc">Создание резервной копии или восстановление данных MindCore App</string>
+    <string name="backup_desc">Создание резервной копии или восстановление данных MindCore Desk</string>
     <string name="developer_settings">Настройки разработчика</string>
     <string name="features">Функции</string>
     <string name="system">Системная по умолчанию</string>
@@ -65,7 +65,7 @@
     <string name="customize_features">Настроить функции</string>
     <string name="auto_check_update">Автоматическая проверка обновлений</string>
     <string name="auto_check_update_desc">Автоматически проверять наличие новых версий при запуске приложения</string>
-    <string name="donation_desc">MindCore App — бесплатное приложение с открытым исходным кодом, созданное одним разработчиком. Если оно экономит ваше время, рассмотрите возможность угостить меня кофе.</string>
+    <string name="donation_desc">MindCore Desk — бесплатное приложение с открытым исходным кодом, созданное одним разработчиком. Если оно экономит ваше время, рассмотрите возможность угостить меня кофе.</string>
     <string name="drag_number_to_reorder_list">Перетащите номер, чтобы изменить порядок списка</string>
     <string name="client_connected">Клиент подключен</string>
     <string name="clients_online">%1$d клиент(а/ов) онлайн</string>
@@ -73,8 +73,8 @@
     <string name="download_update_failed">Ошибка загрузки</string>
     <string name="download_on_github">Скачать на GitHub</string>
     <string name="official">ОФИЦИАЛЬНО</string>
-    <string name="official_website_title">Исследуйте экосистему MindCore App</string>
-    <string name="official_website_desc">MindCore App — проект с открытым исходным кодом. Посетите наш официальный сайт, чтобы ознакомиться с клиентом для ПК, функциями и планами развития.</string>
+    <string name="official_website_title">Исследуйте экосистему MindCore Desk</string>
+    <string name="official_website_desc">MindCore Desk — проект с открытым исходным кодом. Посетите наш официальный сайт, чтобы ознакомиться с клиентом для ПК, функциями и планами развития.</string>
     <string name="simulate_crash">Симулировать сбой</string>
     <string name="simulate_crash_desc">Запустить тестовый сбой для проверки работы отчета о сбоях</string>
     <string name="ui_components">Компоненты интерфейса</string>
@@ -124,7 +124,7 @@
     <string name="ble_advertising_running">Advertising работает</string>
     <string name="ble_client_id">ID клиента</string>
     <string name="ble_service_uuid">UUID службы</string>
-    <string name="donation_title">Поддержите разработку MindCore App</string>
+    <string name="donation_title">Поддержите разработку MindCore Desk</string>
     <string name="buy_me_a_coffee">Купите мне кофе</string>
     <string name="allow_any_host">Разрешить любой узел</string>
     <string name="allow_any_host_desc">Принимать кросс-доменные запросы с любого сайта.</string>

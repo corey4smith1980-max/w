@@ -1,8 +1,8 @@
-<b>MindCore App</b>, telefonunuzu kendi sunucunuzda barındırılan bir yönetim merkezine dönüştüren ücretsiz ve açık kaynaklı bir Android uygulamasıdır. Aynı ağdaki herhangi bir web tarayıcısından erişilebilir — hesap yok, bulut yok, abonelik yok.
+<b>MindCore Desk</b>, telefonunuzu kendi sunucunuzda barındırılan bir yönetim merkezine dönüştüren ücretsiz ve açık kaynaklı bir Android uygulamasıdır. Aynı ağdaki herhangi bir web tarayıcısından erişilebilir — hesap yok, bulut yok, abonelik yok.
 
-<b>Neden MindCore App?</b>
+<b>Neden MindCore Desk?</b>
 
-Çoğu telefon yönetim aracı verilerinizi kendi sunucularından geçirir, özellikleri aboneliğin arkasına kilitler veya reklam gösterir. MindCore App farklıdır:
+Çoğu telefon yönetim aracı verilerinizi kendi sunucularından geçirir, özellikleri aboneliğin arkasına kilitler veya reklam gösterir. MindCore Desk farklıdır:
 
 <ul>
 <li><b>%100 yerel</b> — verileriniz ağınızdan asla çıkmaz</li>
@@ -28,7 +28,7 @@ Aynı Wi-Fi ağına bağlı herhangi bir cihazda tarayıcı açarak Android tele
 </ul>
 
 <b>Yerleşik Android Araçları</b>
-MindCore App aynı zamanda tek başına da yetenekli bir uygulamadır:
+MindCore Desk aynı zamanda tek başına da yetenekli bir uygulamadır:
 
 <ul>
 <li><b>Markdown Notlar</b> — sade bir düzenleyiciyle notlar yazın ve düzenleyin</li>

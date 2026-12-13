@@ -116,7 +116,7 @@ internal object IosPhotoLibrary : ImageCatalog {
         } finally { lock.unlock() }
     }
     suspend fun deleteAssets(ids: List<String>): Boolean = withContext(Dispatchers.Main) {
-        check(UIApplication.sharedApplication.applicationState == UIApplicationState.UIApplicationStateActive) { "Open MindCore App to delete system photos" }
+        check(UIApplication.sharedApplication.applicationState == UIApplicationState.UIApplicationStateActive) { "Open MindCore Desk to delete system photos" }
         requirePermission()
         val fetched = PHAsset.fetchAssetsWithLocalIdentifiers(ids, null)
         check(fetched.count.toInt() == ids.size) { "System photo selection changed" }

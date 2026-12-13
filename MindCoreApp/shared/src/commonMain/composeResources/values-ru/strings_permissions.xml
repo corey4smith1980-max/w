@@ -57,9 +57,9 @@
     <string name="scan_needs_camera_warning">Сканер требует разрешение на использование камеры!</string>
     <string name="audio_notification_prompt">Чтобы увидеть элементы управления мультимедийным воспроизведением в центре уведомлений, предоставьте разрешение на получение уведомлений от приложения.</string>
     <string name="call_phone_permission_required">Для совершения телефонных звонков через приложение, разрешите доступ к телефону.</string>
-    <string name="accessibility_service_description">MindCore App использует эту службу специальных возможностей, чтобы включить удалённое управление во время трансляции экрана. Она внедряет касания (нажатие, свайп, прокрутка) и действия навигации (Назад, Домой, Недавние), отправленные из веб‑интерфейса.</string>
-    <string name="accessibility_service_label">Удалённое управление MindCore App</string>
-    <string name="location_required_for_aware_chat">На некоторых устройствах Android для связи с ближайшими устройствами требуется разрешение на местоположение. MindCore App не использует ваше местоположение для отслеживания вас.</string>
+    <string name="accessibility_service_description">MindCore Desk использует эту службу специальных возможностей, чтобы включить удалённое управление во время трансляции экрана. Она внедряет касания (нажатие, свайп, прокрутка) и действия навигации (Назад, Домой, Недавние), отправленные из веб‑интерфейса.</string>
+    <string name="accessibility_service_label">Удалённое управление MindCore Desk</string>
+    <string name="location_required_for_aware_chat">На некоторых устройствах Android для связи с ближайшими устройствами требуется разрешение на местоположение. MindCore Desk не использует ваше местоположение для отслеживания вас.</string>
     <string name="go_to_settings">Открыть настройки</string>
     <string name="permission_denied_message">Разрешение отклонено. Включите его в настройках, чтобы использовать эту функцию.</string>
     <string name="service_notification_prompt">Разрешите показывать фоновое уведомление, которое требуется Android, чтобы другие устройства по-прежнему могли подключаться к вашему телефону.</string>

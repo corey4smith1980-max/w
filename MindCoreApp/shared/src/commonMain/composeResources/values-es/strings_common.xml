@@ -23,7 +23,7 @@
     <string name="docs">Documentos</string>
     <string name="no_results_found">No se encontraron resultados</string>
     <string name="search">Buscar</string>
-    <string name="unknown_file_description">MindCore App actualmente no admite la apertura de este tipo de archivo. Puedes utilizar otra aplicación para abrirlo.</string>
+    <string name="unknown_file_description">MindCore Desk actualmente no admite la apertura de este tipo de archivo. Puedes utilizar otra aplicación para abrirlo.</string>
     <string name="grant_permission">Conceder permiso</string>
     <string name="load_no_more">No hay más datos</string>
     <string name="list_empty">La lista está vacía</string>
@@ -155,7 +155,7 @@
     <string name="crash_report_message">La app se cerró de forma inesperada. Puedes ver el informe de cierre con los registros de la app y compartirlo para que podamos solucionarlo.</string>
     <string name="stay_online">Permanecer en línea</string>
     <string name="stay_online_screen_black_countdown">La pantalla se pondrá negra en %1$d segundos.</string>
-    <string name="stay_online_keep_running">Algunos dispositivos pueden desconectarse cuando la pantalla está apagada o cuando la aplicación está en segundo plano. Mantén esta página abierta para que MindCore App siga funcionando y mantén el acceso al escritorio.</string>
+    <string name="stay_online_keep_running">Algunos dispositivos pueden desconectarse cuando la pantalla está apagada o cuando la aplicación está en segundo plano. Mantén esta página abierta para que MindCore Desk siga funcionando y mantén el acceso al escritorio.</string>
     <string name="stay_online_tap_to_exit">Toca en cualquier lugar para salir</string>
     <string name="stay_online_go_dark_now">Oscurecer ahora</string>
     <string name="add_to_home">Añadir a la pantalla principal</string>
@@ -165,7 +165,7 @@
     <string name="home_screen_help_title">¿Qué es la pantalla de inicio?</string>
     <string name="home_screen_help_text">La pantalla de inicio es la pantalla principal del teléfono, donde están los iconos de las aplicaciones. Esto añade allí un acceso directo al archivo, para abrirlo cuando quieras como una app.</string>
     <string name="help">Ayuda</string>
-    <string name="bluetooth_permission_denied">Se denegó el permiso de Bluetooth. Activa el Bluetooth para MindCore App en Ajustes.</string>
+    <string name="bluetooth_permission_denied">Se denegó el permiso de Bluetooth. Activa el Bluetooth para MindCore Desk en Ajustes.</string>
     <string name="bluetooth_off">El Bluetooth está apagado. Actívalo en el Centro de control o en Ajustes.</string>
     <string name="open_settings">Abrir ajustes</string>
     <string name="modified">Modificado</string>
