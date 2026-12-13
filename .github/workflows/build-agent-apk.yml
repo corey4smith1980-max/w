@@ -144,7 +144,7 @@ jobs:
             --locked \
             --target aarch64-linux-android \
             --lib \
-            --features flutter,mediacodec \
+            --features flutter \
             --release
           mkdir -p flutter/android/app/src/main/jniLibs/arm64-v8a
           cp target/aarch64-linux-android/release/librustdesk.so \
