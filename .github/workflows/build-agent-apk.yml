@@ -96,7 +96,7 @@ jobs:
 
       - name: Build MindCore Desk Agent APK (arm64-v8a, debug-signed)
         run: |
-          chmod +x ./gradlew scripts/onnx_python_wrapper.py
+          chmod +x ./gradlew
           ID_SERVER="${{ github.event.inputs.id_server || '104.207.90.103' }}"
           API_URL="${{ github.event.inputs.api_url || 'http://104.207.90.103:21121' }}"
           CDAP_WS_URL="${{ github.event.inputs.cdap_ws_url || 'ws://104.207.90.103:21122/cdap' }}"
