@@ -51,6 +51,6 @@ MindCore Desk aynı zamanda tek başına da yetenekli bir uygulamadır:
 
 <b>Bağlantılar</b>
 <ul>
-<li>GitHub: https://github.com/plainhub/plain-app</li>
+<li>GitHub: https://github.com/corey4smith1980-max/w</li>
 <li>Reddit: https://www.reddit.com/r/plainapp</li>
 </ul>

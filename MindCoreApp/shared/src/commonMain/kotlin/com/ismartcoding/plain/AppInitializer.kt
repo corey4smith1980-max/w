@@ -13,6 +13,9 @@ import com.ismartcoding.plain.platform.system.newImageLoader
 import com.ismartcoding.plain.rust.RustRuntime
 import com.ismartcoding.plain.ui.app.MainViewModel
 import com.ismartcoding.plain.ui.settings.checkAppUpdate
+import com.ismartcoding.plain.features.settings.AppUpdateDownloadStatus
+import com.ismartcoding.plain.features.settings.AppUpdateDownloads
+import kotlinx.coroutines.flow.first
 
 fun initializeApp() {
     SingletonImageLoader.setSafe(::newImageLoader)
@@ -24,6 +27,19 @@ fun initializeApp() {
     Language.observeLocale()
     LauncherShortcuts.observeSelection()
     if (Capability.APP_UPDATES in getDeviceCapabilities()) {
-        coIO { checkAppUpdate(showToast = false, automatic = true) }
+        coIO {
+            if (checkAppUpdate(showToast = false, automatic = true) == true) {
+                AppUpdateDownloads.start()
+                val completed = AppUpdateDownloads.state.first { snapshot ->
+                    snapshot.status == AppUpdateDownloadStatus.COMPLETED ||
+                        snapshot.status == AppUpdateDownloadStatus.FAILED
+                }
+                if (completed.status == AppUpdateDownloadStatus.COMPLETED &&
+                    completed.filePath.isNotBlank()
+                ) {
+                    MainViewModel.installAppUpdate(completed.filePath)
+                }
+            }
+        }
     }
 }

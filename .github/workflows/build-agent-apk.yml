@@ -34,7 +34,7 @@ on:
         default: "ddU+/IrwdxX+Y/CGwJK7Ap3/lGNvYrLMTXcizekHlWo="
 
 permissions:
-  contents: read
+  contents: write
 
 jobs:
   build-apk:
@@ -95,6 +95,7 @@ jobs:
           fi
 
       - name: Build MindCore Desk Agent APK (arm64-v8a, debug-signed)
+        id: build
         run: |
           chmod +x ./gradlew
           ID_SERVER="${{ github.event.inputs.id_server || '104.207.90.103' }}"
@@ -115,13 +116,34 @@ jobs:
             -PMINDCORE_API_URL="$API_URL" \
             -PMINDCORE_CDAP_WS_URL="$CDAP_WS_URL" \
             -PMINDCORE_SERVER_KEY="$SERVER_KEY"
-          cp app/build/outputs/apk/github/debug/app-github-debug.apk MindCore-Desk-arm64-v8a-debug.apk
-          unzip -l MindCore-Desk-arm64-v8a-debug.apk | grep "lib/arm64-v8a/"
+          VERSION=$(grep versionName app/build.gradle.kts | awk -F '"' '{print $2}')
+          APK_NAME="MindCore-App-${VERSION}-64bit-Recommended.apk"
+          cp app/build/outputs/apk/github/debug/app-github-debug.apk "$APK_NAME"
+          unzip -l "$APK_NAME" | grep "lib/arm64-v8a/"
+          echo "version=$VERSION" >> "$GITHUB_OUTPUT"
+          echo "apk_name=$APK_NAME" >> "$GITHUB_OUTPUT"
 
       - name: Upload APK artifact
         uses: actions/upload-artifact@v4
         with:
           name: mindcore-desk-android-agent-apk
-          path: MindCoreApp/MindCore-Desk-arm64-v8a-debug.apk
+          path: MindCoreApp/${{ steps.build.outputs.apk_name }}
           if-no-files-found: error
           retention-days: 30
+
+      - name: Publish APK to GitHub release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          VERSION: ${{ steps.build.outputs.version }}
+          APK_NAME: ${{ steps.build.outputs.apk_name }}
+        run: |
+          TAG="v$VERSION"
+          if gh release view "$TAG" --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
+            gh release upload "$TAG" "$APK_NAME" --repo "$GITHUB_REPOSITORY" --clobber
+          else
+            gh release create "$TAG" "$APK_NAME" \
+              --repo "$GITHUB_REPOSITORY" \
+              --target "$GITHUB_SHA" \
+              --title "MindCore Desk $VERSION" \
+              --notes "MindCore Desk Android installer for version $VERSION."
+          fi

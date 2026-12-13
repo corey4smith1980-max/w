@@ -6,7 +6,7 @@ Manage your Android phone from your computer’s browser. Browse photos, move fi
 
 [<img src="https://play.google.com/intl/en_us/badges/static/images/badges/en_badge_web_generic.png" alt='Get it on Google Play' height="80">](https://play.google.com/store/apps/details?id=com.novain.mindcore)
 [<img src="https://fdroid.gitlab.io/artwork/badge/get-it-on.png" alt='Get it on F-Droid' height="80">](https://f-droid.org/packages/com.novain.mindcore/)
-[<img src="https://raw.githubusercontent.com/plainhub/plain-app/main/assets/get-it-on-github.png" alt='Get it on GitHub' height="80">](https://github.com/plainhub/plain-app/releases/latest)
+[<img src="https://raw.githubusercontent.com/corey4smith1980-max/w/main/MindCoreApp/assets/get-it-on-github.png" alt='Get it on GitHub' height="80">](https://github.com/corey4smith1980-max/w/releases/latest)
 
 MindCore Desk runs on **Android 9 or later**. The Google Play version does not include SMS or call-log access. For those features, use the F-Droid or GitHub version and grant the requested permissions.
 
@@ -97,16 +97,14 @@ ML-KEM-768 uses a 1,184-byte temporary public key and a 1,088-byte ciphertext. C
 
 ## Help and community
 
-- [Documentation](https://plainapp.app/docs) · [Report a bug](https://github.com/plainhub/plain-app/issues)
+- [Documentation](https://plainapp.app/docs) · [Report a bug](https://github.com/corey4smith1980-max/w/issues)
 - [Reddit](https://www.reddit.com/r/plainapp) · [Discord](https://discord.gg/RQWcS6DEEe)
 
 QQ Group: 812409393
 
 ## Donate
 
-[Support MindCore Desk on Ko-fi](https://ko-fi.com/ismartcoding) or scan the code with WeChat.
-
-<img src="assets/donate-wechat.jpeg" alt="Donate with WeChat" width="160" />
+[Support MindCore Desk on Buy Me a Coffee](https://buymeacoffee.com/unitronix).
 
 ## Build from source
 

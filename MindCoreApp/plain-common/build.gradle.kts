@@ -89,7 +89,7 @@ publishing {
         pom {
             name = "plain-common"
             description = "Reusable Kotlin Multiplatform utilities and Compose UI components from MindCore Desk"
-            url = "https://github.com/plainhub/plain-app"
+            url = "https://github.com/corey4smith1980-max/w"
             licenses {
                 license {
                     name = "GNU Affero General Public License v3.0"
@@ -97,9 +97,9 @@ publishing {
                 }
             }
             scm {
-                url = "https://github.com/plainhub/plain-app"
-                connection = "scm:git:git://github.com/plainhub/plain-app.git"
-                developerConnection = "scm:git:ssh://git@github.com/plainhub/plain-app.git"
+                url = "https://github.com/corey4smith1980-max/w"
+                connection = "scm:git:git://github.com/corey4smith1980-max/w.git"
+                developerConnection = "scm:git:ssh://git@github.com/corey4smith1980-max/w.git"
             }
         }
     }

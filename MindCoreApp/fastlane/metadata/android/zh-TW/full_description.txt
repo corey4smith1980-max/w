@@ -51,6 +51,6 @@ MindCore Desk 本身也是功能完備的獨立應用程式：
 
 <b>連結</b>
 <ul>
-<li>GitHub：https://github.com/plainhub/plain-app</li>
+<li>GitHub：https://github.com/corey4smith1980-max/w</li>
 <li>Reddit：https://www.reddit.com/r/plainapp</li>
 </ul>

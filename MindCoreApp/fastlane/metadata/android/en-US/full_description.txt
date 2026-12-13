@@ -51,6 +51,6 @@ MindCore Desk is also a capable standalone app:
 
 <b>Links</b>
 <ul>
-<li>Github: https://github.com/plainhub/plain-app</li>
+<li>Github: https://github.com/corey4smith1980-max/w</li>
 <li>Reddit: https://www.reddit.com/r/plainapp</li>
 </ul>

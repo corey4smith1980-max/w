@@ -104,7 +104,7 @@ fun SettingsPage(navController: NavHostController, updateViewModel: UpdateViewMo
                 item { TopSpace() }
                 if (buildChannel != AppChannelType.GOOGLE.name) {
                     item {
-                        PDonationBanner(onClick = { WebHelper.open("https://ko-fi.com/ismartcoding") })
+                        PDonationBanner(onClick = { WebHelper.open("https://buymeacoffee.com/unitronix") })
                         VerticalSpace(dp = 16.dp)
                     }
                 } else {
